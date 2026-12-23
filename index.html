@@ -254,13 +254,41 @@
     [data-theme="dark"] .theme-icon-light { display: inline-flex; }
     [data-theme="dark"] .theme-icon-dark { display: none; }
 
-    /* 极简主内容区：垂直单列列表，最新在最上面，已封存在最底部 */
+    /* 极简主内容区：垂直单列列表，最新在最上面，已结课在最底部 */
     .hub-main {
       position: relative;
       z-index: 10;
       max-width: 620px;
       margin: 0 auto;
-      padding: calc(var(--topbar-h) + 28px) 16px calc(48px + env(safe-area-inset-bottom));
+      padding: calc(var(--topbar-h) + 22px) 16px calc(48px + env(safe-area-inset-bottom));
+    }
+
+    .desktop-tip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      padding: 9px 14px;
+      background: var(--glass-panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-grid);
+      border-left: 3px solid var(--rhine-teal);
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .desktop-tip svg {
+      flex-shrink: 0;
+      color: var(--rhine-teal);
+    }
+
+    .desktop-tip strong {
+      color: var(--ink-primary);
+      font-weight: 700;
     }
 
     .subject-list {
@@ -360,7 +388,7 @@
       border-color: var(--rhine-teal);
     }
 
-    /* 已封存分区与模糊不可点击卡片 */
+    /* 已结课分区与模糊不可点击卡片 */
     .archived-divider {
       display: flex;
       align-items: center;
@@ -541,6 +569,14 @@
   </header>
 
   <main class="hub-main">
+    <div class="desktop-tip" role="note">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>
+      <span><strong>提示：</strong>建议使用电脑浏览器打开</span>
+    </div>
     <section class="subject-list" id="subjectList" aria-label="学科列表"></section>
   </main>
 
@@ -551,7 +587,7 @@
     (function () {
       "use strict";
 
-      /* 内置默认学科清单（正常科目按 uploadedAt 倒序，已封存科目自动置底且不可打开） */
+      /* 内置默认学科清单（正常科目按 uploadedAt 倒序，已结课科目自动置底且不可打开） */
       var DEFAULT_HUB_CONFIG = {
         siteTitle: "Rayisooy的复习站",
         brandName: "Rayisooy的复习站",
@@ -561,7 +597,7 @@
             title: "《病理生理学》",
             file: "./pathophys.html",
             accent: "blue",
-            uploadedAt: "2026-12-23T21:15:10"
+            uploadedAt: "2026-12-23T21:39:55"
           },
           {
             id: "ebm",
@@ -661,11 +697,11 @@
             var dividerHtml = "";
             if (!archivedDividerRendered) {
               archivedDividerRendered = true;
-              dividerHtml = '<div class="archived-divider">ARCHIVED // 已封存</div>';
+              dividerHtml = '<div class="archived-divider">COMPLETED // 已结课</div>';
             }
             return (
               dividerHtml +
-              '<div class="subject-card is-archived" aria-disabled="true" title="该科目已封存，暂不可打开">' +
+              '<div class="subject-card is-archived" aria-disabled="true" title="该科目已结课，暂不可打开">' +
               '<div class="archived-blur-content">' +
               '<h2 class="card-title">' + escapeHtml(sub.title) + "</h2>" +
               "</div>" +
@@ -675,7 +711,7 @@
               '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>' +
               '<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>' +
               "</svg>" +
-              "<span>已封存</span>" +
+              "<span>已结课</span>" +
               "</span>" +
               "</div>" +
               "</div>"
