@@ -1,7 +1,7 @@
 /* ==========================================================================
-   RHINE LAB // 医学复习终端 · 学科清单配置
-   按 uploadedAt 从晚到早自动排序（最晚上传的排在最上面）
-   以后新增科目只需把新对象加进数组，并填好 uploadedAt 时间即可
+   RHINE LAB // Rayisooy的复习站 · 学科清单配置
+   1. 正常科目按 uploadedAt 从晚到早自动排序（最晚上传的排在最上面）
+   2. 设置 archived: true 的科目自动沉底，显示为模糊「已封存」且不可打开
    ========================================================================== */
 
 window.RHINE_HUB_CONFIG = {
@@ -13,14 +13,29 @@ window.RHINE_HUB_CONFIG = {
       title: "《病理生理学》",
       file: "./pathophys.html",
       accent: "blue",
-      uploadedAt: "2026-12-22T18:10:50"
+      uploadedAt: "2026-12-23T21:15:10"
+    },
+    {
+      id: "ebm",
+      title: "《循证医学》",
+      file: "./ebm.html",
+      accent: "teal",
+      uploadedAt: "2026-12-23T21:06:25"
+    },
+    {
+      id: "medpsych",
+      title: "《医学心理学》",
+      file: "./medpsych.html",
+      accent: "orange",
+      uploadedAt: "2026-12-23T17:13:28"
     },
     {
       id: "anes",
       title: "《麻醉设备学》",
       file: "./anes.html",
       accent: "orange",
-      uploadedAt: "2026-12-20T15:41:32"
+      uploadedAt: "2026-12-20T15:41:32",
+      archived: true
     }
   ]
 };
