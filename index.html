@@ -29,6 +29,11 @@
       --glass-stroke: rgba(28, 34, 44, 0.11);
       --glass-elev: 0 8px 24px rgba(24, 30, 42, 0.06), 0 1px 3px rgba(24, 30, 42, 0.04);
 
+      --archived-bg: rgba(234, 232, 224, 0.62);
+      --archived-hatch: rgba(28, 32, 38, 0.04);
+      --archived-badge-bg: rgba(250, 249, 245, 0.92);
+      --archived-badge-border: rgba(91, 99, 112, 0.34);
+
       --font-sans: "MiSans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "Cascadia Mono", "Source Code Pro", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
       --topbar-h: 58px;
@@ -55,6 +60,11 @@
       --glass-rim: rgba(160, 195, 235, 0.14);
       --glass-stroke: rgba(145, 180, 222, 0.16);
       --glass-elev: 0 12px 32px rgba(0, 0, 0, 0.40);
+
+      --archived-bg: rgba(19, 25, 34, 0.68);
+      --archived-hatch: rgba(230, 234, 240, 0.035);
+      --archived-badge-bg: rgba(23, 30, 40, 0.92);
+      --archived-badge-border: rgba(142, 154, 169, 0.32);
     }
 
     *, *::before, *::after {
@@ -244,7 +254,7 @@
     [data-theme="dark"] .theme-icon-light { display: inline-flex; }
     [data-theme="dark"] .theme-icon-dark { display: none; }
 
-    /* 极简主内容区：垂直单列列表，最新在最上面 */
+    /* 极简主内容区：垂直单列列表，最新在最上面，已封存在最底部 */
     .hub-main {
       position: relative;
       z-index: 10;
@@ -296,17 +306,17 @@
       pointer-events: none;
     }
 
-    .subject-card:hover {
+    .subject-card:not(.is-archived):hover {
       transform: translateY(-2px);
       border-color: var(--border-strong);
       box-shadow: 0 14px 32px rgba(24, 30, 42, 0.10), inset 0 1px 0 var(--glass-rim);
     }
 
-    .subject-card.accent-blue:hover { border-left-color: var(--rhine-blue); }
-    .subject-card.accent-orange:hover { border-left-color: var(--rhine-orange); }
-    .subject-card.accent-teal:hover { border-left-color: var(--rhine-teal); }
+    .subject-card.accent-blue:not(.is-archived):hover { border-left-color: var(--rhine-blue); }
+    .subject-card.accent-orange:not(.is-archived):hover { border-left-color: var(--rhine-orange); }
+    .subject-card.accent-teal:not(.is-archived):hover { border-left-color: var(--rhine-teal); }
 
-    .subject-card:active {
+    .subject-card:not(.is-archived):active {
       transform: translateY(0);
     }
 
@@ -333,21 +343,105 @@
       transition: transform 0.16s ease, color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
     }
 
-    .subject-card:hover .card-arrow {
+    .subject-card:not(.is-archived):hover .card-arrow {
       transform: translateX(3px);
       color: #FFFFFF;
       background: var(--rhine-blue);
       border-color: var(--rhine-blue);
     }
 
-    .subject-card.accent-orange:hover .card-arrow {
+    .subject-card.accent-orange:not(.is-archived):hover .card-arrow {
       background: var(--rhine-orange);
       border-color: var(--rhine-orange);
     }
 
-    .subject-card.accent-teal:hover .card-arrow {
+    .subject-card.accent-teal:not(.is-archived):hover .card-arrow {
       background: var(--rhine-teal);
       border-color: var(--rhine-teal);
+    }
+
+    /* 已封存分区与模糊不可点击卡片 */
+    .archived-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 0 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      opacity: 0.8;
+    }
+
+    .archived-divider::before,
+    .archived-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .subject-card.is-archived {
+      cursor: not-allowed;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+      border-left-color: var(--border-strong);
+      border-style: dashed;
+      border-left-style: solid;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 10px,
+          var(--archived-hatch) 10px,
+          var(--archived-hatch) 20px
+        ),
+        var(--archived-bg);
+      box-shadow: none;
+    }
+
+    .subject-card.is-archived::after {
+      display: none;
+    }
+
+    .archived-blur-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      filter: blur(2.6px);
+      opacity: 0.52;
+      pointer-events: none;
+    }
+
+    .archived-seal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 22px;
+      pointer-events: none;
+    }
+
+    .archived-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      background: var(--archived-badge-bg);
+      border: 1px solid var(--archived-badge-border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     .hub-toast {
@@ -390,6 +484,10 @@
 
       .card-title {
         font-size: 19px;
+      }
+
+      .archived-seal {
+        padding: 0 16px;
       }
     }
   </style>
@@ -453,7 +551,7 @@
     (function () {
       "use strict";
 
-      /* 内置默认学科清单（按 uploadedAt 从晚到早自动排在最上面） */
+      /* 内置默认学科清单（正常科目按 uploadedAt 倒序，已封存科目自动置底且不可打开） */
       var DEFAULT_HUB_CONFIG = {
         siteTitle: "Rayisooy的复习站",
         brandName: "Rayisooy的复习站",
@@ -463,14 +561,29 @@
             title: "《病理生理学》",
             file: "./pathophys.html",
             accent: "blue",
-            uploadedAt: "2026-12-22T18:10:50"
+            uploadedAt: "2026-12-23T21:15:10"
+          },
+          {
+            id: "ebm",
+            title: "《循证医学》",
+            file: "./ebm.html",
+            accent: "teal",
+            uploadedAt: "2026-12-23T21:06:25"
+          },
+          {
+            id: "medpsych",
+            title: "《医学心理学》",
+            file: "./medpsych.html",
+            accent: "orange",
+            uploadedAt: "2026-12-23T17:13:28"
           },
           {
             id: "anes",
             title: "《麻醉设备学》",
             file: "./anes.html",
             accent: "orange",
-            uploadedAt: "2026-12-20T15:41:32"
+            uploadedAt: "2026-12-20T15:41:32",
+            archived: true
           }
         ]
       };
@@ -517,9 +630,15 @@
       function getSortedSubjects() {
         var list = (Array.isArray(CFG.subjects) ? CFG.subjects : []).map(function (item, idx) {
           var ts = item && item.uploadedAt ? Date.parse(item.uploadedAt) : NaN;
-          return { item: item, idx: idx, ts: isNaN(ts) ? 0 : ts };
+          return {
+            item: item,
+            idx: idx,
+            archived: Boolean(item && item.archived),
+            ts: isNaN(ts) ? 0 : ts
+          };
         });
         list.sort(function (a, b) {
+          if (a.archived !== b.archived) return a.archived ? 1 : -1;
           if (b.ts !== a.ts) return b.ts - a.ts;
           return a.idx - b.idx;
         });
@@ -535,7 +654,34 @@
         if (!container) return;
 
         var subjects = getSortedSubjects();
+        var archivedDividerRendered = false;
+
         container.innerHTML = subjects.map(function (sub) {
+          if (sub.archived) {
+            var dividerHtml = "";
+            if (!archivedDividerRendered) {
+              archivedDividerRendered = true;
+              dividerHtml = '<div class="archived-divider">ARCHIVED // 已封存</div>';
+            }
+            return (
+              dividerHtml +
+              '<div class="subject-card is-archived" aria-disabled="true" title="该科目已封存，暂不可打开">' +
+              '<div class="archived-blur-content">' +
+              '<h2 class="card-title">' + escapeHtml(sub.title) + "</h2>" +
+              "</div>" +
+              '<div class="archived-seal">' +
+              '<span class="archived-badge">' +
+              '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' +
+              '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>' +
+              '<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>' +
+              "</svg>" +
+              "<span>已封存</span>" +
+              "</span>" +
+              "</div>" +
+              "</div>"
+            );
+          }
+
           var accentCls = sub.accent ? ("accent-" + sub.accent) : "accent-blue";
           return (
             '<a class="subject-card ' + escapeHtml(accentCls) + '" href="' + escapeHtml(sub.file) + '">' +
