@@ -10964,6 +10964,212 @@ body.zone-realexam-active .rhine-main { padding-right: 32px; }
   background: var(--border-subtle);
 }
 
+    /* ==========================================================================
+       PATHO · 顶栏第 4 专区：共性对比表总览（四段切换器 + 总览页 + 题库内直达按钮）
+       ========================================================================== */
+    .topbar-zone-switcher.is-quad-zone { gap: 3px; padding: 3px; }
+    .topbar-zone-switcher.is-quad-zone .zone-seg-btn { padding: 0 9px; font-size: 12.5px; }
+    .zone-seg-btn.is-tables.is-active {
+      background: var(--rhine-teal-soft);
+      border-color: var(--rhine-teal-border);
+      color: var(--rhine-teal);
+    }
+    .zone-seg-btn.is-tables.is-active .zone-seg-dot { background: var(--rhine-teal); }
+    .zone-seg-btn.is-tables.is-active .zone-seg-count { background: var(--rhine-teal-soft); color: var(--rhine-teal); }
+
+    body.zone-tables-active .quiz-sheet-aside { display: none !important; }
+    body.zone-tables-active #sidebarDockSlot { display: none !important; }
+    body.zone-tables-active .mobile-bottom-nav { display: none !important; }
+    @media (min-width: 1340px) {
+      body.zone-tables-active.view-quiz-active:not(.debug-drawer-open) .rhine-main { padding-right: 36px; }
+    }
+    /* 四段切换器在中等宽度收起计数徽标，保证顶栏单行不溢出 */
+    @media (max-width: 1420px) {
+      .topbar-zone-switcher.is-quad-zone .zone-seg-count { display: none; }
+    }
+    @media (max-width: 1240px) and (min-width: 781px) {
+      .topbar-zone-switcher.is-quad-zone .zone-seg-btn { padding: 0 7px; font-size: 12px; }
+    }
+    @media (max-width: 980px) and (min-width: 781px) {
+      .rhine-topbar { padding: 0 8px; gap: 6px; }
+      .topbar-actions { gap: 3px; }
+    }
+    @media (max-width: 780px) {
+      .topbar-zone-switcher.is-quad-zone { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+      .topbar-zone-switcher.is-quad-zone .zone-seg-btn { padding: 0 3px; font-size: 11px; gap: 3px; }
+      .topbar-zone-switcher.is-quad-zone .zone-seg-count { display: none; }
+      body.zone-tables-active .rhine-main { padding: 14px 12px 60px; }
+    }
+
+    .ct-view { display: block; }
+    .ct-hero {
+      position: relative;
+      padding: 17px 20px 15px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-stroke);
+      border-left: 3.5px solid var(--rhine-teal);
+      background: var(--glass-panel);
+      backdrop-filter: blur(var(--glass-blur, 18px)) saturate(135%);
+      -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(135%);
+      box-shadow: var(--glass-elev);
+    }
+    .ct-hero-kicker {
+      margin-bottom: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--rhine-teal);
+    }
+    .ct-hero h1 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--ink-primary); }
+    .ct-hero-desc { margin: 6px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--ink-muted); }
+    .ct-hero-stats { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .ct-stat {
+      display: inline-flex; align-items: baseline; gap: 5px;
+      padding: 3px 9px; border-radius: 4px;
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      font-size: 11px; color: var(--ink-muted);
+    }
+    .ct-stat strong { font-size: 13px; font-weight: 800; color: var(--ink-primary); }
+
+    .ct-toolbar {
+      position: sticky;
+      top: calc(var(--topbar-h) + 8px);
+      z-index: 25;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-stroke);
+      background: var(--glass-panel);
+      backdrop-filter: blur(var(--glass-blur, 18px)) saturate(135%);
+      -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(135%);
+      box-shadow: var(--glass-elev);
+    }
+    .ct-search-box {
+      flex: 1 1 260px; min-width: 170px;
+      display: flex; align-items: center; gap: 6px;
+      height: 32px; padding: 0 10px;
+      border-radius: 5px; border: 1px solid var(--border-grid);
+      background: var(--bg-elevated); color: var(--ink-muted);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ct-search-box:focus-within { border-color: var(--rhine-teal); box-shadow: 0 0 0 2px var(--rhine-teal-soft); }
+    .ct-search-box svg { flex-shrink: 0; opacity: 0.7; }
+    .ct-search-input {
+      flex: 1; min-width: 0; height: 100%;
+      border: none; outline: none; background: transparent;
+      color: var(--ink-primary); font-size: 12.5px; font-family: inherit;
+    }
+    .ct-search-input::placeholder { color: var(--ink-faint); }
+    .ct-match-note { font-size: 11px; color: var(--ink-muted); white-space: nowrap; padding: 0 2px; }
+    .ct-clear-btn {
+      height: 26px; padding: 0 9px; border-radius: 4px;
+      border: 1px solid var(--border-grid); background: var(--bg-subtle);
+      color: var(--ink-secondary); font-size: 11px; font-weight: 600;
+      white-space: nowrap; cursor: pointer; transition: all 0.14s ease;
+    }
+    .ct-clear-btn:hover { border-color: var(--rhine-orange-border); color: var(--rhine-orange); background: var(--rhine-orange-soft); }
+
+    .ct-chips { flex: 1 1 100%; display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 1px 1px 2px; scrollbar-width: thin; }
+    .ct-chip {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+      height: 25px; padding: 0 9px; border-radius: 99px;
+      border: 1px solid var(--border-grid); background: var(--bg-surface);
+      color: var(--ink-secondary); font-size: 11.5px; font-weight: 600;
+      white-space: nowrap; cursor: pointer; transition: all 0.14s ease;
+    }
+    .ct-chip em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--ink-faint); }
+    .ct-chip:hover { border-color: var(--rhine-teal-border); color: var(--rhine-teal); }
+    .ct-chip.is-active { background: var(--rhine-teal-soft); border-color: var(--rhine-teal-border); color: var(--rhine-teal); font-weight: 700; }
+    .ct-chip.is-active em { color: var(--rhine-teal); }
+
+    .ct-group { margin-bottom: 18px; }
+    .ct-group-head {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 2px 2px 7px; margin-bottom: 9px;
+      border-bottom: 1px dashed var(--border-grid);
+    }
+    .ct-group-code {
+      display: inline-flex; align-items: center; padding: 1px 6px;
+      border-radius: 3px; border: 1px solid var(--rhine-teal-border);
+      background: var(--rhine-teal-soft); color: var(--rhine-teal);
+      font-size: 10.5px; font-weight: 800;
+    }
+    .ct-group-title { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink-primary); }
+    .ct-group-count { margin-left: auto; font-size: 11px; color: var(--ink-muted); }
+
+    .ct-card {
+      padding: 10px 12px 11px; margin-bottom: 9px;
+      border: 1px solid var(--border-grid); border-radius: 7px;
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ct-card:hover { border-color: var(--rhine-teal-border); box-shadow: 0 2px 12px rgba(20, 26, 36, 0.07); }
+    .ct-card .summary-table-scroll, .ct-card .summary-table { cursor: auto; }
+    .ct-card:last-child { margin-bottom: 0; }
+    .ct-card-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 7px; }
+    .ct-card-title { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--ink-primary); }
+    .ct-card-id {
+      padding: 0 4px; border: 1px dashed var(--border-subtle); border-radius: 2px;
+      font-size: 10.5px; color: var(--ink-faint);
+    }
+    .ct-card-dim { margin-left: auto; font-size: 11px; color: var(--ink-faint); }
+    .ct-card.is-flash {
+      border-color: var(--rhine-orange) !important;
+      animation: ct-card-flash 1.8s ease-out 1;
+    }
+    @keyframes ct-card-flash {
+      0% { box-shadow: 0 0 0 8px rgba(223, 86, 38, 0.30); border-color: var(--rhine-orange); }
+      60% { box-shadow: 0 0 0 3px rgba(223, 86, 38, 0.22); border-color: var(--rhine-orange); }
+      100% { box-shadow: 0 0 0 0 rgba(223, 86, 38, 0); border-color: var(--border-grid); }
+    }
+    .ct-card.is-ct-hidden, .ct-group.is-ct-hidden { display: none !important; }
+
+    .ct-empty {
+      margin: 16px 0 4px; padding: 26px 16px; text-align: center;
+      border: 1px dashed var(--border-strong); border-radius: 8px;
+      background: var(--bg-surface); color: var(--ink-muted); font-size: 12.5px;
+    }
+    .ct-empty[hidden] { display: none !important; }
+    .ct-empty h3 { margin: 0 0 5px; font-size: 14px; color: var(--ink-primary); }
+    .ct-empty p { margin: 0 0 10px; }
+
+    /* 题库内每张共性对比表下方：一键直达总表按钮 */
+    .summary-jump-row { display: flex; justify-content: flex-end; margin-top: 6px; }
+    .summary-jump-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 24px; padding: 0 9px; border-radius: 4px;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
+      color: var(--ink-secondary); font-size: 11px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+    }
+    .summary-jump-btn svg { flex-shrink: 0; }
+    .summary-jump-btn:hover { border-color: var(--rhine-orange); color: var(--rhine-orange); background: var(--rhine-orange-soft); }
+    .summary-jump-btn:active { transform: translateY(0.5px); }
+
+    /* 对比表总览卡片内：回题库对应位置按钮 & 落点高亮 */
+    .ct-bank-jump-row { display: flex; justify-content: flex-end; margin-top: 7px; }
+    .ct-bank-jump-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 25px; padding: 0 10px; border-radius: 4px;
+      border: 1px solid var(--rhine-teal-border); background: var(--rhine-teal-soft);
+      color: var(--rhine-teal); font-size: 11px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .ct-bank-jump-btn svg { flex-shrink: 0; }
+    .ct-bank-jump-btn:hover { border-color: var(--rhine-teal); background: var(--bg-elevated); }
+    .ct-bank-jump-btn:active { transform: translateY(0.5px); }
+    @keyframes ct-bank-flash {
+      0% { box-shadow: 0 0 0 7px rgba(223, 86, 38, 0.34); border-color: var(--rhine-orange) !important; }
+      60% { box-shadow: 0 0 0 3px rgba(223, 86, 38, 0.20); border-color: var(--rhine-orange) !important; }
+      100% { box-shadow: 0 0 0 0 rgba(223, 86, 38, 0); }
+    }
+    .is-ct-bank-flash { animation: ct-bank-flash 1.8s ease-out 1; border-color: var(--rhine-orange) !important; }
+
     /* === HUB PORTAL BACK LINK === */
     .hub-back-btn {
       display: inline-flex;
@@ -11065,7 +11271,7 @@ body.zone-realexam-active .rhine-main { padding-right: 32px; }
     </div>
 
     <!-- 正上方主客观题分段切换器 -->
-    <div class="topbar-zone-switcher is-tri-zone" id="zoneSwitcher" role="tablist" aria-label="真题分析、客观题、主观题切换">
+    <div class="topbar-zone-switcher is-quad-zone" id="zoneSwitcher" role="tablist" aria-label="真题分析、客观题、主观题、对比表切换">
       <button type="button" class="zone-seg-btn is-realexam" id="zoneBtnRealexam" data-zone="realexam" role="tab" aria-selected="false">
         <span class="zone-seg-dot" aria-hidden="true"></span>
         <span class="zone-seg-label">真题分析</span>
@@ -11080,6 +11286,11 @@ body.zone-realexam-active .rhine-main { padding-right: 32px; }
         <span class="zone-seg-dot" aria-hidden="true"></span>
         <span class="zone-seg-label">主观题</span>
         <span class="zone-seg-count mono" id="zoneSubjCount">--</span>
+      </button>
+      <button type="button" class="zone-seg-btn is-tables" id="zoneBtnTables" data-zone="tables" role="tab" aria-selected="false" title="共性对比表 · 全章节总览">
+        <span class="zone-seg-dot" aria-hidden="true"></span>
+        <span class="zone-seg-label">对比表</span>
+        <span class="zone-seg-count mono" id="zoneTablesCount">--</span>
       </button>
     </div>
 
@@ -11168,6 +11379,9 @@ body.zone-realexam-active .rhine-main { padding-right: 32px; }
 
       <!-- 视图 2：主观题背诵与默背终端 -->
       <section class="view-panel" id="view-subjective" data-zone-panel="subjective" aria-label="主观题背诵与默背终端" hidden></section>
+
+      <!-- 视图 3：共性对比表总览（整合全章节） -->
+      <section class="view-panel" id="view-tables" data-zone-panel="tables" aria-label="共性对比表总览" hidden></section>
     </main>
   </div>
 
@@ -11314,6 +11528,7 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
   var OBJECTIVES = Array.isArray(DATA.objective) ? DATA.objective : [];
   var SUBJECTIVES = Array.isArray(DATA.subjective) ? DATA.subjective : [];
   var SUMMARY_TABLES = DATA.summaryTables || {};
+  var SUMMARY_TABLE_ORDER = Array.isArray(DATA.summaryTableOrder) ? DATA.summaryTableOrder : Object.keys(SUMMARY_TABLES);
   var META = DATA.meta || {};
 
   var STORAGE_KEY = "rhine_patho_progress_v1";
@@ -11368,7 +11583,9 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
   var PAGE_SIZE = 50;
 
   var state = {
-    zone: "objective",           // "objective" | "subjective"
+    zone: "objective",           // "objective" | "subjective" | "realexam" | "tables"
+    ctChapterFilter: "all",      // 对比表总览：当前筛选章节 "all" | chapterId
+    ctSearch: "",                // 对比表总览：关键词筛选
     displayMode: "list",         // "list" | "single" (逐题沉浸)
     dockDisplayMode: "auto_fade",// "auto_fade" (下滑淡入淡出，默认) | "always" (始终常驻左下角)
     isScrolled: false,
@@ -11465,9 +11682,11 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     dom.zoneBtnRealexam = document.getElementById("zoneBtnRealexam");
     dom.zoneBtnObjective = document.getElementById("zoneBtnObjective");
     dom.zoneBtnSubjective = document.getElementById("zoneBtnSubjective");
+    dom.zoneBtnTables = document.getElementById("zoneBtnTables");
     dom.zoneObjCount = document.getElementById("zoneObjCount");
     dom.zoneSubjCount = document.getElementById("zoneSubjCount");
     dom.zoneReCount = document.getElementById("zoneReCount");
+    dom.zoneTablesCount = document.getElementById("zoneTablesCount");
     dom.sidebarHeadingLabel = document.getElementById("sidebarHeadingLabel");
 
     dom.exportProgressBtn = document.getElementById("exportProgressBtn");
@@ -11498,6 +11717,7 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     dom.viewRealexam = document.getElementById("view-realexam");
     dom.viewObjective = document.getElementById("view-objective");
     dom.viewSubjective = document.getElementById("view-subjective");
+    dom.viewTables = document.getElementById("view-tables");
     dom.questionSheetAside = document.getElementById("questionSheetAside");
 
     dom.mobileBottomNav = document.getElementById("mobileBottomNav");
@@ -12173,12 +12393,17 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
       var reMeta = window.RHINE_PATHO_REAL_EXAM && window.RHINE_PATHO_REAL_EXAM.meta;
       dom.zoneReCount.textContent = reMeta && reMeta.papers ? reMeta.papers.length + "卷" : "--";
     }
+    if (dom.zoneTablesCount) dom.zoneTablesCount.textContent = getCompareTableEntries().length + "张";
   }
 
   function renderSidebar() {
     if (!dom.chapterNav) return;
     if (state.zone === "realexam" && window.RHINE_PATHO_REX && window.RHINE_PATHO_REX.renderSidebar) {
       window.RHINE_PATHO_REX.renderSidebar();
+      return;
+    }
+    if (state.zone === "tables") {
+      renderTablesSidebar();
       return;
     }
     if (dom.sidebarHeadingLabel) dom.sidebarHeadingLabel.textContent = "章节目录";
@@ -12896,6 +13121,12 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
       "</div>" +
       '<div class="summary-table-scroll">' +
       '<table class="summary-table">' + theadHtml + tbodyHtml + "</table>" +
+      "</div>" +
+      '<div class="summary-jump-row">' +
+      '<button type="button" class="summary-jump-btn" data-jump-ct="' + escapeHtml(table.id) + '" title="一键直达顶栏「对比表」总览中的对应位置">' +
+      '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7"></path><polyline points="9 7 17 7 17 15"></polyline></svg>' +
+      "<span>对比表总览</span>" +
+      "</button>" +
       "</div>";
 
     if (bareInner) {
@@ -14102,9 +14333,359 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     );
   }
 
+  /* =========================================================================
+     共性对比表总览（顶栏第 4 专区：整合全章节 65 张对比表 + 题库一键直达）
+     ========================================================================= */
+  function getCompareTableEntries() {
+    var out = [];
+    var order = SUMMARY_TABLE_ORDER.length ? SUMMARY_TABLE_ORDER : Object.keys(SUMMARY_TABLES);
+    for (var i = 0; i < order.length; i++) {
+      var tb = SUMMARY_TABLES[order[i]];
+      if (!tb) continue;
+      out.push({ table: tb, chapter: chapterMap[tb.chapterId] || null });
+    }
+    return out;
+  }
+
+  function groupCompareTablesByChapter(entries) {
+    var groups = [];
+    var map = {};
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var key = e.table.chapterId || "__misc";
+      if (!map[key]) {
+        map[key] = { chapterId: key, chapter: e.chapter, tables: [] };
+        groups.push(map[key]);
+      }
+      map[key].tables.push(e.table);
+    }
+    groups.sort(function (a, b) {
+      var ia = 999, ib = 999;
+      for (var k = 0; k < CHAPTERS.length; k++) {
+        if (CHAPTERS[k].id === a.chapterId) ia = k;
+        if (CHAPTERS[k].id === b.chapterId) ib = k;
+      }
+      return ia - ib;
+    });
+    return groups;
+  }
+
+  function renderTablesSidebar() {
+    if (!dom.chapterNav) return;
+    var entries = getCompareTableEntries();
+    var groups = groupCompareTablesByChapter(entries);
+    var active = state.ctChapterFilter || "all";
+    if (dom.sidebarHeadingLabel) dom.sidebarHeadingLabel.textContent = "对比表导航";
+    if (dom.sidebarChapterTotal) dom.sidebarChapterTotal.textContent = entries.length + " 张";
+
+    var html = [];
+    html.push(
+      '<button type="button" class="patho-chapter-btn is-all-btn' + (active === "all" ? " is-active" : "") +
+      '" data-ct-chapter-select="all">' +
+      '<span class="patho-chapter-row">' +
+      '<span class="patho-ch-code mono">ALL</span>' +
+      '<span class="patho-ch-title">全部章节（对比表）</span>' +
+      '<span class="patho-ch-count mono">' + entries.length + "</span>" +
+      "</span>" +
+      "</button>"
+    );
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      var ch = grp.chapter;
+      var code = ch ? ch.code : "··";
+      var title = ch ? ch.title : "未归类";
+      var label = ch ? ch.label : "未归类对比表";
+      html.push(
+        '<button type="button" class="patho-chapter-btn' + (active === grp.chapterId ? " is-active" : "") +
+        '" data-ct-chapter-select="' + escapeHtml(grp.chapterId) + '" title="' + escapeHtml(label + " · " + grp.tables.length + " 张对比表") + '">' +
+        '<span class="patho-chapter-row">' +
+        '<span class="patho-ch-code mono">' + escapeHtml(code) + "</span>" +
+        '<span class="patho-ch-title">' + escapeHtml(title) + "</span>" +
+        '<span class="patho-ch-count mono">' + grp.tables.length + "张</span>" +
+        "</span>" +
+        "</button>"
+      );
+    }
+    dom.chapterNav.innerHTML = html.join("");
+  }
+
+  function buildCompareTableCardHtml(table, chapter, fallbackChId) {
+    var cols = Array.isArray(table.columns) ? table.columns : [];
+    var rows = Array.isArray(table.rows) ? table.rows : [];
+    var hayParts = [table.title || "", chapter ? chapter.label + " " + chapter.title : "", cols.join(" ")];
+    for (var r = 0; r < rows.length; r++) {
+      if (Array.isArray(rows[r])) hayParts.push(rows[r].join(" "));
+    }
+    var hay = hayParts.join(" ").toLowerCase();
+
+    var theadHtml = "<thead><tr>" + cols.map(function (c) { return "<th>" + escapeHtml(c) + "</th>"; }).join("") + "</tr></thead>";
+    var tbodyHtml = "<tbody>" + rows.map(function (row) {
+      var cells = Array.isArray(row) ? row : [];
+      return "<tr>" + cells.map(function (cell) { return "<td>" + escapeHtml(cell) + "</td>"; }).join("") + "</tr>";
+    }).join("") + "</tbody>";
+
+    return (
+      '<article class="ct-card" id="ct-' + escapeHtml(table.id) + '" data-ct-id="' + escapeHtml(table.id) +
+      '" data-ct-ch="' + escapeHtml(fallbackChId || "") + '" data-ct-text="' + escapeHtml(hay) + '">' +
+      '<div class="ct-card-head">' +
+      '<span class="cluster-table-badge">共性对比表</span>' +
+      '<h3 class="ct-card-title">' + escapeHtml(table.title || "") + "</h3>" +
+      '<span class="ct-card-id mono">' + escapeHtml(table.id || "") + "</span>" +
+      '<span class="ct-card-dim mono">' + rows.length + " 行 × " + cols.length + " 列</span>" +
+      "</div>" +
+      '<div class="summary-table-scroll"><table class="summary-table">' + theadHtml + tbodyHtml + "</table></div>" +
+      '<div class="ct-bank-jump-row">' +
+      '<button type="button" class="ct-bank-jump-btn" data-ct-bank-jump="' + escapeHtml(table.id) + '" title="点击回到「客观题」题库中这张表对应的位置">' +
+      '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 10 4 15 9 20"></polyline><path d="M20 4v7a4 4 0 0 1-4 4H4"></path></svg>' +
+      "<span>回题库对应位置</span>" +
+      "</button>" +
+      "</div>" +
+      "</article>"
+    );
+  }
+
+  function renderTablesView() {
+    if (!dom.viewTables) return;
+    var entries = getCompareTableEntries();
+    var groups = groupCompareTablesByChapter(entries);
+    var active = state.ctChapterFilter || "all";
+
+    var html = '<div class="ct-view">' +
+      '<div class="ct-hero">' +
+      '<div class="ct-hero-kicker mono">RHINE LAB // COMMON COMPARISON TABLES · ALL CHAPTERS</div>' +
+      "<h1>共性对比表 · 全章节总览</h1>" +
+      '<p class="ct-hero-desc">把《病理生理学》各章题库里的共性对比表全部汇总到这一页，按教材章节顺序排列。在「客观题」列表里每张共性对比表下方点击「对比表总览 ↗」，即可一键直达这里对应的那张表；反过来，<strong>点击这里的任意一张表</strong>（或表下方「回题库对应位置」按钮），也能直接跳回「客观题」题库里这张表所在的位置。</p>' +
+      '<div class="ct-hero-stats">' +
+      '<span class="ct-stat"><strong>' + entries.length + "</strong>张对比表</span>" +
+      '<span class="ct-stat"><strong>' + groups.length + "</strong>个章节</span>" +
+      '<span class="ct-stat"><strong>' + formatNumber(OBJECTIVES.length) + "</strong>道客观题配套</span>" +
+      "</div>" +
+      "</div>" +
+      '<div class="ct-toolbar" id="ctToolbar">' +
+      '<label class="ct-search-box">' +
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>' +
+      '<input type="search" id="ctSearchInput" class="ct-search-input" placeholder="搜索对比表标题 / 表头 / 单元格关键词（空格分隔多个关键词）" autocomplete="off" spellcheck="false" value="' + escapeHtml(state.ctSearch || "") + '" aria-label="搜索共性对比表" />' +
+      "</label>" +
+      '<span class="ct-match-note mono" id="ctMatchNote"></span>' +
+      '<button type="button" class="ct-clear-btn" data-ct-clear="1">清除筛选</button>' +
+      '<div class="ct-chips" role="group" aria-label="按章节筛选对比表">' +
+      '<button type="button" class="ct-chip' + (active === "all" ? " is-active" : "") + '" data-ct-chapter="all">全部 <em>' + entries.length + "</em></button>";
+
+    for (var cg = 0; cg < groups.length; cg++) {
+      var gch = groups[cg];
+      var chipLbl = gch.chapter ? gch.chapter.code + " " + gch.chapter.title : "未归类";
+      html += '<button type="button" class="ct-chip' + (active === gch.chapterId ? " is-active" : "") +
+        '" data-ct-chapter="' + escapeHtml(gch.chapterId) + '" title="' + escapeHtml(chipLbl + " · " + gch.tables.length + " 张对比表") + '">' +
+        escapeHtml(chipLbl) + " <em>" + gch.tables.length + "</em></button>";
+    }
+    html += "</div></div>";
+
+    for (var gi = 0; gi < groups.length; gi++) {
+      var grp = groups[gi];
+      var ch = grp.chapter;
+      html += '<section class="ct-group" data-ct-group="' + escapeHtml(grp.chapterId) + '">' +
+        '<div class="ct-group-head">' +
+        '<span class="ct-group-code mono">' + escapeHtml(ch ? "CH " + ch.code : "CH ??") + "</span>" +
+        '<h2 class="ct-group-title">' + escapeHtml(ch ? ch.label : "未归类对比表") + "</h2>" +
+        '<span class="ct-group-count mono">' + grp.tables.length + " 张表</span>" +
+        "</div>";
+      for (var ti = 0; ti < grp.tables.length; ti++) {
+        html += buildCompareTableCardHtml(grp.tables[ti], ch, grp.chapterId);
+      }
+      html += "</section>";
+    }
+
+    html += '<div class="ct-empty" id="ctEmptyState" hidden>' +
+      "<h3>没有匹配的对比表</h3>" +
+      "<p>换个关键词试试，或清除筛选查看全部 " + entries.length + " 张对比表。</p>" +
+      '<button type="button" class="ct-clear-btn" data-ct-clear="1">清除筛选</button>' +
+      "</div>" +
+      "</div>";
+
+    dom.viewTables.innerHTML = html;
+    applyCompareTableFilter();
+  }
+
+  function applyCompareTableFilter() {
+    if (!dom.viewTables) return;
+    var q = String(state.ctSearch || "").trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/).filter(function (x) { return Boolean(x); }) : [];
+    var chF = state.ctChapterFilter || "all";
+    var cards = dom.viewTables.querySelectorAll(".ct-card");
+    var visible = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var okCh = chF === "all" || card.getAttribute("data-ct-ch") === chF;
+      var okQ = true;
+      if (tokens.length) {
+        var hay = card.getAttribute("data-ct-text") || "";
+        for (var t = 0; t < tokens.length; t++) {
+          if (hay.indexOf(tokens[t]) === -1) { okQ = false; break; }
+        }
+      }
+      var show = okCh && okQ;
+      card.classList.toggle("is-ct-hidden", !show);
+      if (show) visible += 1;
+    }
+    var groups = dom.viewTables.querySelectorAll(".ct-group");
+    for (var g = 0; g < groups.length; g++) {
+      var hasVisible = Boolean(groups[g].querySelector(".ct-card:not(.is-ct-hidden)"));
+      groups[g].classList.toggle("is-ct-hidden", !hasVisible);
+    }
+    var note = document.getElementById("ctMatchNote");
+    if (note) note.textContent = (tokens.length || chF !== "all") ? "筛出 " + visible + " / " + cards.length + " 张" : "共 " + cards.length + " 张";
+    var empty = document.getElementById("ctEmptyState");
+    if (empty) empty.hidden = visible !== 0;
+
+    var chips = dom.viewTables.querySelectorAll("[data-ct-chapter]");
+    for (var c = 0; c < chips.length; c++) {
+      var chip = chips[c];
+      var isAct = chip.getAttribute("data-ct-chapter") === chF;
+      chip.classList.toggle("is-active", isAct);
+      chip.setAttribute("aria-pressed", isAct ? "true" : "false");
+    }
+    if (dom.chapterNav) {
+      var sideBtns = dom.chapterNav.querySelectorAll("[data-ct-chapter-select]");
+      for (var s = 0; s < sideBtns.length; s++) {
+        var sideAct = sideBtns[s].getAttribute("data-ct-chapter-select") === chF;
+        sideBtns[s].classList.toggle("is-active", sideAct);
+        sideBtns[s].setAttribute("aria-pressed", sideAct ? "true" : "false");
+      }
+    }
+  }
+
+  function clearCompareTableFilters() {
+    state.ctSearch = "";
+    state.ctChapterFilter = "all";
+    renderTablesView();
+  }
+
+  function scrollToCompareTable(tableId, flash) {
+    if (!dom.viewTables) return;
+    var target = dom.viewTables.querySelector('.ct-card[data-ct-id="' + tableId + '"]');
+    if (!target) return;
+    var topbarH = dom.topbar ? dom.topbar.offsetHeight : 60;
+    var toolbarEl = document.getElementById("ctToolbar");
+    var toolbarH = toolbarEl ? toolbarEl.offsetHeight : 0;
+    var y = target.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - topbarH - toolbarH - 20;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    if (flash) {
+      target.classList.remove("is-flash");
+      void target.offsetWidth;
+      target.classList.add("is-flash");
+      window.setTimeout(function () { target.classList.remove("is-flash"); }, 2200);
+    }
+  }
+
+  function jumpToCompareTable(tableId) {
+    var tbl = SUMMARY_TABLES[tableId];
+    if (!tbl) {
+      showGlobalToast("未找到编号为 " + tableId + " 的对比表");
+      return;
+    }
+    state.ctSearch = "";
+    state.ctChapterFilter = "all";
+    if (state.zone !== "tables") switchZone("tables");
+    else renderTablesView();
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        scrollToCompareTable(tableId, true);
+      });
+    });
+    showGlobalToast("已直达对比表总览：" + tbl.title);
+  }
+
+  function scrollToBankTable(tableId) {
+    if (!dom.viewObjective) return;
+    var sec = dom.viewObjective.querySelector('.obj-cluster-section[data-table-id="' + tableId + '"]');
+    if (!sec) return;
+    var topbarH = dom.topbar ? dom.topbar.offsetHeight : 60;
+    var y = sec.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - topbarH - 12;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    var flashEl = sec.querySelector(".cluster-sticky-wrap, .cluster-slim-hdr") || sec;
+    flashEl.classList.remove("is-ct-bank-flash");
+    void flashEl.offsetWidth;
+    flashEl.classList.add("is-ct-bank-flash");
+    window.setTimeout(function () { flashEl.classList.remove("is-ct-bank-flash"); }, 2200);
+    var rail = document.getElementById("rightSummaryCard");
+    if (rail) {
+      rail.classList.remove("is-ct-bank-flash");
+      void rail.offsetWidth;
+      rail.classList.add("is-ct-bank-flash");
+      window.setTimeout(function () { rail.classList.remove("is-ct-bank-flash"); }, 2200);
+    }
+  }
+
+  function jumpToBankTable(tableId) {
+    var tbl = SUMMARY_TABLES[tableId];
+    if (!tbl) {
+      showGlobalToast("未找到编号为 " + tableId + " 的对比表");
+      return;
+    }
+    var targetQ = null;
+    var targetIdx = -1;
+    for (var i = 0; i < OBJECTIVES.length; i++) {
+      if (OBJECTIVES[i].tableId === tableId) { targetQ = OBJECTIVES[i]; targetIdx = i; break; }
+    }
+    if (!targetQ) {
+      showGlobalToast("题库中暂无与这张对比表关联的题目");
+      return;
+    }
+
+    // 回题库前先还原筛选与展示方式，确保目标考点的对比表一定可见
+    state.chapterFilter = "all";
+    state.subtypeFilters = {};
+    state.statusFilter = "all";
+    state.order = "clustered";
+    state.displayMode = "list";
+    state.showTip = true;
+    state.expandChapterAll = false;
+    state.statusMenuOpen = false;
+    state.rightStatusMenuOpen = false;
+    state.focusedClusterQid = { __rightRail: targetQ.id };
+
+    var list = getObjFiltered();
+    var idx = -1;
+    for (var j = 0; j < list.length; j++) {
+      if (list[j].id === targetQ.id) { idx = j; break; }
+    }
+    if (idx === -1) idx = targetIdx;
+
+    // 按题库真实分页（B1 配伍整组不跨页）计算目标所在页
+    var units = buildObjDisplayUnits(list);
+    var pages = buildObjPages(units);
+    var pageNo = 1;
+    var pageFound = false;
+    for (var p = 0; p < pages.length && !pageFound; p++) {
+      for (var k = 0; k < pages[p].length; k++) {
+        if (pages[p][k].indices.indexOf(idx) !== -1) { pageNo = p + 1; pageFound = true; break; }
+      }
+    }
+    state.currentPage = pageNo;
+    state.singleIndex = idx;
+
+    if (state.zone !== "objective") {
+      switchZone("objective");
+    } else {
+      renderSidebar();
+      renderObjectiveView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        scrollToBankTable(tableId);
+      });
+    });
+    showGlobalToast("已回到题库：" + tbl.title);
+  }
+
   function renderActiveZone() {
     if (state.zone === "realexam") {
       if (window.RHINE_PATHO_REX && window.RHINE_PATHO_REX.render) window.RHINE_PATHO_REX.render();
+      return;
+    }
+    if (state.zone === "tables") {
+      renderTablesView();
       return;
     }
     if (state.zone === "subjective") renderSubjectiveView();
@@ -14112,11 +14693,12 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
   }
 
   function switchZone(nextZone) {
-    state.zone = nextZone === "subjective" ? "subjective" : (nextZone === "realexam" ? "realexam" : "objective");
+    state.zone = nextZone === "subjective" ? "subjective" : (nextZone === "realexam" ? "realexam" : (nextZone === "tables" ? "tables" : "objective"));
     state.statusMenuOpen = false;
     var isObj = state.zone === "objective";
     var isSubj = state.zone === "subjective";
     var isRe = state.zone === "realexam";
+    var isTb = state.zone === "tables";
 
     if (dom.zoneBtnRealexam) {
       dom.zoneBtnRealexam.classList.toggle("is-active", isRe);
@@ -14130,6 +14712,10 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
       dom.zoneBtnSubjective.classList.toggle("is-active", isSubj);
       dom.zoneBtnSubjective.setAttribute("aria-selected", isSubj ? "true" : "false");
     }
+    if (dom.zoneBtnTables) {
+      dom.zoneBtnTables.classList.toggle("is-active", isTb);
+      dom.zoneBtnTables.setAttribute("aria-selected", isTb ? "true" : "false");
+    }
     if (dom.viewRealexam) {
       dom.viewRealexam.hidden = !isRe;
       dom.viewRealexam.classList.toggle("is-active", isRe);
@@ -14142,9 +14728,15 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
       dom.viewSubjective.hidden = !isSubj;
       dom.viewSubjective.classList.toggle("is-active", isSubj);
     }
+    if (dom.viewTables) {
+      dom.viewTables.hidden = !isTb;
+      dom.viewTables.classList.toggle("is-active", isTb);
+    }
 
     document.body.classList.toggle("zone-subjective-active", isSubj);
     document.body.classList.toggle("zone-realexam-active", isRe);
+    document.body.classList.toggle("zone-tables-active", isTb);
+    if (isTb) document.body.classList.remove("has-right-summary-rail");
     document.body.classList.add("view-quiz-active");
 
     renderSidebar();
@@ -14819,8 +15411,8 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     var inField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
     if (inField || e.ctrlKey || e.metaKey || e.altKey) return;
 
-    // 真题分析专区：仅保留 Esc 关闭浮层，不触发背题/做题快捷键
-    if (state.zone === "realexam") return;
+    // 真题分析 / 对比表总览专区：仅保留 Esc 关闭浮层，不触发背题/做题快捷键
+    if (state.zone === "realexam" || state.zone === "tables") return;
 
     var norm = normalizeKeyEvent(e);
 
@@ -14995,6 +15587,17 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     if (dom.zoneBtnRealexam) dom.zoneBtnRealexam.addEventListener("click", function () { switchZone("realexam"); });
     if (dom.zoneBtnObjective) dom.zoneBtnObjective.addEventListener("click", function () { switchZone("objective"); });
     if (dom.zoneBtnSubjective) dom.zoneBtnSubjective.addEventListener("click", function () { switchZone("subjective"); });
+    if (dom.zoneBtnTables) dom.zoneBtnTables.addEventListener("click", function () { switchZone("tables"); });
+    if (dom.viewTables) {
+      dom.viewTables.addEventListener("keydown", function (e) {
+        var st = e.target;
+        if (st && st.id === "ctSearchInput" && (e.key === "Escape" || e.key === "Esc")) {
+          st.value = "";
+          state.ctSearch = "";
+          applyCompareTableFilter();
+        }
+      });
+    }
     if (dom.themeToggleBtn) dom.themeToggleBtn.addEventListener("click", function () { applyTheme(state.theme === "dark" ? "light" : "dark", true); });
 
     if (dom.mobileNavBtn) {
@@ -15078,6 +15681,44 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
         menuClosed = true;
       }
       if (menuClosed) renderActiveZone();
+
+      // 0A. 共性对比表总览：题库内一键直达 / 章节筛选 / 清除筛选
+      var ctBankBtn = target.closest("[data-ct-bank-jump]");
+      if (ctBankBtn) {
+        jumpToBankTable(ctBankBtn.getAttribute("data-ct-bank-jump"));
+        return;
+      }
+      var ctJumpBtn = target.closest("[data-jump-ct]");
+      if (ctJumpBtn) {
+        jumpToCompareTable(ctJumpBtn.getAttribute("data-jump-ct"));
+        return;
+      }
+      var ctChipBtn = target.closest("[data-ct-chapter]");
+      if (ctChipBtn) {
+        state.ctChapterFilter = ctChipBtn.getAttribute("data-ct-chapter") || "all";
+        applyCompareTableFilter();
+        return;
+      }
+      var ctSideBtn = target.closest("[data-ct-chapter-select]");
+      if (ctSideBtn) {
+        state.ctChapterFilter = ctSideBtn.getAttribute("data-ct-chapter-select") || "all";
+        closeMobileSidebar();
+        applyCompareTableFilter();
+        return;
+      }
+      if (target.closest("[data-ct-clear]")) {
+        clearCompareTableFilters();
+        return;
+      }
+      // 点击对比表总览中的任意一张表（未拖选文字时）→ 跳回题库对应位置
+      var ctCardEl = target.closest("#view-tables .ct-card");
+      if (ctCardEl && state.zone === "tables") {
+        var ctSelText = window.getSelection ? String(window.getSelection()) : "";
+        if (!ctSelText) {
+          jumpToBankTable(ctCardEl.getAttribute("data-ct-id"));
+          return;
+        }
+      }
 
       // 0. 右侧栏专属控件 & 方案 C 总结表折叠切换
       if (target.closest("[data-scroll-top]")) {
@@ -15661,6 +16302,11 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
 
     document.addEventListener("input", function (e) {
       var t = e.target;
+      if (t && t.id === "ctSearchInput") {
+        state.ctSearch = t.value || "";
+        applyCompareTableFilter();
+        return;
+      }
       if (t && t.hasAttribute("data-visual-param")) {
         var param = t.getAttribute("data-visual-param");
         var val = parseFloat(t.value);
