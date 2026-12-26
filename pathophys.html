@@ -11170,6 +11170,91 @@ body.zone-realexam-active .rhine-main { padding-right: 32px; }
     }
     .is-ct-bank-flash { animation: ct-bank-flash 1.8s ease-out 1; border-color: var(--rhine-orange) !important; }
 
+    /* ==========================================================================
+       PATHO · 顶栏第 5 专区：执业医师真题（五段切换器 + 真题题库）
+       ========================================================================== */
+    .topbar-zone-switcher.has-pract-zone { gap: 2px; padding: 3px; }
+    .topbar-zone-switcher.has-pract-zone .zone-seg-btn { padding: 0 8px; font-size: 12.5px; }
+    .zone-seg-btn.is-pract.is-active {
+      background: var(--rhine-blue-soft);
+      border-color: var(--rhine-blue-border);
+      color: var(--rhine-blue);
+    }
+    .zone-seg-btn.is-pract.is-active .zone-seg-dot { background: var(--rhine-blue); }
+    .zone-seg-btn.is-pract.is-active .zone-seg-count { background: var(--rhine-blue-soft); color: var(--rhine-blue); }
+
+    body.zone-pract-active .mobile-bottom-nav { display: none !important; }
+    @media (max-width: 1420px) {
+      .topbar-zone-switcher.has-pract-zone .zone-seg-count { display: none; }
+    }
+    @media (max-width: 1240px) and (min-width: 781px) {
+      .topbar-zone-switcher.has-pract-zone .zone-seg-btn { padding: 0 6px; font-size: 11.5px; gap: 4px; }
+    }
+    @media (max-width: 780px) {
+      .topbar-zone-switcher.has-pract-zone { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+      .topbar-zone-switcher.has-pract-zone .zone-seg-btn { padding: 0 2px; font-size: 10.5px; gap: 2px; }
+      .topbar-zone-switcher.has-pract-zone .zone-seg-count { display: none; }
+      body.zone-pract-active .rhine-main { padding: 14px 12px 60px; }
+    }
+
+    .pr-view { display: block; }
+    .pr-dock { margin-bottom: 8px; }
+
+    .pr-year-badge {
+      font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 2px;
+      color: var(--rhine-blue); background: var(--rhine-blue-soft);
+      border: 1px solid var(--rhine-blue-border);
+    }
+    .pr-year-hl {
+      color: var(--rhine-blue); background: var(--rhine-blue-soft);
+      border-radius: 2px; padding: 0 2px; font-weight: 600;
+    }
+
+    .pr-chapter-sep {
+      display: flex; align-items: baseline; gap: 8px; margin: 14px 2px 8px;
+      font-size: 13px; font-weight: 700; color: var(--ink-primary);
+    }
+    .pr-chapter-sep:first-child { margin-top: 2px; }
+    .pr-chapter-sep-code {
+      font-size: 11px; color: var(--rhine-blue); background: var(--rhine-blue-soft);
+      border: 1px solid var(--rhine-blue-border); padding: 1px 6px; border-radius: 2px;
+    }
+    .pr-chapter-sep-cnt { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--ink-muted); }
+
+    /* 遮罩自测提示行 */
+    .pr-mask-hint {
+      margin-top: 8px; font-size: 11.5px; color: var(--ink-faint);
+    }
+
+    /* 共用题干聚合卡（DIC 第 11 题） */
+    .pr-group-card .pr-group-stem {
+      padding: 10px 12px; margin-bottom: 10px;
+      border-left: 3px solid var(--rhine-blue);
+      background: var(--bg-subtle); border-radius: 0 4px 4px 0;
+      font-size: 14.5px; line-height: 1.8; color: var(--ink-primary);
+    }
+    .pr-gsub { padding: 12px 0 4px; border-top: 1px dashed var(--border-subtle); margin-top: 4px; }
+    .pr-gsub-head {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+    }
+    .pr-gsub-head .quiz-card-head-right { margin-left: auto; }
+    .pr-gsub-no { font-size: 12.5px; font-weight: 700; color: var(--rhine-blue); }
+    .pr-gsub-stem {
+      font-size: 14.5px; font-weight: 600; line-height: 1.75; color: var(--ink-primary); margin-bottom: 8px;
+    }
+    .pr-gsub .quiz-options { margin-top: 0; }
+
+    .pr-empty {
+      padding: 42px 20px; text-align: center; border: 1px dashed var(--border-grid);
+      border-radius: 8px; color: var(--ink-muted); margin-top: 8px;
+    }
+    .pr-empty h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink-primary); }
+    .pr-empty p { margin: 0 0 12px; font-size: 13px; }
+
+    @media (max-width: 780px) {
+      .pr-gsub-head .quiz-card-head-right { margin-left: 0; }
+    }
+
     /* === HUB PORTAL BACK LINK === */
     .hub-back-btn {
       display: inline-flex;
@@ -11271,7 +11356,7 @@ body.zone-realexam-active .rhine-main { padding-right: 32px; }
     </div>
 
     <!-- 正上方主客观题分段切换器 -->
-    <div class="topbar-zone-switcher is-quad-zone" id="zoneSwitcher" role="tablist" aria-label="真题分析、客观题、主观题、对比表切换">
+    <div class="topbar-zone-switcher is-quad-zone has-pract-zone" id="zoneSwitcher" role="tablist" aria-label="真题分析、客观题、主观题、对比表、执业医师真题切换">
       <button type="button" class="zone-seg-btn is-realexam" id="zoneBtnRealexam" data-zone="realexam" role="tab" aria-selected="false">
         <span class="zone-seg-dot" aria-hidden="true"></span>
         <span class="zone-seg-label">真题分析</span>
@@ -11291,6 +11376,11 @@ body.zone-realexam-active .rhine-main { padding-right: 32px; }
         <span class="zone-seg-dot" aria-hidden="true"></span>
         <span class="zone-seg-label">对比表</span>
         <span class="zone-seg-count mono" id="zoneTablesCount">--</span>
+      </button>
+      <button type="button" class="zone-seg-btn is-pract" id="zoneBtnPract" data-zone="pract" role="tab" aria-selected="false" title="执业医师真题 · 13 章 234 题">
+        <span class="zone-seg-dot" aria-hidden="true"></span>
+        <span class="zone-seg-label">执业医师真题</span>
+        <span class="zone-seg-count mono" id="zonePractCount">--</span>
       </button>
     </div>
 
@@ -11382,6 +11472,9 @@ body.zone-realexam-active .rhine-main { padding-right: 32px; }
 
       <!-- 视图 3：共性对比表总览（整合全章节） -->
       <section class="view-panel" id="view-tables" data-zone-panel="tables" aria-label="共性对比表总览" hidden></section>
+
+      <!-- 视图 4：执业医师真题（13 章 234 题） -->
+      <section class="view-panel" id="view-pract" data-zone-panel="pract" aria-label="执业医师真题" hidden></section>
     </main>
   </div>
 
@@ -11583,7 +11676,7 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
   var PAGE_SIZE = 50;
 
   var state = {
-    zone: "objective",           // "objective" | "subjective" | "realexam" | "tables"
+    zone: "objective",           // "objective" | "subjective" | "realexam" | "tables" | "pract"
     ctChapterFilter: "all",      // 对比表总览：当前筛选章节 "all" | chapterId
     ctSearch: "",                // 对比表总览：关键词筛选
     displayMode: "list",         // "list" | "single" (逐题沉浸)
@@ -11687,6 +11780,8 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     dom.zoneSubjCount = document.getElementById("zoneSubjCount");
     dom.zoneReCount = document.getElementById("zoneReCount");
     dom.zoneTablesCount = document.getElementById("zoneTablesCount");
+    dom.zoneBtnPract = document.getElementById("zoneBtnPract");
+    dom.zonePractCount = document.getElementById("zonePractCount");
     dom.sidebarHeadingLabel = document.getElementById("sidebarHeadingLabel");
 
     dom.exportProgressBtn = document.getElementById("exportProgressBtn");
@@ -11718,6 +11813,7 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     dom.viewObjective = document.getElementById("view-objective");
     dom.viewSubjective = document.getElementById("view-subjective");
     dom.viewTables = document.getElementById("view-tables");
+    dom.viewPract = document.getElementById("view-pract");
     dom.questionSheetAside = document.getElementById("questionSheetAside");
 
     dom.mobileBottomNav = document.getElementById("mobileBottomNav");
@@ -11913,7 +12009,8 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
       wrongBook: state.wrongBook,
       practiceAnswers: state.practiceAnswers,
       keyMap: state.keyMap,
-      realExam: (window.RHINE_PATHO_REX && window.RHINE_PATHO_REX.getAnswers) ? window.RHINE_PATHO_REX.getAnswers() : undefined
+      realExam: (window.RHINE_PATHO_REX && window.RHINE_PATHO_REX.getAnswers) ? window.RHINE_PATHO_REX.getAnswers() : undefined,
+      pract: (window.RHINE_PATHO_PRACT && window.RHINE_PATHO_PRACT.getProgress) ? window.RHINE_PATHO_PRACT.getProgress() : undefined
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
     var url = URL.createObjectURL(blob);
@@ -11978,13 +12075,21 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
         if (parsed.realExam && window.RHINE_PATHO_REX && window.RHINE_PATHO_REX.setAnswers) {
           window.RHINE_PATHO_REX.setAnswers(parsed.realExam);
         }
+        if (parsed.pract && window.RHINE_PATHO_PRACT && window.RHINE_PATHO_PRACT.setProgress) {
+          window.RHINE_PATHO_PRACT.setProgress(parsed.pract);
+        }
         saveProgress();
         renderSidebar();
         renderActiveZone();
+        var practToast = "";
+        if (parsed.pract && window.RHINE_PATHO_PRACT && window.RHINE_PATHO_PRACT.getProgress) {
+          var pg = window.RHINE_PATHO_PRACT.getProgress();
+          practToast = " · 执医已斩 " + Object.keys(pg.mastered || {}).length + " / 强化 " + Object.keys(pg.starred || {}).length;
+        }
         showGlobalToast(
           "进度导入成功：已斩 " + Object.keys(validMastered).length +
           " · 强化 " + Object.keys(validStarred).length +
-          " · 错题 " + Object.keys(validWrong).length
+          " · 错题 " + Object.keys(validWrong).length + practToast
         );
       } catch (err) {
         showGlobalToast("导入失败：请检查是否为有效的进度 JSON 文件");
@@ -12404,6 +12509,10 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     }
     if (state.zone === "tables") {
       renderTablesSidebar();
+      return;
+    }
+    if (state.zone === "pract") {
+      if (window.RHINE_PATHO_PRACT && window.RHINE_PATHO_PRACT.renderSidebar) window.RHINE_PATHO_PRACT.renderSidebar();
       return;
     }
     if (dom.sidebarHeadingLabel) dom.sidebarHeadingLabel.textContent = "章节目录";
@@ -14448,37 +14557,8 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     if (!dom.viewTables) return;
     var entries = getCompareTableEntries();
     var groups = groupCompareTablesByChapter(entries);
-    var active = state.ctChapterFilter || "all";
 
-    var html = '<div class="ct-view">' +
-      '<div class="ct-hero">' +
-      '<div class="ct-hero-kicker mono">RHINE LAB // COMMON COMPARISON TABLES · ALL CHAPTERS</div>' +
-      "<h1>共性对比表 · 全章节总览</h1>" +
-      '<p class="ct-hero-desc">把《病理生理学》各章题库里的共性对比表全部汇总到这一页，按教材章节顺序排列。在「客观题」列表里每张共性对比表下方点击「对比表总览 ↗」，即可一键直达这里对应的那张表；反过来，<strong>点击这里的任意一张表</strong>（或表下方「回题库对应位置」按钮），也能直接跳回「客观题」题库里这张表所在的位置。</p>' +
-      '<div class="ct-hero-stats">' +
-      '<span class="ct-stat"><strong>' + entries.length + "</strong>张对比表</span>" +
-      '<span class="ct-stat"><strong>' + groups.length + "</strong>个章节</span>" +
-      '<span class="ct-stat"><strong>' + formatNumber(OBJECTIVES.length) + "</strong>道客观题配套</span>" +
-      "</div>" +
-      "</div>" +
-      '<div class="ct-toolbar" id="ctToolbar">' +
-      '<label class="ct-search-box">' +
-      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>' +
-      '<input type="search" id="ctSearchInput" class="ct-search-input" placeholder="搜索对比表标题 / 表头 / 单元格关键词（空格分隔多个关键词）" autocomplete="off" spellcheck="false" value="' + escapeHtml(state.ctSearch || "") + '" aria-label="搜索共性对比表" />' +
-      "</label>" +
-      '<span class="ct-match-note mono" id="ctMatchNote"></span>' +
-      '<button type="button" class="ct-clear-btn" data-ct-clear="1">清除筛选</button>' +
-      '<div class="ct-chips" role="group" aria-label="按章节筛选对比表">' +
-      '<button type="button" class="ct-chip' + (active === "all" ? " is-active" : "") + '" data-ct-chapter="all">全部 <em>' + entries.length + "</em></button>";
-
-    for (var cg = 0; cg < groups.length; cg++) {
-      var gch = groups[cg];
-      var chipLbl = gch.chapter ? gch.chapter.code + " " + gch.chapter.title : "未归类";
-      html += '<button type="button" class="ct-chip' + (active === gch.chapterId ? " is-active" : "") +
-        '" data-ct-chapter="' + escapeHtml(gch.chapterId) + '" title="' + escapeHtml(chipLbl + " · " + gch.tables.length + " 张对比表") + '">' +
-        escapeHtml(chipLbl) + " <em>" + gch.tables.length + "</em></button>";
-    }
-    html += "</div></div>";
+    var html = '<div class="ct-view">';
 
     for (var gi = 0; gi < groups.length; gi++) {
       var grp = groups[gi];
@@ -14495,12 +14575,7 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
       html += "</section>";
     }
 
-    html += '<div class="ct-empty" id="ctEmptyState" hidden>' +
-      "<h3>没有匹配的对比表</h3>" +
-      "<p>换个关键词试试，或清除筛选查看全部 " + entries.length + " 张对比表。</p>" +
-      '<button type="button" class="ct-clear-btn" data-ct-clear="1">清除筛选</button>' +
-      "</div>" +
-      "</div>";
+    html += "</div>";
 
     dom.viewTables.innerHTML = html;
     applyCompareTableFilter();
@@ -14688,17 +14763,22 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
       renderTablesView();
       return;
     }
+    if (state.zone === "pract") {
+      if (window.RHINE_PATHO_PRACT && window.RHINE_PATHO_PRACT.render) window.RHINE_PATHO_PRACT.render();
+      return;
+    }
     if (state.zone === "subjective") renderSubjectiveView();
     else renderObjectiveView();
   }
 
   function switchZone(nextZone) {
-    state.zone = nextZone === "subjective" ? "subjective" : (nextZone === "realexam" ? "realexam" : (nextZone === "tables" ? "tables" : "objective"));
+    state.zone = nextZone === "subjective" ? "subjective" : (nextZone === "realexam" ? "realexam" : (nextZone === "tables" ? "tables" : (nextZone === "pract" ? "pract" : "objective")));
     state.statusMenuOpen = false;
     var isObj = state.zone === "objective";
     var isSubj = state.zone === "subjective";
     var isRe = state.zone === "realexam";
     var isTb = state.zone === "tables";
+    var isPr = state.zone === "pract";
 
     if (dom.zoneBtnRealexam) {
       dom.zoneBtnRealexam.classList.toggle("is-active", isRe);
@@ -14716,6 +14796,10 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
       dom.zoneBtnTables.classList.toggle("is-active", isTb);
       dom.zoneBtnTables.setAttribute("aria-selected", isTb ? "true" : "false");
     }
+    if (dom.zoneBtnPract) {
+      dom.zoneBtnPract.classList.toggle("is-active", isPr);
+      dom.zoneBtnPract.setAttribute("aria-selected", isPr ? "true" : "false");
+    }
     if (dom.viewRealexam) {
       dom.viewRealexam.hidden = !isRe;
       dom.viewRealexam.classList.toggle("is-active", isRe);
@@ -14732,11 +14816,16 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
       dom.viewTables.hidden = !isTb;
       dom.viewTables.classList.toggle("is-active", isTb);
     }
+    if (dom.viewPract) {
+      dom.viewPract.hidden = !isPr;
+      dom.viewPract.classList.toggle("is-active", isPr);
+    }
 
     document.body.classList.toggle("zone-subjective-active", isSubj);
     document.body.classList.toggle("zone-realexam-active", isRe);
     document.body.classList.toggle("zone-tables-active", isTb);
-    if (isTb) document.body.classList.remove("has-right-summary-rail");
+    document.body.classList.toggle("zone-pract-active", isPr);
+    if (isTb || isPr) document.body.classList.remove("has-right-summary-rail");
     document.body.classList.add("view-quiz-active");
 
     renderSidebar();
@@ -15411,8 +15500,8 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     var inField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
     if (inField || e.ctrlKey || e.metaKey || e.altKey) return;
 
-    // 真题分析 / 对比表总览专区：仅保留 Esc 关闭浮层，不触发背题/做题快捷键
-    if (state.zone === "realexam" || state.zone === "tables") return;
+    // 真题分析 / 对比表总览 / 执业医师真题专区：不触发背题/做题快捷键（执业医师真题由自身模块处理 M / ← →）
+    if (state.zone === "realexam" || state.zone === "tables" || state.zone === "pract") return;
 
     var norm = normalizeKeyEvent(e);
 
@@ -15588,6 +15677,7 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     if (dom.zoneBtnObjective) dom.zoneBtnObjective.addEventListener("click", function () { switchZone("objective"); });
     if (dom.zoneBtnSubjective) dom.zoneBtnSubjective.addEventListener("click", function () { switchZone("subjective"); });
     if (dom.zoneBtnTables) dom.zoneBtnTables.addEventListener("click", function () { switchZone("tables"); });
+    if (dom.zoneBtnPract) dom.zoneBtnPract.addEventListener("click", function () { switchZone("pract"); });
     if (dom.viewTables) {
       dom.viewTables.addEventListener("keydown", function (e) {
         var st = e.target;
@@ -16330,6 +16420,8 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
     switchZone: switchZone,
     locateQuestionBySpec: locateQuestionBySpec,
     showToast: showGlobalToast,
+    getKeyMap: function () { return { prev: state.keyMap.prev, next: state.keyMap.next }; },
+    getDockDisplayMode: function () { return state.dockDisplayMode; },
     openChapter: function (zone, chapterId) {
       if (!chapterMap[chapterId]) return;
       if (zone === "subjective") {
@@ -17425,6 +17517,1507 @@ window.RHINE_PATHO_REAL_EXAM = {"meta":{"subject":"病理生理学","title":"《
       if (obj.revealed && typeof obj.revealed === "object") state.revealed = obj.revealed;
       saveState();
       if (state.active) renderListOnly();
+    }
+  };
+})();
+
+</script>
+
+<script>
+/* === INLINED: 执业医师真题数据（13 章 234 题，源自 2026-12-26 Downloads 的 13 份 docx） === */
+window.RHINE_PATHO_PRACT_DATA = {"meta":{"title":"执业医师真题","total":234,"chapterCount":13,"note":"来源：Downloads 13 份 docx（疾病概论/水电解质/酸碱/发热/缺氧/应激/IRI/DIC/休克/心衰/呼衰/肝性脑病/肾衰），共 13 章 234 题"},"chapters":[{"id":"ch02","num":2,"code":"02","label":"第2章 疾病概论","title":"疾病概论","count":1},{"id":"ch03","num":3,"code":"03","label":"第3章 水、电解质代谢紊乱","title":"水、电解质代谢紊乱","count":22},{"id":"ch04","num":4,"code":"04","label":"第4章 酸碱平衡紊乱","title":"酸碱平衡紊乱","count":37},{"id":"ch06","num":6,"code":"06","label":"第6章 发热","title":"发热","count":8},{"id":"ch07","num":7,"code":"07","label":"第7章 缺氧","title":"缺氧","count":13},{"id":"ch09","num":9,"code":"09","label":"第9章 应激","title":"应激","count":13},{"id":"ch12","num":12,"code":"12","label":"第12章 缺血再灌注损伤","title":"缺血再灌注损伤","count":2},{"id":"ch13","num":13,"code":"13","label":"第13章 休克","title":"休克","count":20},{"id":"ch14","num":14,"code":"14","label":"第14章 凝血与抗凝血平衡紊乱","title":"凝血与抗凝血平衡紊乱","count":14},{"id":"ch15","num":15,"code":"15","label":"第15章 心功能不全","title":"心功能不全","count":27},{"id":"ch16","num":16,"code":"16","label":"第16章 肺功能不全","title":"肺功能不全","count":32},{"id":"ch17","num":17,"code":"17","label":"第17章 肝功能不全","title":"肝功能不全","count":21},{"id":"ch18","num":18,"code":"18","label":"第18章 肾功能不全","title":"肾功能不全","count":24}],"groups":{"g_ch14_11":{"id":"g_ch14_11","chapterId":"ch14","stem":"2008U2-136 女，50岁。高热,寒战5天，意识模糊1天。既往体健。查体: T39℃，P120次/分，R22次/分，BP80/50mmHg，皮肤散在出血点和瘀斑，双肺未见异常心率120次/分，律齐，腹软，肝肋下0.5cm。，脾肋下及边。检查: Hb100g/L,WBC 25.3×109/L，血培养示大肠埃希菌生长，PT1秒（正常对照13秒)，INR2.1，血纤维蛋白原定量108g/L。诊断为大肠埃希菌败血症可能合并DIC。","subCount":3,"qids":["pr_ch14_11","pr_ch14_12","pr_ch14_13"]}},"questions":[{"id":"pr_ch02_01","chapterId":"ch02","seq":1,"stem":"以下关于脑死亡标准说法正确的是（2023）","options":[{"k":"A","t":"有利于提供评判患者死亡的科学依据"},{"k":"B","t":"目的是节约卫生资源"},{"k":"C","t":"实施器官捐献的必然要求"},{"k":"D","t":"心肺功能必须完全丧失"},{"k":"E","t":"判断患者死亡的唯一标准"}],"answer":"A","answerIndex":0,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch03_01","chapterId":"ch03","seq":1,"stem":"2022高钾血症引起心功能损害的心电图表现","options":[{"k":"A","t":"T波低平，QRS宽大畸形"},{"k":"B","t":"T波增宽，QT间期延长"},{"k":"C","t":"T波高尖，QT间期缩短"},{"k":"D","t":"T波低平，病理性Q波"},{"k":"E","t":"T波增宽，病理性Q波"}],"answer":"C","answerIndex":2,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch03_02","chapterId":"ch03","seq":2,"stem":"2013高钾血症常见的临床表现是","options":[{"k":"A","t":"心动过缓"},{"k":"B","t":"肠蠕动消失"},{"k":"C","t":"四肢肌张力增强"},{"k":"D","t":"恶心、呕吐"},{"k":"E","t":"腹胀"}],"answer":"A","answerIndex":0,"groupId":null,"year":2013,"hits":[]},{"id":"pr_ch03_03","chapterId":"ch03","seq":3,"stem":"2018高钾血症的常见原因是","options":[{"k":"A","t":"挤压综合征"},{"k":"B","t":"长期饥饿状态"},{"k":"C","t":"反复呕吐"},{"k":"D","t":"盐皮质激素过多"},{"k":"E","t":"长期胃肠减压"}],"answer":"A","answerIndex":0,"groupId":null,"year":2018,"hits":[{"id":"P2026B_5","label":"2026B·Q5","paper":"P2026B","qno":5,"points":1}]},{"id":"pr_ch03_04","chapterId":"ch03","seq":4,"stem":"2004低钾血症少见于","options":[{"k":"A","t":"长期进食不足"},{"k":"B","t":"持续胃肠减压"},{"k":"C","t":"碱中毒"},{"k":"D","t":"急性肾衰竭"},{"k":"E","t":"大量输入葡萄糖和胰岛素"}],"answer":"D","answerIndex":3,"groupId":null,"year":2004,"hits":[]},{"id":"pr_ch03_05","chapterId":"ch03","seq":5,"stem":"2006低钾血症一般不表现为","options":[{"k":"A","t":"碱中毒"},{"k":"B","t":"碱性尿"},{"k":"C","t":"心电图出现U波"},{"k":"D","t":"恶心呕吐"},{"k":"E","t":"腱反射减弱"}],"answer":"B","answerIndex":1,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch03_06","chapterId":"ch03","seq":6,"stem":"2000低钾血症错误的临床表现是","options":[{"k":"A","t":"肌无力为最早的临床表现"},{"k":"B","t":"均有典型的心电图改变"},{"k":"C","t":"常与镁缺乏同时存在"},{"k":"D","t":"严重时可发生多尿"},{"k":"E","t":"发生碱中毒时尿呈酸性"}],"answer":"B","answerIndex":1,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch03_07","chapterId":"ch03","seq":7,"stem":"2001低钾血症时，最早出现的临床表现是","options":[{"k":"A","t":"心电图改变"},{"k":"B","t":"肌乏力"},{"k":"C","t":"口苦、恶心"},{"k":"D","t":"心脏传导阻滞"},{"k":"E","t":"心脏节律异常"}],"answer":"B","answerIndex":1,"groupId":null,"year":2001,"hits":[]},{"id":"pr_ch03_08","chapterId":"ch03","seq":8,"stem":"2006治疗高渗性脱水，理想的液体是","options":[{"k":"A","t":"5%碳酸氢钠液"},{"k":"B","t":"10%葡萄糖液"},{"k":"C","t":"0.9%氯化钠液"},{"k":"D","t":"0.45%氯化钠液"},{"k":"E","t":"平衡盐溶液"}],"answer":"D","answerIndex":3,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch03_09","chapterId":"ch03","seq":9,"stem":"2015低渗性脱水危及患儿生命的常见情况是","options":[{"k":"A","t":"低钾血症"},{"k":"B","t":"低钙血症"},{"k":"C","t":"低血容量休克"},{"k":"D","t":"代谢性酸中毒"},{"k":"E","t":"中枢神经系统并发症"}],"answer":"C","answerIndex":2,"groupId":null,"year":2015,"hits":[]},{"id":"pr_ch03_10","chapterId":"ch03","seq":10,"stem":"2004治疗等渗性脱水理想的液体是","options":[{"k":"A","t":"5%碳酸氢钠"},{"k":"B","t":"等渗盐水"},{"k":"C","t":"平衡盐溶液"},{"k":"D","t":"5%葡萄糖"},{"k":"E","t":"小分子右旋糖酐"}],"answer":"C","answerIndex":2,"groupId":null,"year":2004,"hits":[]},{"id":"pr_ch03_11","chapterId":"ch03","seq":11,"stem":"2004小儿符合中度等渗性脱水的是","options":[{"k":"A","t":"失水量占体重的6%，血清钠155mmol/L"},{"k":"B","t":"失水量占体重的3%，血清钠135mmol/L"},{"k":"C","t":"失水量占体重的7%，血清钠120mmol/L"},{"k":"D","t":"失水量占体重的8%，血清钠140mmol/L"},{"k":"E","t":"失水量占体重的11%，血清钠140mmol/L"}],"answer":"D","answerIndex":3,"groupId":null,"year":2004,"hits":[]},{"id":"pr_ch03_12","chapterId":"ch03","seq":12,"stem":"2004急性肾功能衰竭少尿期或无尿期出现水中毒的常见原因是","options":[{"k":"A","t":"钠中毒"},{"k":"B","t":"酸中毒"},{"k":"C","t":"未严格限制入水量"},{"k":"D","t":"体内内生水过多"},{"k":"E","t":"抗利尿激素增加"}],"answer":"C","answerIndex":2,"groupId":null,"year":2004,"hits":[]},{"id":"pr_ch03_13","chapterId":"ch03","seq":13,"stem":"2023肾炎性水肿的主要原因是","options":[{"k":"A","t":"胶体压降低"},{"k":"B","t":"静水压增高"},{"k":"C","t":"血管通透性增高"},{"k":"D","t":"水钠潴留"},{"k":"E","t":"肾小球滤过率下降"}],"answer":"E","answerIndex":4,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch03_14","chapterId":"ch03","seq":14,"stem":"2007导致肺水肿最直接的原因是","options":[{"k":"A","t":"肺动脉压升高"},{"k":"B","t":"右心室压升高"},{"k":"C","t":"肺静脉压升高"},{"k":"D","t":"左心室舒张压升高"},{"k":"E","t":"右心房压升高"}],"answer":"C","answerIndex":2,"groupId":null,"year":2007,"hits":[]},{"id":"pr_ch03_15","chapterId":"ch03","seq":15,"stem":"2004心力衰竭患者水肿通常出现在","options":[{"k":"A","t":"眼睑"},{"k":"B","t":"双手"},{"k":"C","t":"颜面"},{"k":"D","t":"身体最低部位"},{"k":"E","t":"腹部"}],"answer":"D","answerIndex":3,"groupId":null,"year":2004,"hits":[]},{"id":"pr_ch03_16","chapterId":"ch03","seq":16,"stem":"2018女，50岁。双下肢水肿10余年，晨轻暮重，无眼睑水肿和泡沫尿。查体： BP 130/70 mmHg，双肺呼吸音清，心界不大，心率87次/分，律齐，腹软，肝脾肋下未触及，移动性浊音阴 性，双下肢凹陷性水肿，浅静脉呈蚯蚓状改变。该患者下肢水肿的最可能原因是（　　）。","options":[{"k":"A","t":"下肢静脉压增高"},{"k":"B","t":"血浆胶体渗透压降低"},{"k":"C","t":"淋巴液回流受阻"},{"k":"D","t":"血浆晶体渗透压降低"},{"k":"E","t":"心肌收缩力降低"}],"answer":"A","answerIndex":0,"groupId":null,"year":2018,"hits":[]},{"id":"pr_ch03_17","chapterId":"ch03","seq":17,"stem":"2018男，65岁。间断腹痛伴呕吐、乏力、少尿6小时，呕吐量大，无口渴。5年前行“急性 重症胰腺炎腹腔引流术”。此时患者最可能的水电解质平衡紊乱是（　　）。","options":[{"k":"A","t":"等渗性缺水"},{"k":"B","t":"高渗性缺水"},{"k":"C","t":"低渗性缺水"},{"k":"D","t":"高钾血症"},{"k":"E","t":"稀释性低钠血症"}],"answer":"A","answerIndex":0,"groupId":null,"year":2018,"hits":[]},{"id":"pr_ch03_18","chapterId":"ch03","seq":18,"stem":"2018女孩，1岁。腹泻4天。每日大便10余次，为蛋花汤水样便，伴呕吐、尿少。查体：T 38.5℃， 前囟、眼窝凹陷，皮肤弹性差，四肢稍凉。实验室检查：血WBC 6.0×109 /L，血Na＋ 127mmo l/L， K＋ 3.7mmol/L，BE －15mmol/L。最可能的诊断是腹泻病伴（　　）。","options":[{"k":"A","t":"中度等渗性脱水，代谢性碱中毒"},{"k":"B","t":"重度等渗性脱水，代谢性碱中毒"},{"k":"C","t":"轻度低渗性脱水，代谢性碱中毒"},{"k":"D","t":"轻度等渗性脱水，代谢性酸中毒"},{"k":"E","t":"中度低渗性脱水，代谢性酸中毒"}],"answer":"E","answerIndex":4,"groupId":null,"year":2018,"hits":[]},{"id":"pr_ch03_19","chapterId":"ch03","seq":19,"stem":"2019急性肾功能不全少尿期出现高钾血症的主要原因是（　　）。","options":[{"k":"A","t":"钾摄入过多"},{"k":"B","t":"肾排钾减少"},{"k":"C","t":"输入过多库存血"},{"k":"D","t":"分解代谢增强，钾从细胞内溢出"},{"k":"E","t":"代谢性酸中毒，钾从细胞内溢出"}],"answer":"B","answerIndex":1,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch03_20","chapterId":"ch03","seq":20,"stem":"2019患者因腹泻引起尿量减少的主要机制是（　　）。","options":[{"k":"A","t":"血浆晶体渗透压升高，血管升压素分泌减少"},{"k":"B","t":"血浆胶体渗透压降低，血管紧张素分泌减少"},{"k":"C","t":"血浆胶体渗透压降低，血管紧张素分泌增加"},{"k":"D","t":"血浆晶体渗透压降低，醛固酮分泌增加"},{"k":"E","t":"血浆晶体渗透压升高，血管升压素分泌增加"}],"answer":"E","answerIndex":4,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch03_21","chapterId":"ch03","seq":21,"stem":"2019女，45岁。发热、胸闷2周，伴膝关节疼痛不适，胸部X线片示右侧中等量胸腔积液，胸腔积 液常规检查示有核细胞数1200×104 /L，单核细胞0.87，多核细胞0.10，间皮细胞0.03，LDH320 U/L，ADA54U/L，总蛋白45g/L。该患者胸腔积液产生的最主要机制是（　　）。","options":[{"k":"A","t":"胸膜毛细血管通透性增加"},{"k":"B","t":"胸膜毛细血管内静水压升高"},{"k":"C","t":"胸膜腔内胶体渗透压增加"},{"k":"D","t":"血浆胶体渗透压降低"},{"k":"E","t":"淋巴管阻塞"}],"answer":"A","answerIndex":0,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch03_22","chapterId":"ch03","seq":22,"stem":"2021男，22岁，晨起眼睑水肿4个月，查体：可见颜面、下肢水肿。尿常规：尿蛋白（＋＋ ＋＋），其水肿原因主要考虑为（　　）。","options":[{"k":"A","t":"毛细血管血压增高"},{"k":"B","t":"血浆胶体渗透压降低"},{"k":"C","t":"淋巴回流受阻"},{"k":"D","t":"组织液静水压降低"},{"k":"E","t":"组织液胶体渗透压升高"}],"answer":"B","answerIndex":1,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch04_01","chapterId":"ch04","seq":1,"stem":"女，35岁。下肢严重挤压伤2小时。查体:BP105/70mmHg。实验室检查:血清K+6.Ommol/L，Na+138mmol/L, Cl-105mmol/L。该患者最可能出现的酸碱平衡紊乱是（2019）","options":[{"k":"A","t":"细胞外液碱中毒、尿液呈酸性"},{"k":"B","t":"细胞外液酸中毒、尿液呈酸性"},{"k":"C","t":"细胞外液酸中毒、尿液呈碱性"},{"k":"D","t":"细胞内液碱中毒、尿液呈酸性"},{"k":"E","t":"细胞外液碱中毒、尿液呈碱性"}],"answer":"C","answerIndex":2,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch04_02","chapterId":"ch04","seq":2,"stem":"肺泡通气不足容易造成的酸碱失衡是（2022）","options":[{"k":"A","t":"呼碱"},{"k":"B","t":"呼酸合并代碱"},{"k":"C","t":"代碱"},{"k":"D","t":"呼酸合并代酸"},{"k":"E","t":"呼酸"}],"answer":"E","answerIndex":4,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch04_03","chapterId":"ch04","seq":3,"stem":"急性肾衰竭少尿期最常见的酸碱失衡是（2008）","options":[{"k":"A","t":"代谢性酸中毒"},{"k":"B","t":"呼吸性酸中毒"},{"k":"C","t":"代谢性碱中毒"},{"k":"D","t":"呼吸性碱中毒"},{"k":"E","t":"呼吸性酸中毒合并代谢性碱中毒"}],"answer":"A","answerIndex":0,"groupId":null,"year":2008,"hits":[]},{"id":"pr_ch04_04","chapterId":"ch04","seq":4,"stem":"创伤性休克早期最常出现的酸碱失衡类型是（2008）","options":[{"k":"A","t":"呼吸性碱中毒"},{"k":"B","t":"代谢性碱中毒"},{"k":"C","t":"代谢性酸中毒"},{"k":"D","t":"呼吸性酸中毒"},{"k":"E","t":"代谢性酸中毒合并呼吸性碱中毒"}],"answer":"A","answerIndex":0,"groupId":null,"year":2008,"hits":[]},{"id":"pr_ch04_05","chapterId":"ch04","seq":5,"stem":"小儿重症肺炎最常见的酸碱平衡紊乱是（2005）","options":[{"k":"A","t":"呼吸性酸中毒"},{"k":"B","t":"代谢性酸中毒"},{"k":"C","t":"呼吸性碱中毒"},{"k":"D","t":"代谢性碱中毒"},{"k":"E","t":"混合性酸中毒"}],"answer":"E","answerIndex":4,"groupId":null,"year":2005,"hits":[]},{"id":"pr_ch04_06","chapterId":"ch04","seq":6,"stem":"肺心病慢性呼吸衰竭患者，血气分析结果: pH 7.18, PaCO2 75mmHg， Pa02 50mmHg,HCO3-27 .6mmol/L, BE- 5mmol/L，其酸碱失衡类型是（2000）","options":[{"k":"A","t":"代谢性酸中毒"},{"k":"B","t":"呼吸性酸中毒"},{"k":"C","t":"呼吸性酸中毒合并代谢性酸中毒"},{"k":"D","t":"代谢性碱中毒"},{"k":"E","t":"呼吸性酸中毒合并代谢性碱中毒"}],"answer":"C","answerIndex":2,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch04_07","chapterId":"ch04","seq":7,"stem":"鉴别酸碱失衡的种类，最有价值的测定组合是（2007）","options":[{"k":"A","t":"尿液pH和动脉血HCO3"},{"k":"B","t":"动脉血pH和PaCO2"},{"k":"C","t":"静脉血的pH和动脉血pH"},{"k":"D","t":"静脉血pH和HCO3-"},{"k":"E","t":"动脉血和静脉血PaCO2"}],"answer":"B","answerIndex":1,"groupId":null,"year":2007,"hits":[]},{"id":"pr_ch04_08","chapterId":"ch04","seq":8,"stem":"瘢痕性幽门梗阻病人术前纠正体液代谢和酸碱失衡时，选用的液体是（2009）","options":[{"k":"A","t":"1.25%碳酸氢钠液"},{"k":"B","t":"1.25%碳酸氢钠液+5%葡萄糖液"},{"k":"C","t":"5%葡萄糖液+1/6mmoL乳酸钠液"},{"k":"D","t":"氯化钾+5%葡萄糖盐水"},{"k":"E","t":"1/6mmoL乳酸钠液"}],"answer":"D","answerIndex":3,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch04_09","chapterId":"ch04","seq":9,"stem":"男性,67岁，肺源性心脏病急性加重期患者。血气分析:pH 7.25,PaCO2 29.3kPa ( 70mmHg) ,HCO3- 30mmol/L。对其酸碱失衡的治疗措施应为（2003）","options":[{"k":"A","t":"静脉滴注5%碳酸氢钠"},{"k":"B","t":"静脉滴注盐酸精氨酸"},{"k":"C","t":"给予利尿剂"},{"k":"D","t":"补充氯化钾"},{"k":"E","t":"改善通气功能"}],"answer":"E","answerIndex":4,"groupId":null,"year":2003,"hits":[]},{"id":"pr_ch04_10","chapterId":"ch04","seq":10,"stem":"慢性肺源性心脏病失代偿期患者，同时合并二型呼吸衰竭，为减轻双下肢水肿，大量应用袢利尿剂，可能出现的酸碱失衡是（2022）","options":[{"k":"A","t":"呼碱"},{"k":"B","t":"呼酸合并代碱"},{"k":"C","t":"代碱"},{"k":"D","t":"呼酸合并代酸"},{"k":"E","t":"呼酸"}],"answer":"B","answerIndex":1,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch04_11","chapterId":"ch04","seq":11,"stem":"男，60岁。确诊为COPD慢性肺心病失代偿期。实验室检查如下:pH7.33，PaCO2 58mmHg,Pa02 60mmHg，HCO3- 39mmol/L，K+2.89mmol/L， Na+135mmol/L，Cl-86mmol/L。此患者的酸碱失衡类型为（2012）","options":[{"k":"A","t":"呼吸性酸中毒"},{"k":"B","t":"呼吸性碱中毒"},{"k":"C","t":"代谢性酸中毒"},{"k":"D","t":"呼吸性碱中毒+代谢性酸中毒"},{"k":"E","t":"呼吸性酸中毒+代谢性碱中毒"}],"answer":"E","answerIndex":4,"groupId":null,"year":2012,"hits":[]},{"id":"pr_ch04_12","chapterId":"ch04","seq":12,"stem":"慢性阻塞性肺疾病合并肺性脑病患者，气管插管机械通气后设置了较大潮气量，二氧化碳迅速降至正常范围，此时可能出现的酸碱失衡是（2022）","options":[{"k":"A","t":"呼碱"},{"k":"B","t":"呼酸合并代碱"},{"k":"C","t":"代碱"},{"k":"D","t":"呼酸合并代酸"},{"k":"E","t":"呼酸"}],"answer":"C","answerIndex":2,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch04_13","chapterId":"ch04","seq":13,"stem":"男，44岁。因上腹部隐痛1年，进食后呕吐20天，呕吐物含有宿食。查体:贫血貌，消瘦，上腹部可见胃型,可闻及振水音。患者最早可能出现的酸碱失衡和水、电解质紊乱的类型是（2022）","options":[{"k":"A","t":"高钾血症、代谢性酸中毒"},{"k":"B","t":"低氯血症、代谢性酸中毒"},{"k":"C","t":"低钾血症、代谢性酸中毒"},{"k":"D","t":"高钾血症、代谢性碱中毒"},{"k":"E","t":"低钾血症、代谢性碱中毒"}],"answer":"E","answerIndex":4,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch04_14","chapterId":"ch04","seq":14,"stem":"女，65岁，反复咳嗽、咳痰20年，活动后气促5年，反复双下肢水肿6个月。1周前受凉后咳嗽、咳痰增多，气促加重，烦躁失眠。动脉血气分析: pH7.29,PaCO2 80mmHg,Pa02 55mmHg,BE+2.1mmol/L。应考虑的酸碱失衡状态为（2019）","options":[{"k":"A","t":"代偿性呼吸性酸中毒"},{"k":"B","t":"代偿性呼吸性碱中毒"},{"k":"C","t":"失代偿性呼吸性碱中毒"},{"k":"D","t":"失代偿性呼吸性酸中毒"},{"k":"E","t":"失代偿性代谢性酸中毒"}],"answer":"D","answerIndex":3,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch04_15","chapterId":"ch04","seq":15,"stem":"代谢性酸中毒是（2022）","options":[{"k":"A","t":"原发性HCO3-减少"},{"k":"B","t":"继发性HCO3-减少"},{"k":"C","t":"原发性H2CO减少"},{"k":"D","t":"原发性H2CO3增多"},{"k":"E","t":"继发性H2CO3减少"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch04_16","chapterId":"ch04","seq":16,"stem":"代谢性酸中毒的常见病因是（2018）","options":[{"k":"A","t":"挤压综合征"},{"k":"B","t":"长期饥饿状态"},{"k":"C","t":"反复呕吐"},{"k":"D","t":"盐皮质激素过多"},{"k":"E","t":"长期胃肠减压"}],"answer":"B","answerIndex":1,"groupId":null,"year":2018,"hits":[]},{"id":"pr_ch04_17","chapterId":"ch04","seq":17,"stem":"代谢性酸中毒主要是由于体内（2016）","options":[{"k":"A","t":"PaCO2升高"},{"k":"B","t":"HCO3-增多"},{"k":"C","t":"PaCO2降低"},{"k":"D","t":"阴离子间隙减少"},{"k":"E","t":"HCO3-减少"}],"answer":"E","answerIndex":4,"groupId":null,"year":2016,"hits":[]},{"id":"pr_ch04_18","chapterId":"ch04","seq":18,"stem":"代谢性酸中毒病人一般不表现为（2006）","options":[{"k":"A","t":"面部潮红"},{"k":"B","t":"心率加快"},{"k":"C","t":"呼吸深而快"},{"k":"D","t":"尿液呈中性"},{"k":"E","t":"呼气有酮味"}],"answer":"D","answerIndex":3,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch04_19","chapterId":"ch04","seq":19,"stem":"判断代谢性酸中毒的类型最主要的指标是（2022）","options":[{"k":"A","t":"PH"},{"k":"B","t":"AB"},{"k":"C","t":"BE"},{"k":"D","t":"AG"},{"k":"E","t":"PCO2"}],"answer":"D","answerIndex":3,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch04_20","chapterId":"ch04","seq":20,"stem":"代谢性酸中毒在没有发展到循环衰竭程度时，首选治疗应该是（2001）","options":[{"k":"A","t":"使用碳酸氢钠"},{"k":"B","t":"使用乳酸钠"},{"k":"C","t":"使用枸橼酸钾"},{"k":"D","t":"使用三羟氨基甲基甲烷"},{"k":"E","t":"实施病因治疗"}],"answer":"E","answerIndex":4,"groupId":null,"year":2001,"hits":[]},{"id":"pr_ch04_21","chapterId":"ch04","seq":21,"stem":"男，38岁。脓毒性休克患者。动脉血气分析示代谢性酸中毒、I型呼吸衰竭。下列治疗措施中可能造成组织缺氧加重的是（2018）","options":[{"k":"A","t":"静脉滴注小剂量多巴胺"},{"k":"B","t":"静脉滴注糖皮质激素"},{"k":"C","t":"补充胶体液"},{"k":"D","t":"快速补充碳酸氢钠"},{"k":"E","t":"快速补充晶体液"}],"answer":"D","answerIndex":3,"groupId":null,"year":2018,"hits":[]},{"id":"pr_ch04_22","chapterId":"ch04","seq":22,"stem":"男，56岁。因\"肺部感染、休克”入监护室治疗。血气分析提示该患者\"代谢性酸中毒，Ⅰ型呼吸衰竭\"为保护患者组织灌注，此时不宜快速纠正酸中毒,其主要原因在于酸中毒时（2016）","options":[{"k":"A","t":"组织氧摄取能力增加"},{"k":"B","t":"血红蛋白结合氧增加"},{"k":"C","t":"肺部获得更多的氧"},{"k":"D","t":"组织氧耗量减少"},{"k":"E","t":"氧离曲线右移"}],"answer":"E","answerIndex":4,"groupId":null,"year":2016,"hits":[]},{"id":"pr_ch04_23","chapterId":"ch04","seq":23,"stem":"代偿性呼吸性酸中毒（2000）","options":[{"k":"A","t":"pH 7.38,PaO2 50mmHg,PaCO2 40mmHg"},{"k":"B","t":"pH7.30，PaO2 50mmHg, PaCO2 80mmHg"},{"k":"C","t":"pH 7.40，PaO2 60mmHg,PaCO2 65mmHg"},{"k":"D","t":"pH 7.35，PaO2 80mmHg,PaCO2 20mmHg"},{"k":"E","t":"pH 7.25，Pa02 70mmHg,PaCO2 30mmHg"}],"answer":"C","answerIndex":2,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch04_24","chapterId":"ch04","seq":24,"stem":"失代偿性呼吸性酸中毒（2000）","options":[{"k":"A","t":"pH 7.38，PaO2 50mmHg,PaCO2 42mmHg"},{"k":"B","t":"pH7.30，PaO2 50mmHg, PaCO2 82mmHg"},{"k":"C","t":"pH7.40，PaO2 60mmHg,PaCO2 67mmHg"},{"k":"D","t":"pH7.35，PaO2 80mmHg,PaCO2 22mmHg"},{"k":"E","t":"pH7.25，Pa02 70mmHg,PaCO2 32mmHg"}],"answer":"B","answerIndex":1,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch04_25","chapterId":"ch04","seq":25,"stem":"判断呼吸性酸中毒的重要指标（2021）","options":[{"k":"A","t":"PaCO2"},{"k":"B","t":"PaO2"},{"k":"C","t":"HCO3-浓度"},{"k":"D","t":"PH"},{"k":"E","t":"H+浓度"}],"answer":"A","answerIndex":0,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch04_26","chapterId":"ch04","seq":26,"stem":"呼吸性酸中毒所致的电解质紊乱为（2002）","options":[{"k":"A","t":"低钾血症"},{"k":"B","t":"高钠血症"},{"k":"C","t":"低钙血症"},{"k":"D","t":"高氯血症"},{"k":"E","t":"低氯血症"}],"answer":"E","answerIndex":4,"groupId":null,"year":2002,"hits":[]},{"id":"pr_ch04_27","chapterId":"ch04","seq":27,"stem":"糖尿病酮症酸中毒时，患者的呼吸气味是（2020）","options":[{"k":"A","t":"腥臭味"},{"k":"B","t":"烂苹果味"},{"k":"C","t":"蒜臭味"},{"k":"D","t":"酒味"},{"k":"E","t":"苦杏仁味"}],"answer":"B","answerIndex":1,"groupId":null,"year":2020,"hits":[]},{"id":"pr_ch04_28","chapterId":"ch04","seq":28,"stem":"与糖尿病患者酸中毒有关的主要代谢途径是（2016）","options":[{"k":"A","t":"糖原合成"},{"k":"B","t":"尿酸合成"},{"k":"C","t":"糖原分解"},{"k":"D","t":"丙酮酸羧化"},{"k":"E","t":"酮体生成"}],"answer":"E","answerIndex":4,"groupId":null,"year":2016,"hits":[]},{"id":"pr_ch04_29","chapterId":"ch04","seq":29,"stem":"酮症酸中毒患者外周血中哪种物质浓度升高（2023）","options":[{"k":"A","t":"乳酸"},{"k":"B","t":"丙酮酸"},{"k":"C","t":"乙酰乙酸"},{"k":"D","t":"甘油三酯"},{"k":"E","t":"尿酸"}],"answer":"C","answerIndex":2,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch04_30","chapterId":"ch04","seq":30,"stem":"下列各项组合中，能准确判断酸中毒性质严重程度和代偿情况的是（2003）","options":[{"k":"A","t":"动脉血和尿的pH值"},{"k":"B","t":"动脉血pH值和HCO3-"},{"k":"C","t":"动脉血和静脉血pH值"},{"k":"D","t":"动脉血和静脉血PaCO2"},{"k":"E","t":"静脉血和尿的pH值"}],"answer":"B","answerIndex":1,"groupId":null,"year":2003,"hits":[]},{"id":"pr_ch04_31","chapterId":"ch04","seq":31,"stem":"妊娠大概25周的患者，1型糖尿病，未检测血糖。现恶心呕吐昏迷，pH7.18，二氧化碳分压20mmHg，导致患者酸中毒的原因（2022）","options":[{"k":"A","t":"尿酸增加"},{"k":"B","t":"乳酸增加"},{"k":"C","t":"丙酮酸增加"},{"k":"D","t":"酮体增加"},{"k":"E","t":"转氨酶增加"}],"answer":"D","answerIndex":3,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch04_32","chapterId":"ch04","seq":32,"stem":"代谢性碱中毒主要是由于体内（2016）","options":[{"k":"A","t":"PaCO2升高"},{"k":"B","t":"HCO3-增多"},{"k":"C","t":"PaCO2降低"},{"k":"D","t":"阴离子间隙减少"},{"k":"E","t":"HCO3-减少"}],"answer":"B","answerIndex":1,"groupId":null,"year":2016,"hits":[]},{"id":"pr_ch04_33","chapterId":"ch04","seq":33,"stem":"代谢性碱中毒常伴发（2007）","options":[{"k":"A","t":"低钾血症"},{"k":"B","t":"低钙血症"},{"k":"C","t":"低钠血症"},{"k":"D","t":"低磷血症"},{"k":"E","t":"低镁血症"}],"answer":"A","answerIndex":0,"groupId":null,"year":2007,"hits":[]},{"id":"pr_ch04_34","chapterId":"ch04","seq":34,"stem":"代谢性碱中毒伴有的电解质紊乱是（2010）","options":[{"k":"A","t":"低钾血症"},{"k":"B","t":"高钾血症"},{"k":"C","t":"镁缺乏"},{"k":"D","t":"高钙血症"},{"k":"E","t":"高钠血症"}],"answer":"A","answerIndex":0,"groupId":null,"year":2010,"hits":[{"id":"P2026B_10","label":"2026B·Q10","paper":"P2026B","qno":10,"points":1}]},{"id":"pr_ch04_35","chapterId":"ch04","seq":35,"stem":"低钾性碱中毒常出现于（2000）","options":[{"k":"A","t":"尿毒症"},{"k":"B","t":"胃肠减压"},{"k":"C","t":"术后少尿"},{"k":"D","t":"挤压创伤"},{"k":"E","t":"输血过量"}],"answer":"B","answerIndex":1,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch04_36","chapterId":"ch04","seq":36,"stem":"低钾性碱中毒可能出现在下列哪种情况（2009）","options":[{"k":"A","t":"肾功能衰竭"},{"k":"B","t":"胃手术后"},{"k":"C","t":"术后少尿"},{"k":"D","t":"严重创伤"},{"k":"E","t":"大量输血"}],"answer":"B","answerIndex":1,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch04_37","chapterId":"ch04","seq":37,"stem":"在肺源性心脏病治疗中可引起碱中毒的药物是（2012）","options":[{"k":"A","t":"呼吸兴奋剂"},{"k":"B","t":"袢利尿剂"},{"k":"C","t":"强心剂"},{"k":"D","t":"镇静剂"},{"k":"E","t":"血管扩张剂"}],"answer":"B","answerIndex":1,"groupId":null,"year":2012,"hits":[]},{"id":"pr_ch06_01","chapterId":"ch06","seq":1,"stem":"某患者突起畏寒、寒战，体温39℃，这种体温升高是由于(2010)","options":[{"k":"A","t":"产热中枢抑制"},{"k":"B","t":"散热中枢抑制"},{"k":"C","t":"皮肤血管收缩"},{"k":"D","t":"调定点上移"},{"k":"E","t":"体温调节功能障碍"}],"answer":"D","answerIndex":3,"groupId":null,"year":2010,"hits":[]},{"id":"pr_ch06_02","chapterId":"ch06","seq":2,"stem":"直接作用于体温调节中枢引起发热的是（2005）","options":[{"k":"A","t":"病原体产生的外源性致热原"},{"k":"B","t":"病原体产生的内源性致热原"},{"k":"C","t":"白细胞产生的内源性致热原"},{"k":"D","t":"白细胞产生的外源性致热原"},{"k":"E","t":"白细胞及病原体产不的代谢产物"}],"answer":"C","answerIndex":2,"groupId":null,"year":2005,"hits":[{"id":"P2026B_13","label":"2026B·Q13","paper":"P2026B","qno":13,"points":1}]},{"id":"pr_ch06_03","chapterId":"ch06","seq":3,"stem":"能直接作用于体温调节中枢的物质是（2002）","options":[{"k":"A","t":"白细胞致热源"},{"k":"B","t":"细菌毒素"},{"k":"C","t":"抗原抗体复合物"},{"k":"D","t":"坏死物质"},{"k":"E","t":"病毒"}],"answer":"A","answerIndex":0,"groupId":null,"year":2002,"hits":[]},{"id":"pr_ch06_04","chapterId":"ch06","seq":4,"stem":"高温环境中体温调节障碍的主要标志是(2006)","options":[{"k":"A","t":"出现晕厥"},{"k":"B","t":"出现休克"},{"k":"C","t":"皮肤干热"},{"k":"D","t":"体温降低"},{"k":"E","t":"体温升高"}],"answer":"E","answerIndex":4,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch06_05","chapterId":"ch06","seq":5,"stem":"男性,易怒、多汗、饥饿，体温:40℃，此时处理不适宜的是（2022）","options":[{"k":"A","t":"用阿司匹林降温"},{"k":"B","t":"行物理降温"},{"k":"C","t":"糖皮质激素"},{"k":"D","t":"丙硫氧密啶"},{"k":"E","t":"碘剂"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch06_06","chapterId":"ch06","seq":6,"stem":"某疟疾患者突发畏寒寒战,体温达39℃，这主要是由于（2001）","options":[{"k":"A","t":"体温调定点上调"},{"k":"B","t":"皮肤血管扩张"},{"k":"C","t":"散热中枢兴奋"},{"k":"D","t":"产热中枢抑制"},{"k":"E","t":"体温调节功能障碍"}],"answer":"A","answerIndex":0,"groupId":null,"year":2001,"hits":[]},{"id":"pr_ch06_07","chapterId":"ch06","seq":7,"stem":"入院后8小时，体温上升到40℃，又发生惊厥，在抢救措施中，下列哪一项暂时不需要（2010）","options":[{"k":"A","t":"保持呼吸道通畅"},{"k":"B","t":"气管插管"},{"k":"C","t":"吸氧"},{"k":"D","t":"肌注或静注安定"},{"k":"E","t":"采取降温措施"}],"answer":"B","answerIndex":1,"groupId":null,"year":2010,"hits":[]},{"id":"pr_ch06_08","chapterId":"ch06","seq":8,"stem":"女，7岁，持续发热一周，体温可达39.6-40.2℃，每天最低温度为37.8℃左右，此热型属于(2000)","options":[{"k":"A","t":"波浪热"},{"k":"B","t":"间歇热"},{"k":"C","t":"稽留热"},{"k":"D","t":"弛张热"},{"k":"E","t":"不规则热"}],"answer":"D","answerIndex":3,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch07_01","chapterId":"ch07","seq":1,"stem":"2022U1-21 长期食用含腌制食品容易造成什么类型的缺氧","options":[{"k":"A","t":"血液型缺氧"},{"k":"B","t":"组织型缺氧"},{"k":"C","t":"循环型缺氧"},{"k":"D","t":"乏氧型缺氧"},{"k":"E","t":"低张型缺氧"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch07_02","chapterId":"ch07","seq":2,"stem":"2023U1-96 女，45岁，月经量增多，延长2年，心悸，头晕2个月，查体：子宫如孕14周大小，子宫多发肌瘤，最大者8cmx7cmx6cm，血常规：Hb 71g/L,WBC 2.45x1012/L,Pa02 83.3mmHg,PaCO2 37.6mmHg,pH 7.43。问患者血氧变化","options":[{"k":"A","t":"动脉血氧饱和度下降"},{"k":"B","t":"动脉血氧分压下降"},{"k":"C","t":"动脉血氧含量下降"},{"k":"D","t":"动静脉氧分压差增大"},{"k":"E","t":"氧离曲线左移"}],"answer":"C","answerIndex":2,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch07_03","chapterId":"ch07","seq":3,"stem":"2022ESU1-78 多发子宫肌瘤患者发生慢性失血所致贫血缺氧类型","options":[{"k":"A","t":"组织性缺氧"},{"k":"B","t":"血液性缺氧"},{"k":"C","t":"低张性缺氧"},{"k":"D","t":"乏氧性缺氧"},{"k":"E","t":"循环性缺氧"}],"answer":"B","answerIndex":1,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch07_04","chapterId":"ch07","seq":4,"stem":"2023ESU1-129 健康者进入高原地区或通风不良的矿井可发生缺氧的主要原因在于","options":[{"k":"A","t":"吸入气的氧分压低"},{"k":"B","t":"肺部气体交换差"},{"k":"C","t":"肺循环血流量少"},{"k":"D","t":"血液携氧能力低"},{"k":"E","t":"组织血流量少"}],"answer":"A","answerIndex":0,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch07_05","chapterId":"ch07","seq":5,"stem":"2001U1-16、2005U2-20、2020U1-18 缺氧引起呼吸加深加快的原因是","options":[{"k":"A","t":"直接刺激吸气神经元"},{"k":"B","t":"刺激中枢化学感受器"},{"k":"C","t":"直接刺激呼吸肌"},{"k":"D","t":"刺激外周化学感受器"},{"k":"E","t":"通过肺牵张反射"}],"answer":"D","answerIndex":3,"groupId":null,"year":2001,"hits":[]},{"id":"pr_ch07_06","chapterId":"ch07","seq":6,"stem":"2021U3-144 抢救CO中毒时，纠正缺氧疗法","options":[{"k":"A","t":"静脉注射甘露醇、葡萄糖、速尿"},{"k":"B","t":"吸氧、高压氧舱疗法"},{"k":"C","t":"药物冬眠，给予ATP及细胞色素C"},{"k":"D","t":"保持呼吸道通畅，翻身及抗生素的应用"},{"k":"E","t":"立即将病人移到空气新鲜的地方"}],"answer":"B","answerIndex":1,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch07_07","chapterId":"ch07","seq":7,"stem":"2020U2-3 急性缺氧时引起的血管效应是","options":[{"k":"A","t":"冠脉收缩、脑血管收缩、肺血管扩张"},{"k":"B","t":"冠脉扩张、脑血管收缩、肺血管扩张"},{"k":"C","t":"冠脉扩张、脑血管扩张、肺血管扩张"},{"k":"D","t":"冠脉扩张、脑血管扩张、肺血管收缩"},{"k":"E","t":"冠脉收缩、脑血管扩张、肺血管收缩"}],"answer":"D","answerIndex":3,"groupId":null,"year":2020,"hits":[]},{"id":"pr_ch07_08","chapterId":"ch07","seq":8,"stem":"2009U2-60 对肺炎病人所致的缺氧进行无创通气，采用","options":[{"k":"A","t":"高压氧疗"},{"k":"B","t":"呼气末正压给氧"},{"k":"C","t":"无控制给氧"},{"k":"D","t":"持续低流量给氧"},{"k":"E","t":"鼻导管持续高浓度给氧"}],"answer":"C","answerIndex":2,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch07_09","chapterId":"ch07","seq":9,"stem":"2021U4-87 重度颅脑损伤深昏迷病人，维持呼吸道通畅，防止缺氧的最有效方法是","options":[{"k":"A","t":"维持吸氧"},{"k":"B","t":"纠正休克"},{"k":"C","t":"彻底吸痰"},{"k":"D","t":"气管切开"},{"k":"E","t":"给予呼吸兴奋剂"}],"answer":"D","answerIndex":3,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch07_10","chapterId":"ch07","seq":10,"stem":"2015U1-70 使亚铁血红蛋白转化为高铁血红蛋白，造成机体组织缺氧的食物中毒是","options":[{"k":"A","t":"组胺中毒"},{"k":"B","t":"河豚鱼中毒"},{"k":"C","t":"毒覃中毒"},{"k":"D","t":"瘦肉精中毒"},{"k":"E","t":"亚硝酸盐中毒"}],"answer":"E","answerIndex":4,"groupId":null,"year":2015,"hits":[{"id":"P2026B_12","label":"2026B·Q12","paper":"P2026B","qno":12,"points":1}]},{"id":"pr_ch07_11","chapterId":"ch07","seq":11,"stem":"2018U1-74 男，38 岁。脓毒性休克患者。动脉血气分析示代谢性酸中毒、I 型呼吸衰竭。下列治疗措施中可能造成组织缺氧加重的是","options":[{"k":"A","t":"静脉滴注小剂量多巴胺"},{"k":"B","t":"静脉滴注糖皮质激素"},{"k":"C","t":"补充胶体液"},{"k":"D","t":"快速补充碳酸氢钠"},{"k":"E","t":"快速补充晶体液"}],"answer":"D","answerIndex":3,"groupId":null,"year":2018,"hits":[]},{"id":"pr_ch07_12","chapterId":"ch07","seq":12,"stem":"2023U1-98 某村卫生室反映，该村一些人工喂养的婴儿相继出现以紫绀为表现的缺氧症状，经医疗机构诊断为高铁血红蛋白血症，发生的原因是","options":[{"k":"A","t":"室内燃烧当地产的劣质煤"},{"k":"B","t":"使用含双酚A的塑料奶瓶"},{"k":"C","t":"饮用水中含过量的甲基汞"},{"k":"D","t":"饮用的奶制品受有机氯农药污染"},{"k":"E","t":"饮用水中硝酸盐过量"}],"answer":"E","answerIndex":4,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch07_13","chapterId":"ch07","seq":13,"stem":"2022U1-105 冬季，某居民在家用煤气热水器洗澡时晕倒，口唇黏膜呈樱桃红色，引起该症状最可能的气体是","options":[{"k":"A","t":"CO"},{"k":"B","t":"CO2"},{"k":"C","t":"NH3"},{"k":"D","t":"SO2"},{"k":"E","t":"NO"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch09_01","chapterId":"ch09","seq":1,"stem":"根据应激源的定义，所有应激源包含的共同心理组分是(2023U1-16)","options":[{"k":"A","t":"应激的认知评价"},{"k":"B","t":"应激的人格特征"},{"k":"C","t":"应激的社会支持"},{"k":"D","t":"应激的应对方式"},{"k":"E","t":"被觉察到的威胁"}],"answer":"A","answerIndex":0,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch09_02","chapterId":"ch09","seq":2,"stem":"应激性溃疡发病基础不包括(2006U3-46)","options":[{"k":"A","t":"重度烧伤"},{"k":"B","t":"慢性胃炎"},{"k":"C","t":"颅内手术"},{"k":"D","t":"重度创伤"},{"k":"E","t":"脓毒血症"}],"answer":"B","answerIndex":1,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch09_03","chapterId":"ch09","seq":3,"stem":"关于应激性溃疡不正确的是(2002U2-11)","options":[{"k":"A","t":"多发生于胃，也可累及食管"},{"k":"B","t":"不会穿透胃壁全层"},{"k":"C","t":"最明显的症状是呕血、柏油样便"},{"k":"D","t":"可发生大出血"},{"k":"E","t":"可发生于十二指肠"}],"answer":"B","answerIndex":1,"groupId":null,"year":2002,"hits":[]},{"id":"pr_ch09_04","chapterId":"ch09","seq":4,"stem":"男，55岁，早期肝癌患者，微创术后，愈合良好，他认为局部癌组织已切除，不要再想着自己是癌症患者，应坦然地面对生活，该患者应对心理应激的方法是(2020 U1-129)","options":[{"k":"A","t":"提高自身应对能力"},{"k":"B","t":"调整对事件的认知"},{"k":"C","t":"增加可控性和可预测性"},{"k":"D","t":"接受心理治疗的帮助"},{"k":"E","t":"采用心理防御机制"}],"answer":"B","answerIndex":1,"groupId":null,"year":2020,"hits":[]},{"id":"pr_ch09_05","chapterId":"ch09","seq":5,"stem":"面对同样的社会应激，有人难以适应而得病，有人很快度过难关。医学心理学解释此现象的基本观点为(2013U1-27)","options":[{"k":"A","t":"社会影响的观点"},{"k":"B","t":"情绪作用的观点"},{"k":"C","t":"个性特征的观点"},{"k":"D","t":"心身统一的观点"},{"k":"E","t":"主动调节的观点"}],"answer":"C","answerIndex":2,"groupId":null,"year":2013,"hits":[]},{"id":"pr_ch09_06","chapterId":"ch09","seq":6,"stem":"发生应激性溃疡最常见的部位是(2014U3 -1)","options":[{"k":"A","t":"十二指肠"},{"k":"B","t":"空肠"},{"k":"C","t":"口腔"},{"k":"D","t":"胰腺"},{"k":"E","t":"胃"}],"answer":"E","answerIndex":4,"groupId":null,"year":2014,"hits":[]},{"id":"pr_ch09_07","chapterId":"ch09","seq":7,"stem":"男，40岁，在工厂上班，因为要夜白班倒班，工作压力巨大，最近焦虑失眠，脱发，他面临的应激源来于(2022ESU1-90)","options":[{"k":"A","t":"社会应激源"},{"k":"B","t":"环境应激源"},{"k":"C","t":"文化应激源"},{"k":"D","t":"心理应激源"},{"k":"E","t":"躯体应激源"}],"answer":"B","answerIndex":1,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch09_08","chapterId":"ch09","seq":8,"stem":"适度的应激对于大多数人来说可以(2009 U2-7)","options":[{"k":"A","t":"导致疾病"},{"k":"B","t":"加重疾病"},{"k":"C","t":"引起生理障碍"},{"k":"D","t":"引起心理障碍"},{"k":"E","t":"促进人体适应"}],"answer":"E","answerIndex":4,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch09_09","chapterId":"ch09","seq":9,"stem":"个体处于应激状态时，表现出心率加快，血压增高，呼吸加速，血糖升高和肌张力增强，这些生理反应说明活动增强的神经内分泌系统是(2006U1-88)","options":[{"k":"A","t":"下丘脑-垂体-甲状腺轴"},{"k":"B","t":"下丘脑-垂体-肾上腺皮质轴"},{"k":"C","t":"交感-肾上腺髓质轴"},{"k":"D","t":"下丘脑-垂体-性腺轴"},{"k":"E","t":"下丘脑垂体后叶轴系"}],"answer":"C","answerIndex":2,"groupId":null,"year":2006,"hits":[{"id":"P2026B_16","label":"2026B·Q16","paper":"P2026B","qno":16,"points":1},{"id":"P2023A_43","label":"2023A·Q43","paper":"P2023A","qno":43,"points":1,"note":"A2病例改写版(选项/正解相同)"},{"id":"P2024A_41","label":"2024A·Q41","paper":"P2024A","qno":41,"points":1,"note":"A2病例改写版(选项/正解相同)"}]},{"id":"pr_ch09_10","chapterId":"ch09","seq":10,"stem":"机体处于应激如创伤手术感染等情况下，能量代谢的变化中，错误的是(2000U3-99)","options":[{"k":"A","t":"机体出现高代谢和分解代谢"},{"k":"B","t":"脂肪动员加速"},{"k":"C","t":"蛋白质分解加速"},{"k":"D","t":"处理葡萄糖能力增强"},{"k":"E","t":"机体处于负氮平衡"}],"answer":"D","answerIndex":3,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch09_11","chapterId":"ch09","seq":11,"stem":"有些人在面对应激事件时易采用“钻牛角尖”的方式应对，这种应对方式属于(2014 U1-57)","options":[{"k":"A","t":"自我防御反应"},{"k":"B","t":"情绪反应"},{"k":"C","t":"行为反应"},{"k":"D","t":"生理反应"},{"k":"E","t":"认知反应"}],"answer":"E","answerIndex":4,"groupId":null,"year":2014,"hits":[]},{"id":"pr_ch09_12","chapterId":"ch09","seq":12,"stem":"刚到国外半年时因语言不通，生活习惯不同等原因，感觉不适应，该反应的应激源为(2020U1-116)","options":[{"k":"A","t":"社会性应激源"},{"k":"B","t":"躯体性应激源"},{"k":"C","t":"心理性应激源"},{"k":"D","t":"文化性应激源"},{"k":"E","t":"职业性应激源"}],"answer":"D","answerIndex":3,"groupId":null,"year":2020,"hits":[]},{"id":"pr_ch09_13","chapterId":"ch09","seq":13,"stem":"女，49岁，得知其女意外离世，次日晨起意识模糊，定向不清，持物跑出门外并喊叫“女儿吃饭”，引起该患者症状的应激源是(2023ESU4-87)","options":[{"k":"A","t":"环境性应激源"},{"k":"B","t":"躯体性应激源"},{"k":"C","t":"职业性应激源"},{"k":"D","t":"文化社会性应激源"},{"k":"E","t":"生活事件应激源"}],"answer":"E","answerIndex":4,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch12_01","chapterId":"ch12","seq":1,"stem":"缺血-再灌注损伤导致钙超载的病理生理机制不包括(2023)","options":[{"k":"A","t":"细胞膜损伤"},{"k":"B","t":"线粒体膜损伤"},{"k":"C","t":"PKC激活"},{"k":"D","t":"细胞内酸中毒"},{"k":"E","t":"胞膜Na+-Ca2+交换增加"}],"answer":"E","answerIndex":4,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch12_02","chapterId":"ch12","seq":2,"stem":"氧自由基的主要作用(2013)","options":[{"k":"A","t":"引起发热"},{"k":"B","t":"起趋化作用"},{"k":"C","t":"使血管通透性升高"},{"k":"D","t":"导致疼痛"},{"k":"E","t":"加重组织损伤"}],"answer":"E","answerIndex":4,"groupId":null,"year":2013,"hits":[]},{"id":"pr_ch13_01","chapterId":"ch13","seq":1,"stem":"休克代偿期表现不包括(2013U3-14)","options":[{"k":"A","t":"血压下降"},{"k":"B","t":"兴奋"},{"k":"C","t":"过度通气"},{"k":"D","t":"烦躁"},{"k":"E","t":"舒张压升高"}],"answer":"A","answerIndex":0,"groupId":null,"year":2013,"hits":[]},{"id":"pr_ch13_02","chapterId":"ch13","seq":2,"stem":"休克指数的计算方法是(2014U3-20)","options":[{"k":"A","t":"收缩压和舒张压之比"},{"k":"B","t":"心率与收缩压之比"},{"k":"C","t":"脉率与舒张压之比"},{"k":"D","t":"脉率与脉压之比"},{"k":"E","t":"脉率与收缩压之比"}],"answer":"E","answerIndex":4,"groupId":null,"year":2014,"hits":[]},{"id":"pr_ch13_03","chapterId":"ch13","seq":3,"stem":"各类型休克的根本变化是(2012U2-28)","options":[{"k":"A","t":"代谢性酸中毒"},{"k":"B","t":"脉搏快"},{"k":"C","t":"尿量少"},{"k":"D","t":"组织灌注不足"},{"k":"E","t":"低血压"}],"answer":"D","answerIndex":3,"groupId":null,"year":2012,"hits":[]},{"id":"pr_ch13_04","chapterId":"ch13","seq":4,"stem":"感染性休克的临床特点是(2007U3-41)","options":[{"k":"A","t":"暖休克病人神志淡漠或嗜睡"},{"k":"B","t":"冷休克病人皮肤色泽淡红或潮红"},{"k":"C","t":"暖休克病人,每小时尿量大于30ml"},{"k":"D","t":"冷休克病人脉搏慢，搏动清楚"},{"k":"E","t":"暖休克病人毛细血管充盈时间延长"}],"answer":"C","answerIndex":2,"groupId":null,"year":2007,"hits":[]},{"id":"pr_ch13_05","chapterId":"ch13","seq":5,"stem":"胰腺炎休克治疗错误的是(2022U3-38)","options":[{"k":"A","t":"利尿"},{"k":"B","t":"补充体液"},{"k":"C","t":"补充电解质"},{"k":"D","t":"去甲肾上腺素"},{"k":"E","t":"抗感染"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch13_06","chapterId":"ch13","seq":6,"stem":"休克监测中最常用的项目是(2000U3-2)","options":[{"k":"A","t":"心脏指数"},{"k":"B","t":"血气分析"},{"k":"C","t":"肺动脉楔压"},{"k":"D","t":"中心静脉压"},{"k":"E","t":"心排出量"}],"answer":"D","answerIndex":3,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch13_07","chapterId":"ch13","seq":7,"stem":"感染性休克的常见病原体为(2001U2-75)","options":[{"k":"A","t":"革兰氏阴性细菌"},{"k":"B","t":"革兰氏阳性细菌"},{"k":"C","t":"病毒"},{"k":"D","t":"支原体"},{"k":"E","t":"钩端螺旋体"}],"answer":"A","answerIndex":0,"groupId":null,"year":2001,"hits":[]},{"id":"pr_ch13_08","chapterId":"ch13","seq":8,"stem":"暖休克的患者不会有的症状是(2021U3-19)","options":[{"k":"A","t":"神志清醒"},{"k":"B","t":"皮肤湿冷"},{"k":"C","t":"尿量大于30ml/h"},{"k":"D","t":"脉压大于30mmHg"},{"k":"E","t":"皮肤色泽淡红"}],"answer":"B","answerIndex":1,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch13_09","chapterId":"ch13","seq":9,"stem":"诊断休克失代偿期必备的条件是(2022U2-50)","options":[{"k":"A","t":"脉率>90次/分"},{"k":"B","t":"收缩压<90mmHg"},{"k":"C","t":"脉压<20mmHg"},{"k":"D","t":"儋妄"},{"k":"E","t":"四肢末梢皮肤湿冷"}],"answer":"B","answerIndex":1,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch13_10","chapterId":"ch13","seq":10,"stem":"中度失血性休克患者估计失血量为(2020U2-74)","options":[{"k":"A","t":"500ml以下"},{"k":"B","t":"800ml以下"},{"k":"C","t":"800 ~1000ml"},{"k":"D","t":"800 ~1600ml"},{"k":"E","t":"1 000ml 以上"}],"answer":"D","answerIndex":3,"groupId":null,"year":2020,"hits":[]},{"id":"pr_ch13_11","chapterId":"ch13","seq":11,"stem":"休克在微循环衰竭期最突出的情况是(2022ESU1-47)","options":[{"k":"A","t":"血管内高凝状态"},{"k":"B","t":"后括约肌收缩状态"},{"k":"C","t":"代谢性碱中毒"},{"k":"D","t":"前括约肌收缩状态"},{"k":"E","t":"毛细血管内“可进可出”"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch13_12","chapterId":"ch13","seq":12,"stem":"创伤性休克早期最常出现的酸碱失衡类型是(2008U3-40)","options":[{"k":"A","t":"呼吸性碱中毒"},{"k":"B","t":"代谢性碱中毒"},{"k":"C","t":"代谢性酸中毒"},{"k":"D","t":"呼吸性酸中毒"},{"k":"E","t":"代谢性酸中毒合并呼吸性碱中毒"}],"answer":"A","answerIndex":0,"groupId":null,"year":2008,"hits":[]},{"id":"pr_ch13_13","chapterId":"ch13","seq":13,"stem":"休克期反映器官血流灌注最简单可靠的指标是(2007U3-50)","options":[{"k":"A","t":"收缩压"},{"k":"B","t":"舒张压"},{"k":"C","t":"脉压"},{"k":"D","t":"脉率"},{"k":"E","t":"尿量"}],"answer":"E","answerIndex":4,"groupId":null,"year":2007,"hits":[]},{"id":"pr_ch13_14","chapterId":"ch13","seq":14,"stem":"腹部闭合性损伤合并出血性休克的处理原则是(2009U2-82)","options":[{"k":"A","t":"急诊剖腹探查"},{"k":"B","t":"输血并给止血药"},{"k":"C","t":"积极抗休克同时剖腹探查"},{"k":"D","t":"积极抗休克，休克纠正后手术探查"},{"k":"E","t":"输血并给抗生素"}],"answer":"C","answerIndex":2,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch13_15","chapterId":"ch13","seq":15,"stem":"纠正休克所致组织低灌注和缺氧的关键措施是(2016U3-13)","options":[{"k":"A","t":"应用血管活性药物"},{"k":"B","t":"补充血容量"},{"k":"C","t":"积极处理原发病"},{"k":"D","t":"高浓度吸氧"},{"k":"E","t":"纠正酸中毒"}],"answer":"B","answerIndex":1,"groupId":null,"year":2016,"hits":[]},{"id":"pr_ch13_16","chapterId":"ch13","seq":16,"stem":"腹部外伤伴有内出血休克,最有价值的处理原则是(2010U1-17)","options":[{"k":"A","t":"补充液体"},{"k":"B","t":"给予镇静剂"},{"k":"C","t":"使用血管活性物质"},{"k":"D","t":"控制感染"},{"k":"E","t":"及时手术探查"}],"answer":"E","answerIndex":4,"groupId":null,"year":2010,"hits":[]},{"id":"pr_ch13_17","chapterId":"ch13","seq":17,"stem":"迅速出血后出现休克症状,表明至少己丢失全身总血量的(2003U3-109)","options":[{"k":"A","t":"10%"},{"k":"B","t":"15%"},{"k":"C","t":"20%"},{"k":"D","t":"25%"},{"k":"E","t":"30%"}],"answer":"C","answerIndex":2,"groupId":null,"year":2003,"hits":[]},{"id":"pr_ch13_18","chapterId":"ch13","seq":18,"stem":"下列指导低血容量性休克补液治疗最可靠的检测指标是(2017U3-17)","options":[{"k":"A","t":"血红蛋白"},{"k":"B","t":"颈外静脉充盈度"},{"k":"C","t":"中心静脉压"},{"k":"D","t":"肢端温度"},{"k":"E","t":"血细胞比容"}],"answer":"C","answerIndex":2,"groupId":null,"year":2017,"hits":[]},{"id":"pr_ch13_19","chapterId":"ch13","seq":19,"stem":"抗休克治疗中，下列提示微循环改善的指标中，临床上最有意义的是(2020U1-24)","options":[{"k":"A","t":"脉率减慢"},{"k":"B","t":"尿量已达30mI/h"},{"k":"C","t":"肤色转红润"},{"k":"D","t":"神志变清楚"},{"k":"E","t":"肢端温度上升"}],"answer":"B","answerIndex":1,"groupId":null,"year":2020,"hits":[]},{"id":"pr_ch13_20","chapterId":"ch13","seq":20,"stem":"因“肺部感染、休克”入监护室治疗。血气分析提示该患者“代谢性酸中毒, I型呼吸衰竭”，为保护患者组织灌注，此时不宜快速纠正酸中毒,其主要原因在于酸中毒时","options":[{"k":"A","t":"组织氧摄取能力增加"},{"k":"B","t":"血红蛋白结合氧增加"},{"k":"C","t":"肺部获得更多的氧"},{"k":"D","t":"组织氧耗量减少"},{"k":"E","t":"氧离曲线右移"}],"answer":"E","answerIndex":4,"groupId":null,"year":null,"hits":[]},{"id":"pr_ch14_01","chapterId":"ch14","seq":1,"stem":"DIC消耗性低凝期首选(2012U3-136)","options":[{"k":"A","t":"肝素"},{"k":"B","t":"输新鲜血浆"},{"k":"C","t":"输新鲜全血"},{"k":"D","t":"氨基已酸"},{"k":"E","t":"输浓缩血小板"}],"answer":"B","answerIndex":1,"groupId":null,"year":2012,"hits":[]},{"id":"pr_ch14_02","chapterId":"ch14","seq":2,"stem":"诱发DIC最常见的病因为(2003U1-24)","options":[{"k":"A","t":"恶性肿瘤"},{"k":"B","t":"手术及外伤"},{"k":"C","t":"革兰阴性细菌感染"},{"k":"D","t":"产科意外"},{"k":"E","t":"代谢性酸中毒"}],"answer":"C","answerIndex":2,"groupId":null,"year":2003,"hits":[]},{"id":"pr_ch14_03","chapterId":"ch14","seq":3,"stem":"DIC纤溶亢进期治疗时禁用(2012U3-135)","options":[{"k":"A","t":"肝素"},{"k":"B","t":"输新鲜血浆"},{"k":"C","t":"输新鲜全血"},{"k":"D","t":"氨基已酸"},{"k":"E","t":"输浓缩血小板"}],"answer":"A","answerIndex":0,"groupId":null,"year":2012,"hits":[]},{"id":"pr_ch14_04","chapterId":"ch14","seq":4,"stem":"易发生DIC的急性白血病类型是(2009U2-13)","options":[{"k":"A","t":"急性淋巴细胞白血病"},{"k":"B","t":"急性淋巴细胞白血病部分分化型"},{"k":"C","t":"急性早幼粒细胞白血病"},{"k":"D","t":"急性单核细胞白血病"},{"k":"E","t":"红白血病"}],"answer":"C","answerIndex":2,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch14_05","chapterId":"ch14","seq":5,"stem":"与急性胰腺炎时诱发DIC的机制有关的是(2021U3-7)","options":[{"k":"A","t":"大量胰蛋白酶入血激活凝血酶原"},{"k":"B","t":"大量胰脂肪酶入血激活凝血酶原"},{"k":"C","t":"大量胰淀粉酶入血激活凝血酶原"},{"k":"D","t":"大量组织凝血酶入血"},{"k":"E","t":"单核吞噬细胞系统功能障碍"}],"answer":"A","answerIndex":0,"groupId":null,"year":2021,"hits":[{"id":"P2026B_21","label":"2026B·Q21","paper":"P2026B","qno":21,"points":1}]},{"id":"pr_ch14_06","chapterId":"ch14","seq":6,"stem":"能同时启动内源和外源性凝血途径引起DIC的是(2006U3-15)","options":[{"k":"A","t":"羊水栓塞"},{"k":"B","t":"急性早幼粒细胞白血病"},{"k":"C","t":"广泛创伤"},{"k":"D","t":"大型手术"},{"k":"E","t":"严重感染"}],"answer":"E","answerIndex":4,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch14_07","chapterId":"ch14","seq":7,"stem":"鉴别严重肝病出血与DIC出血最有价值的实验室检查项目是(2013U3-18)","options":[{"k":"A","t":"凝血酶原时间"},{"k":"B","t":"AT-Ⅲ含量及活性"},{"k":"C","t":"血浆FⅧ活性"},{"k":"D","t":"纤溶酶原"},{"k":"E","t":"纤维蛋白原"}],"answer":"C","answerIndex":2,"groupId":null,"year":2013,"hits":[]},{"id":"pr_ch14_08","chapterId":"ch14","seq":8,"stem":"急性型DIC高凝期患者的治疗原则，除消除病因治疗原发病外，应首先考虑(2000U2-60)","options":[{"k":"A","t":"补充水与电解质"},{"k":"B","t":"应用抗血小板药物"},{"k":"C","t":"积极抗纤溶治疗"},{"k":"D","t":"及早应用肝素"},{"k":"E","t":"输注全血或血浆"}],"answer":"D","answerIndex":3,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch14_09","chapterId":"ch14","seq":9,"stem":"男性,34岁,诊断急粒白血病M3，化疗时突发DIC,并迅速发展到消耗性低凝期，下列检查结果，哪项是不符合的(2021U3--99)","options":[{"k":"A","t":"血小板数量明显减少"},{"k":"B","t":"凝血酶原时间缩短"},{"k":"C","t":"纤维蛋白浓度降低"},{"k":"D","t":"血小板因子IⅣ水平增高"},{"k":"E","t":"抗凝血酶Ⅲ水平低"}],"answer":"B","answerIndex":1,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch14_10","chapterId":"ch14","seq":10,"stem":"61.2014U3-61女，43岁。乙肝肝硬化10年，近1周来高热伴乏力，出现鼻出血和皮肤多处瘀斑。为确定患者是否并发DIC,最有价值的实验室检查指标是(2014U3-61)","options":[{"k":"A","t":"血浆FVII: C下降"},{"k":"B","t":"APTT延长"},{"k":"C","t":"血浆凝血酶原下降"},{"k":"D","t":"血浆纤维蛋白原下降"},{"k":"E","t":"PT延长"}],"answer":"A","answerIndex":0,"groupId":null,"year":2014,"hits":[]},{"id":"pr_ch14_11","chapterId":"ch14","seq":11,"stem":"下述检查对确诊DIC意义不大的是(2008U2-136)","subNo":1,"groupId":"g_ch14_11","options":[{"k":"A","t":"复查血纤维蛋白原定量"},{"k":"B","t":"复查血小板数"},{"k":"C","t":"血小板功能"},{"k":"D","t":"APTT"},{"k":"E","t":"FDP测定"}],"answer":"C","answerIndex":2,"year":2008,"hits":[]},{"id":"pr_ch14_12","chapterId":"ch14","seq":12,"stem":"诊断为大肠埃希菌败血症,可能合并DIC。本例确诊DIC,需立即进行下列治疗，除了（2008U2-138)","subNo":2,"groupId":"g_ch14_11","options":[{"k":"A","t":"抗感染"},{"k":"B","t":"抗休克"},{"k":"C","t":"肝素抗凝"},{"k":"D","t":"抗纤溶"},{"k":"E","t":"输新鲜冰冻血"}],"answer":"D","answerIndex":3,"year":2008,"hits":[]},{"id":"pr_ch14_13","chapterId":"ch14","seq":13,"stem":"诊断为大肠埃希菌败血症，可能合并DIC下列能反映DIC纤溶情况的检查是","subNo":3,"groupId":"g_ch14_11","options":[{"k":"A","t":"血纤维蛋白原测定"},{"k":"B","t":"凝血因子VII测定"},{"k":"C","t":"PC、PS测定"},{"k":"D","t":"AT-I测定"},{"k":"E","t":"D二聚体测定"}],"answer":"E","answerIndex":4,"year":null,"hits":[]},{"id":"pr_ch14_14","chapterId":"ch14","seq":14,"stem":"因前置胎盘发生DIC,阴道大出血入院。查体:T35°C,P130次/分，R25次/分,BP90/40mmHg。实验室检查:Hb55g/L，血小板20×10^5/L，血纤维蛋白原1 6g/L。","options":[{"k":"A","t":"新鲜冰冻血浆"},{"k":"B","t":"浓缩血小板"},{"k":"C","t":"普通冰冻血浆"},{"k":"D","t":"冷沉淀"},{"k":"E","t":"悬浮红细胞"}],"answer":"C","answerIndex":2,"groupId":null,"year":null,"hits":[]},{"id":"pr_ch15_01","chapterId":"ch15","seq":1,"stem":"女，55岁，心悸乏力3月，加重1周。既往风湿性心脏病10年，查体：生命体征平稳，心尖部闻及舒张期隆隆样杂音，确诊首选（2022）","options":[{"k":"A","t":"超声心动图"},{"k":"B","t":"心电图"},{"k":"C","t":"胸部 X 线"},{"k":"D","t":"CT"},{"k":"E","t":"造影"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch15_02","chapterId":"ch15","seq":2,"stem":"男性，67岁，肺源性心脏病急性加重期患者。血气分析：pH7.25, PaCO29.3kPa (70mmHg),HCO3-30mmol/ L 。对其酸碱失衡的治疗措施应为（2003）","options":[{"k":"A","t":"静脉滴注5％碳酸氢钠"},{"k":"B","t":"静脉滴注盐酸精氨酸"},{"k":"C","t":"给予利尿剂"},{"k":"D","t":"补充氯化钾"},{"k":"E","t":"改善通气功能"}],"answer":"E","answerIndex":4,"groupId":null,"year":2003,"hits":[]},{"id":"pr_ch15_03","chapterId":"ch15","seq":3,"stem":"COPD 、慢性肺源性心脏病患者发生 II 型呼吸衰竭时，下列治疗措施中不恰当的是（2015）","options":[{"k":"A","t":"无创通气"},{"k":"B","t":"持续高浓度吸氧"},{"k":"C","t":"静脉点滴糖皮质激素"},{"k":"D","t":"雾化吸入支气管舒张剂"},{"k":"E","t":"静脉点滴祛痰药物"}],"answer":"B","answerIndex":1,"groupId":null,"year":2015,"hits":[]},{"id":"pr_ch15_04","chapterId":"ch15","seq":4,"stem":"左向右分流型先天性心脏病出现显著肺动脉高压时，主要改变为（2016）","options":[{"k":"A","t":"右心室增大"},{"k":"B","t":"左心房增大"},{"k":"C","t":"左心室增大"},{"k":"D","t":"左心房、左心室增大"},{"k":"E","t":"右心房增大"}],"answer":"A","answerIndex":0,"groupId":null,"year":2016,"hits":[]},{"id":"pr_ch15_05","chapterId":"ch15","seq":5,"stem":"风湿性心脏病二尖瓣狭窄大咯血的最可能原因是（2022）","options":[{"k":"A","t":"急性肺水肿"},{"k":"B","t":"肺梗死"},{"k":"C","t":"肺毛细血管破裂"},{"k":"D","t":"支气管静脉破裂"},{"k":"E","t":"肺栓塞"}],"answer":"D","answerIndex":3,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch15_06","chapterId":"ch15","seq":6,"stem":"下列属于冠状动脉粥样硬化性心脏病主要危险因素的是（2019）","options":[{"k":"A","t":"脑力劳动者"},{"k":"B","t":"生活节奏快"},{"k":"C","t":"肥胖"},{"k":"D","t":"进取心强"},{"k":"E","t":"长期饮酒"}],"answer":"C","answerIndex":2,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch15_07","chapterId":"ch15","seq":7,"stem":"风湿性心脏病二尖瓣狭窄最具诊断价值的检查是（2003）","options":[{"k":"A","t":"心电图检查"},{"k":"B","t":"胸廓 X 线摄片"},{"k":"C","t":"血沉检查"},{"k":"D","t":"抗 O 检查"},{"k":"E","t":"心脏听诊"}],"answer":"E","answerIndex":4,"groupId":null,"year":2003,"hits":[]},{"id":"pr_ch15_08","chapterId":"ch15","seq":8,"stem":"动脉粥样硬化性心脏病患者的膳食原则不包括（2021）","options":[{"k":"A","t":"提高植物性蛋白的摄入，少吃脂肪"},{"k":"B","t":"食盐摄入在6-10g之间"},{"k":"C","t":"供给充足的微量营养素和膳食纤维"},{"k":"D","t":"限制总能量摄入，保持理想体重"},{"k":"E","t":"限制脂肪和胆固醇的摄入"}],"answer":"B","answerIndex":1,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch15_09","chapterId":"ch15","seq":9,"stem":"左向右分流型先天性心脏病最常见的并发症是（2008）","options":[{"k":"A","t":"细菌性心内膜炎"},{"k":"B","t":"脑血栓"},{"k":"C","t":"脑脓肿"},{"k":"D","t":"肺炎"},{"k":"E","t":"心力衰竭"}],"answer":"D","answerIndex":3,"groupId":null,"year":2008,"hits":[]},{"id":"pr_ch15_10","chapterId":"ch15","seq":10,"stem":"属于冠状动脉性心脏病主要危险因素是（2021）","options":[{"k":"A","t":"饮咖啡"},{"k":"B","t":"吸烟"},{"k":"C","t":"酗酒"},{"k":"D","t":"水污染"},{"k":"E","t":"生活节奏加快"}],"answer":"B","answerIndex":1,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch15_11","chapterId":"ch15","seq":11,"stem":"急性肺源性心脏病最常见的病因是（2017）","options":[{"k":"A","t":"重症肺结核"},{"k":"B","t":"支气管哮喘"},{"k":"C","t":"肺血栓栓塞"},{"k":"D","t":"过敏性肺炎"},{"k":"E","t":"慢性阻塞性肺疾病"}],"answer":"C","answerIndex":2,"groupId":null,"year":2017,"hits":[]},{"id":"pr_ch15_12","chapterId":"ch15","seq":12,"stem":"不属于慢性肺源性心脏病的是（2020）","options":[{"k":"A","t":"肺动脉硬化"},{"k":"B","t":"肺动脉高压"},{"k":"C","t":"右心室扩大"},{"k":"D","t":"慢性阻塞性肺疾病"},{"k":"E","t":"肺动脉主干栓塞"}],"answer":"E","answerIndex":4,"groupId":null,"year":2020,"hits":[]},{"id":"pr_ch15_13","chapterId":"ch15","seq":13,"stem":"左心功能不全肺循环淤血的主要临床表现，下列哪项不正确（2009）","options":[{"k":"A","t":"咳嗽咳痰，痰为浆液性，呈粉红色泡沫状"},{"k":"B","t":"劳力性呼吸困难，休息即缓解"},{"k":"C","t":"肺微小动脉压增高，血浆外渗，痰带血性"},{"k":"D","t":"阵发性夜间呼吸困难"},{"k":"E","t":"支气管痉挛，发作性哮喘"}],"answer":"C","answerIndex":2,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch15_14","chapterId":"ch15","seq":14,"stem":"慢性肺心病患者提示右心功能不全的主要体征是（2000）","options":[{"k":"A","t":"双下肢水肿"},{"k":"B","t":"肝颈静脉回流征阳性"},{"k":"C","t":"心脏向左扩大"},{"k":"D","t":"肺动脉瓣区第二心音（P2）亢进"},{"k":"E","t":"肝大，触痛阳性"}],"answer":"B","answerIndex":1,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch15_15","chapterId":"ch15","seq":15,"stem":"可能有心功能不全存在（2007）","options":[{"k":"A","t":"中心静脉压很低，尿量多"},{"k":"B","t":"中心静脉压偏低，尿量少"},{"k":"C","t":"中心静脉压偏低，尿量多"},{"k":"D","t":"中心静脉压很高，尿量多"},{"k":"E","t":"中心静脉压很高，尿量少"}],"answer":"E","answerIndex":4,"groupId":null,"year":2007,"hits":[]},{"id":"pr_ch15_16","chapterId":"ch15","seq":16,"stem":"男，59岁。慢性充血性心力衰竭患者，上呼吸道感染后喘憋加重，尿量减少，尿比重，1.020，尿钠18.6mmol/ L ,SCr256μ mol / L 。少尿最主要的原因是（2017）","options":[{"k":"A","t":"急性间质性肾炎"},{"k":"B","t":"急性肾小管坏死"},{"k":"C","t":"肾后性急性肾衰竭"},{"k":"D","t":"急进性小球肾炎"},{"k":"E","t":"肾前性氮质血症"}],"answer":"E","answerIndex":4,"groupId":null,"year":2017,"hits":[]},{"id":"pr_ch15_17","chapterId":"ch15","seq":17,"stem":"患者无心力衰竭的症状和（或）体征，但已出现心脏结构的改变，其心功能分期是（2012）","options":[{"k":"A","t":"C 期"},{"k":"B","t":"不能分期"},{"k":"C","t":"A 期"},{"k":"D","t":"B 期"},{"k":"E","t":"D 期"}],"answer":"D","answerIndex":3,"groupId":null,"year":2012,"hits":[]},{"id":"pr_ch15_18","chapterId":"ch15","seq":18,"stem":"充血性心力衰竭加重期出现少尿，血 BUN / Cr >20，尿比重1.028，最可能的诊断是（2011）","options":[{"k":"A","t":"肾后性急性肾衰竭"},{"k":"B","t":"肾前性急性肾衰"},{"k":"C","t":"急性肾小管坏死"},{"k":"D","t":"急进性肾炎"},{"k":"E","t":"急性间质性肾炎"}],"answer":"B","answerIndex":1,"groupId":null,"year":2011,"hits":[]},{"id":"pr_ch15_19","chapterId":"ch15","seq":19,"stem":"较易引起低输出量性心力衰竭的原因是（2019)","options":[{"k":"A","t":"二尖瓣关闭不全"},{"k":"B","t":"维生素B1缺乏"},{"k":"C","t":"动﹣静脉瘘"},{"k":"D","t":"严重贫血"},{"k":"E","t":"甲状腺功能亢进"}],"answer":"A","answerIndex":0,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch15_20","chapterId":"ch15","seq":20,"stem":"我国75岁以下人群心力衰竭的主要病因是(2019)","options":[{"k":"A","t":"高血压"},{"k":"B","t":"心房颤动"},{"k":"C","t":"冠心病"},{"k":"D","t":"心脏瓣膜病"},{"k":"E","t":"心肌病"}],"answer":"C","answerIndex":2,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch15_21","chapterId":"ch15","seq":21,"stem":"下列有关肺心病和心力衰竭的说法哪项是错误的（2021）","options":[{"k":"A","t":"国内研究表明，肺心病者肺动脉楔压均超过正常范围"},{"k":"B","t":"以右心衰为主"},{"k":"C","t":"少数患者也可见左心衰"},{"k":"D","t":"反复肺部感染，细菌毒素对心肌的毒性作用可促进心衰"},{"k":"E","t":"心肌缺氧，乳酸堆积，高能磷酸键合成降低，使心肌功能受损"}],"answer":"A","answerIndex":0,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch15_22","chapterId":"ch15","seq":22,"stem":"不是由于容量负荷过重所致心力衰竭的疾病是（2001）","options":[{"k":"A","t":"主动脉瓣关闭不全"},{"k":"B","t":"肺动脉高压"},{"k":"C","t":"二尖瓣关闭不全"},{"k":"D","t":"室间隔缺损"},{"k":"E","t":"动静脉瘘"}],"answer":"B","answerIndex":1,"groupId":null,"year":2001,"hits":[{"id":"P2025A_24","label":"2025A·Q24","paper":"P2025A","qno":24,"points":1}]},{"id":"pr_ch15_23","chapterId":"ch15","seq":23,"stem":"老年心力衰竭患者症状加重的最常见诱因是（2003）","options":[{"k":"A","t":"过度劳累"},{"k":"B","t":"摄入液体过多"},{"k":"C","t":"心肌缺血"},{"k":"D","t":"室性期前收缩"},{"k":"E","t":"呼吸道感染"}],"answer":"E","answerIndex":4,"groupId":null,"year":2003,"hits":[]},{"id":"pr_ch15_24","chapterId":"ch15","seq":24,"stem":"心脏病孕妇最容易发生心力衰竭的时期是（2003）","options":[{"k":"A","t":"妊娠20~22周"},{"k":"B","t":"妊娠24~26周"},{"k":"C","t":"妊娠28~30周"},{"k":"D","t":"妊娠32~34周"},{"k":"E","t":"妊娠36~38周"}],"answer":"D","answerIndex":3,"groupId":null,"year":2003,"hits":[]},{"id":"pr_ch15_25","chapterId":"ch15","seq":25,"stem":"下列关于心力衰竭的叙述错误的是（2009）","options":[{"k":"A","t":"心室充盈及（或）射血能力受损"},{"k":"B","t":"心排量可维持正常"},{"k":"C","t":"是伴有临床症状的心功能不全"},{"k":"D","t":"常伴肺循环充血"},{"k":"E","t":"有心功能不全不一定有心力衰竭"}],"answer":"D","answerIndex":3,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch15_26","chapterId":"ch15","seq":26,"stem":"下列属于心力衰竭的常见病因的是（2018）","options":[{"k":"A","t":"水电解质紊乱"},{"k":"B","t":"肺部感染"},{"k":"C","t":"感染"},{"k":"D","t":"冠状动脉粥样硬化性心脏病"},{"k":"E","t":"洋地黄用量不当"}],"answer":"D","answerIndex":3,"groupId":null,"year":2018,"hits":[]},{"id":"pr_ch15_27","chapterId":"ch15","seq":27,"stem":"心力衰竭患者水肿通常出现在（2004）","options":[{"k":"A","t":"眼睑"},{"k":"B","t":"双手"},{"k":"C","t":"颜面"},{"k":"D","t":"身体最低部位"},{"k":"E","t":"腹部"}],"answer":"D","answerIndex":3,"groupId":null,"year":2004,"hits":[]},{"id":"pr_ch16_01","chapterId":"ch16","seq":1,"stem":"2023U1-49 解剖性分流最可能见于","options":[{"k":"A","t":"阻塞性肺气肿"},{"k":"B","t":"慢性支气管炎"},{"k":"C","t":"支气管哮喘"},{"k":"D","t":"支气管扩张"},{"k":"E","t":"肺栓塞"}],"answer":"D","answerIndex":3,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch16_02","chapterId":"ch16","seq":2,"stem":"2022ESU1-45 肺性脑病的机制","options":[{"k":"A","t":"慢性缺氧使脑细胞坏死"},{"k":"B","t":"高二氧化碳抑制脑细胞能量代谢"},{"k":"C","t":"高二氧化碳和缺氧导致脑细胞水肿"},{"k":"D","t":"高二氧化碳使脑血管扩张"},{"k":"E","t":"脑脊液PH增高导致中枢抑制"}],"answer":"C","answerIndex":2,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch16_03","chapterId":"ch16","seq":3,"stem":"2009U2-21 I型呼吸衰竭常见的原因","options":[{"k":"A","t":"肺泡通气不足"},{"k":"B","t":"弥散功能障碍"},{"k":"C","t":"通气血流比例失衡"},{"k":"D","t":"肺结核"},{"k":"E","t":"神经肌病"}],"answer":"B","answerIndex":1,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch16_04","chapterId":"ch16","seq":4,"stem":"2000U2-11 、2001U2-69  呼吸衰竭的血气诊断标准是","options":[{"k":"A","t":"动脉血氧含量低于9mmol/L"},{"k":"B","t":"动脉血氧饱和度（SaO2）低于90%"},{"k":"C","t":"pH值＜7.35"},{"k":"D","t":"动脉血二氧化碳分压（PaCO2）高于50mmHg"},{"k":"E","t":"动脉血氧分压（PaO2）低于60mmHg"}],"answer":"E","answerIndex":4,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch16_05","chapterId":"ch16","seq":5,"stem":"2008U2-45 II型呼吸衰竭最常见的病因是","options":[{"k":"A","t":"肺纤维化"},{"k":"B","t":"肺结核"},{"k":"C","t":"支气管扩张"},{"k":"D","t":"阻塞性肺炎"},{"k":"E","t":"慢性阻塞性肺疾病"}],"answer":"E","answerIndex":4,"groupId":null,"year":2008,"hits":[]},{"id":"pr_ch16_06","chapterId":"ch16","seq":6,"stem":"2004U2-54 引起I型呼吸衰竭的常见病因是","options":[{"k":"A","t":"肺部广泛炎症"},{"k":"B","t":"慢性支气管炎"},{"k":"C","t":"慢性阻塞性肺疾病"},{"k":"D","t":"肺源性心脏病"},{"k":"E","t":"上呼吸道阻塞"}],"answer":"A","answerIndex":0,"groupId":null,"year":2004,"hits":[]},{"id":"pr_ch16_07","chapterId":"ch16","seq":7,"stem":"2001U2-24 II型呼吸衰竭的血气诊断标准是","options":[{"k":"A","t":"PaO2<50mmHg, PaCO2> 45mmHg"},{"k":"B","t":"PaO2 < 50mmHg, PaCO2>60mmHg"},{"k":"C","t":"PaO2 <60mmHg, PaCO2 > 50mmHg"},{"k":"D","t":"PaO2 <40mmHg, PaCO2>40mmHg"},{"k":"E","t":"PaO2 <70mmHg, PaCO2>55mmHg"}],"answer":"C","answerIndex":2,"groupId":null,"year":2001,"hits":[{"id":"P2025A_28","label":"2025A·Q28","paper":"P2025A","qno":28,"points":1}]},{"id":"pr_ch16_08","chapterId":"ch16","seq":8,"stem":"2005U2-51 引起I型呼吸衰竭最常见的疾病是","options":[{"k":"A","t":"慢性支气管炎"},{"k":"B","t":"阻塞性肺气肿"},{"k":"C","t":"气管异物"},{"k":"D","t":"膈肌麻痹"},{"k":"E","t":"ARDS"}],"answer":"E","answerIndex":4,"groupId":null,"year":2005,"hits":[]},{"id":"pr_ch16_09","chapterId":"ch16","seq":9,"stem":"2002U3-4 诊断慢性呼吸衰竭最重要的依据是","options":[{"k":"A","t":"有呼吸困难发绀等症状"},{"k":"B","t":"意识障碍伴球结膜水肿"},{"k":"C","t":"SaO2<90%"},{"k":"D","t":"PaO2<80mmHg, PaCO2>50mmHg"},{"k":"E","t":"PaO2 < 60mmHg，或伴有PaCO2>50mmHg"}],"answer":"E","answerIndex":4,"groupId":null,"year":2002,"hits":[]},{"id":"pr_ch16_10","chapterId":"ch16","seq":10,"stem":"2006U2-121 符合I型呼吸衰竭的动脉血气标准是","options":[{"k":"A","t":"PaO2为70mmHg,PaCO2为45mmHg"},{"k":"B","t":"PaO2为70mmHg,PaCO2为40mmHg"},{"k":"C","t":"PaO2为55mmHg,PaCO2为50mmHg"},{"k":"D","t":"PaO2为50mmHg,PaCO2为40mmHg"},{"k":"E","t":"PaO2为65mmHg,PaCO2为40mmHg"}],"answer":"D","answerIndex":3,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch16_11","chapterId":"ch16","seq":11,"stem":"2022U1-26 肺通气／血流比值＞0.8的疾病是","options":[{"k":"A","t":"肺血栓栓塞"},{"k":"B","t":"肺气肿"},{"k":"C","t":"哮喘"},{"k":"D","t":"慢性支气管炎"},{"k":"E","t":"肺水肿"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch16_12","chapterId":"ch16","seq":12,"stem":"2017U2-106 男，57岁。反复咳嗽，咳痰10余年，加重伴喘憋3余年。吸烟10年，20支／日。查体：桶状胸，双肺呼吸音低，叩诊过清音，未闻及干湿啰音。动脉血气分析：pH7.39,PaO265mmHg,PaCO243mmHg，肺功能检查：FEV1占预计52%,FEV,/FVC=51%，造成该患者换气功能障碍的主要病理生理机制是","options":[{"k":"A","t":"肺内功能性分流减少"},{"k":"B","t":"肺弥散面积增大"},{"k":"C","t":"肺脏非弹性阻力减少"},{"k":"D","t":"肺脏无效腔减少"},{"k":"E","t":"弥散功能障碍"}],"answer":"E","answerIndex":4,"groupId":null,"year":2017,"hits":[]},{"id":"pr_ch16_13","chapterId":"ch16","seq":13,"stem":"2006U2-50 肺弥散功能障碍最常出现","options":[{"k":"A","t":"PaO2正常，PaCO2上升"},{"k":"B","t":"PaO2下降，PaCO2上升"},{"k":"C","t":"PaO2正常，PaCO2正常"},{"k":"D","t":"PaO2正常，PaCO2下降"},{"k":"E","t":"PaO2下降，PaCO2正常或下降"}],"answer":"E","answerIndex":4,"groupId":null,"year":2006,"hits":[{"id":"P2026B_28","label":"2026B·Q28","paper":"P2026B","qno":28,"points":1}]},{"id":"pr_ch16_14","chapterId":"ch16","seq":14,"stem":"2022ESU2-51 女性，50岁。类风湿关节炎史25年。3年前出现活动后气短，进行性加重，伴干咳，无痰。无其他肺部疾病史。查体：呼吸25次／分，口唇发绀，杵状指。双肺底可闻及高调细湿啰音。胸片双肺中下野弥散性网状结节状影，肺功能示限制性通气障碍。患者目前肺部病变首先考虑为","options":[{"k":"A","t":"继发性肺间质性纤维化"},{"k":"B","t":"慢性阻塞性肺疾病"},{"k":"C","t":"慢性喘息性支气管炎"},{"k":"D","t":"支气管扩张症"},{"k":"E","t":"肺结核"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch16_15","chapterId":"ch16","seq":15,"stem":"2020U1-21 下列有关无效腔样（死腔样）通气的描述不正确的是","options":[{"k":"A","t":"正常肺泡的通气／血流比值下降"},{"k":"B","t":"病变肺泡通气／血流比值大于0.8"},{"k":"C","t":"病变区PCO2升高"},{"k":"D","t":"PO2降低"},{"k":"E","t":"动脉血氧含量降低"}],"answer":"C","answerIndex":2,"groupId":null,"year":2020,"hits":[]},{"id":"pr_ch16_16","chapterId":"ch16","seq":16,"stem":"2018U1-76 女，70岁。咳嗽、咳痰20年，气短3年，加重5天。查体：桶状胸，呼气相延长。动脉血气分析示：pH7.35, Pa02 55mmHg,PaCO2 54mmHg。该患者出现呼吸困难的机制不包括","options":[{"k":"A","t":"阻塞性通气功能障碍"},{"k":"B","t":"弥散功能障碍"},{"k":"C","t":"无效腔增加"},{"k":"D","t":"限制性通气功能障碍"},{"k":"E","t":"通气／血流比例失衡"}],"answer":"D","answerIndex":3,"groupId":null,"year":2018,"hits":[]},{"id":"pr_ch16_17","chapterId":"ch16","seq":17,"stem":"2006U2-122 符合II型呼吸衰竭的动脉血气标准是","options":[{"k":"A","t":"PaO2为70mmHg,PaCO2为45mmHg"},{"k":"B","t":"PaO2为70mmHg,PaCO2为40mmHg"},{"k":"C","t":"PaO2为55mmHg,PaCO2为60mmHg"},{"k":"D","t":"PaO2为50mmHg,PaCO2为40mmHg"},{"k":"E","t":"PaO2为65mmHg,PaCO2为40mmHg"}],"answer":"C","answerIndex":2,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch16_18","chapterId":"ch16","seq":18,"stem":"2014U2-33 下列疾病中，最常出现II 型呼吸衰竭的是","options":[{"k":"A","t":"肺结核"},{"k":"B","t":"矽肺"},{"k":"C","t":"膈肌瘫痪"},{"k":"D","t":"特发性肺纤维化"},{"k":"E","t":"肺水肿"}],"answer":"C","answerIndex":2,"groupId":null,"year":2014,"hits":[]},{"id":"pr_ch16_19","chapterId":"ch16","seq":19,"stem":"2017U1-37 下述疾病最易出现II型呼吸衰竭的是","options":[{"k":"A","t":"糖尿病酮症酸中毒"},{"k":"B","t":"慢性阻塞性肺疾病"},{"k":"C","t":"哮喘急性发作"},{"k":"D","t":"重症肺炎"},{"k":"E","t":"肺血栓栓塞"}],"answer":"B","answerIndex":1,"groupId":null,"year":2017,"hits":[]},{"id":"pr_ch16_20","chapterId":"ch16","seq":20,"stem":"2012U4-46 下列机制所致的低氧血症中，通过氧疗最难纠正的是","options":[{"k":"A","t":"弥散功能障碍"},{"k":"B","t":"肺泡通气量下降"},{"k":"C","t":"通气／血流比例失衡"},{"k":"D","t":"肺内分流"},{"k":"E","t":"氧耗量增加"}],"answer":"D","answerIndex":3,"groupId":null,"year":2012,"hits":[]},{"id":"pr_ch16_21","chapterId":"ch16","seq":21,"stem":"2002U1-16 对I型呼吸衰竭患者若给予高浓度氧疗仍无效，其原因很可能为","options":[{"k":"A","t":"严重肺通气功能障碍"},{"k":"B","t":"严重肺动﹣静脉样分流"},{"k":"C","t":"通气／血流比例增大"},{"k":"D","t":"肺弥散功能障碍"},{"k":"E","t":"耗氧量增加"}],"answer":"B","answerIndex":1,"groupId":null,"year":2002,"hits":[]},{"id":"pr_ch16_22","chapterId":"ch16","seq":22,"stem":"2021U4-21 肺弥散功能障碍最常出现","options":[{"k":"A","t":"PaO2正常，PaCO2上升"},{"k":"B","t":"PaO2下降，PaCO2上升"},{"k":"C","t":"PaO2正常，PaCO2正常"},{"k":"D","t":"PaO2正常，PaCO2下降"},{"k":"E","t":"PaO2下降，PaCO2正常或下降"}],"answer":"E","answerIndex":4,"groupId":null,"year":2021,"hits":[{"id":"P2026B_28","label":"2026B·Q28","paper":"P2026B","qno":28,"points":1}]},{"id":"pr_ch16_23","chapterId":"ch16","seq":23,"stem":"2011U4-87 男，74岁。反复咳嗽，咳痰30年，一周前呼吸道感染入院，自觉胸闷，增加吸氧浓度，出现昏睡，原因为","options":[{"k":"A","t":"气胸"},{"k":"B","t":"血氨升高"},{"k":"C","t":"二氧化碳潴留"},{"k":"D","t":"脑器质病变"},{"k":"E","t":"神经功能障碍"}],"answer":"C","answerIndex":2,"groupId":null,"year":2011,"hits":[]},{"id":"pr_ch16_24","chapterId":"ch16","seq":24,"stem":"2017U2-84 男，78岁，反复咳嗽、咳痰50年，心悸、气促10年，再发10天。吸烟40年，30支／日。查体：T36.0℃,P120次／分，R32次／分，BP135/80mmHg,SpO287%。桶状胸，肋间隙增宽，两侧呼吸运动对称，触觉语颤减低，胸部叩诊呈过清音，双肺呼吸音减弱，双肺可闻及细湿啰音和少量哮鸣音。动脉血气分析示pH7.398,PaO2 50.4mmHg, PaCO2 56.8mmHg，肺功能检查：FEV1占预计值27%,FEV,/FVC34%，该患者不宜吸入高浓度氧的原因是高浓度可解除","options":[{"k":"A","t":"外周化学感受器对低氧存在的适应现象"},{"k":"B","t":"低氧对呼吸中枢的直接兴奋作用"},{"k":"C","t":"中枢化学感受器对低氧存在的适应现象"},{"k":"D","t":"低氧对外周化学感受器的兴奋作用"},{"k":"E","t":"低氧对中枢化学感受器的兴奋作用"}],"answer":"D","answerIndex":3,"groupId":null,"year":2017,"hits":[]},{"id":"pr_ch16_25","chapterId":"ch16","seq":25,"stem":"2019U1-110 男，70岁。咳嗽、咳痰、喘息10余年，再发加重2周。查体：双肺底部可闻及少许湿啰音。动脉血气分析：pH7.30,PaCO270mmHg,PaO246mmHg。入院后立即给予持续低流量鼻导管吸氧。采取此吸氧方式最重要的目的是","options":[{"k":"A","t":"保持CO2对呼吸中枢的刺激"},{"k":"B","t":"保持低氧及CO2对呼吸中枢的刺激"},{"k":"C","t":"保持低氧对呼吸中枢的刺激"},{"k":"D","t":"保持CO2对颈动脉体化学感受器的刺激"},{"k":"E","t":"保持低氧对颈动脉体化学感受器的刺激"}],"answer":"E","answerIndex":4,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch16_26","chapterId":"ch16","seq":26,"stem":"2012U4-47 机体对慢性II型呼吸衰竭所进行的代偿性反应是","options":[{"k":"A","t":"血钾增加"},{"k":"B","t":"阴离子间隙增加"},{"k":"C","t":"肾脏回吸收碳酸氢根增加"},{"k":"D","t":"呼吸频率增加"},{"k":"E","t":"潮气量增加"}],"answer":"C","answerIndex":2,"groupId":null,"year":2012,"hits":[]},{"id":"pr_ch16_27","chapterId":"ch16","seq":27,"stem":"2023U3-143 COPD发生II型呼吸衰竭的主要机制是什么","options":[{"k":"A","t":"肺泡耗氧量增加"},{"k":"B","t":"动静脉分流增加"},{"k":"C","t":"弥散功能障碍"},{"k":"D","t":"肺通气不足"},{"k":"E","t":"通气／血流比例失调"}],"answer":"D","answerIndex":3,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch16_28","chapterId":"ch16","seq":28,"stem":"2023U3-144 引起急性肺栓塞发生I 型呼吸衰竭最重要的机制是","options":[{"k":"A","t":"肺泡耗氧量增加"},{"k":"B","t":"动静脉分流增加"},{"k":"C","t":"弥散功能障碍"},{"k":"D","t":"肺通气不足"},{"k":"E","t":"通气／血流比例失调"}],"answer":"E","answerIndex":4,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch16_29","chapterId":"ch16","seq":29,"stem":"2022ESU2-2 发生II型呼衰的主要机制是","options":[{"k":"A","t":"肺泡通气量下降"},{"k":"B","t":"弥散功能障碍"},{"k":"C","t":"肺泡氧分压下降"},{"k":"D","t":"气道高反应性"},{"k":"E","t":"通气血流比例失调"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch16_30","chapterId":"ch16","seq":30,"stem":"2023ESU2-19 引起肺通气功能障碍疾病最常见病因是","options":[{"k":"A","t":"肺广泛性炎症"},{"k":"B","t":"慢性支气管炎"},{"k":"C","t":"慢性阻塞性肺疾病"},{"k":"D","t":"肺源性心脏病"},{"k":"E","t":"上呼吸道阻塞"}],"answer":"C","answerIndex":2,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch16_31","chapterId":"ch16","seq":31,"stem":"2000U1-112、2001U1-144 支气管哮喘病人呼气比吸气更为困难，其原因是","options":[{"k":"A","t":"吸气是被动的，呼气是主动的"},{"k":"B","t":"吸气时肺弹性阻力减小，呼气时肺弹性阻力增大"},{"k":"C","t":"吸气时胸廓弹性阻力减小，呼气时胸廓弹性阻力增大"},{"k":"D","t":"吸气时气道阻力减小，呼气时气道阻力增大"},{"k":"E","t":"吸气时胸内负压减小，呼气时胸内负压增大"}],"answer":"D","answerIndex":3,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch16_32","chapterId":"ch16","seq":32,"stem":"2023ESU1-39 支气管哮喘导致的I 型呼吸衰竭发生机制是","options":[{"k":"A","t":"动静脉分流"},{"k":"B","t":"肺泡通气量不足"},{"k":"C","t":"耗氧量增加"},{"k":"D","t":"通气／血流比值失调"},{"k":"E","t":"弥散功能障碍"}],"answer":"D","answerIndex":3,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch17_01","chapterId":"ch17","seq":1,"stem":"男性，53岁。肝硬化病史6年，近日出现腹痛、腹胀和低热，表情淡漠，嗜睡，诊断考虑为肝性脑病，对诊断帮助最大的体征是（2022）","options":[{"k":"A","t":"肌阵挛"},{"k":"B","t":"腹壁反射消失"},{"k":"C","t":"腱反射亢进"},{"k":"D","t":"扑翼样震颤"},{"k":"E","t":"Babinski征阳性"}],"answer":"D","answerIndex":3,"groupId":null,"year":2022,"hits":[{"id":"P2026B_31","label":"2026B·Q31","paper":"P2026B","qno":31,"points":1}]},{"id":"pr_ch17_02","chapterId":"ch17","seq":2,"stem":"肝性脑病时使用门冬氨酸鸟氨酸的原因为（2021）","options":[{"k":"A","t":"抑制细菌减少氨气形成"},{"k":"B","t":"维持氨基酸平衡"},{"k":"C","t":"减少氨的吸收"},{"k":"D","t":"促进氨代谢"},{"k":"E","t":"减少假性神经递质产生"}],"answer":"D","answerIndex":3,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch17_03","chapterId":"ch17","seq":3,"stem":"治疗肝性脑病时，可以促进氨代谢的药物是(2016)","options":[{"k":"A","t":"新霉素"},{"k":"B","t":"支链氨基酸"},{"k":"C","t":"乳果糖"},{"k":"D","t":"氟马西尼"},{"k":"E","t":"L-鸟氨酸-L-天冬氨酸"}],"answer":"E","answerIndex":4,"groupId":null,"year":2016,"hits":[]},{"id":"pr_ch17_04","chapterId":"ch17","seq":4,"stem":"消化道出血导致的肝性脑病的神经机制（2023）","options":[{"k":"A","t":"苯乙胺代谢增强"},{"k":"B","t":"谷氨酰胺代谢增强"},{"k":"C","t":"乙酰胆碱合成增多"},{"k":"D","t":"锰透过血脑屏障进脑"},{"k":"E","t":"γ-氨基丁酸分解增多"}],"answer":"B","answerIndex":1,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch17_05","chapterId":"ch17","seq":5,"stem":"肝性脑病患者可采取下列何种溶液灌肠（2000）","options":[{"k":"A","t":"肥皂水"},{"k":"B","t":"稀醋酸液"},{"k":"C","t":"地塞米松"},{"k":"D","t":"谷氨酸钾"},{"k":"E","t":"精氨酸"}],"answer":"B","answerIndex":1,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch17_06","chapterId":"ch17","seq":6,"stem":"肝性脑病注射支链氨基酸的主要作用是（2005）","options":[{"k":"A","t":"减少肠道内氨的形成和吸收"},{"k":"B","t":"纠正氨基酸不平衡"},{"k":"C","t":"降低门静脉压力"},{"k":"D","t":"纠正电解质紊乱"},{"k":"E","t":"纠正酸碱平衡紊乱"}],"answer":"B","answerIndex":1,"groupId":null,"year":2005,"hits":[]},{"id":"pr_ch17_07","chapterId":"ch17","seq":7,"stem":"慢性肝病患者，血氨升高导致肝性脑病发生的机制，是干扰了大脑的（2001）","options":[{"k":"A","t":"蛋白质代谢"},{"k":"B","t":"脂肪代谢"},{"k":"C","t":"微量元素代谢"},{"k":"D","t":"水盐代谢"},{"k":"E","t":"能量代谢"}],"answer":"E","answerIndex":4,"groupId":null,"year":2001,"hits":[]},{"id":"pr_ch17_08","chapterId":"ch17","seq":8,"stem":"慢性肝病患者，血氨升高导致肝性脑病的机制是（2022）","options":[{"k":"A","t":"蛋白质代谢紊乱"},{"k":"B","t":"乙酰胆碱产生过多"},{"k":"C","t":"去甲肾上腺素作用减弱"},{"k":"D","t":"氨基酸代谢失衡"},{"k":"E","t":"干扰脑细胞能量代谢"}],"answer":"E","answerIndex":4,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch17_09","chapterId":"ch17","seq":9,"stem":"肝硬化患者上消化道出血后，为预防肝性脑病的重要治疗措施为（2022）","options":[{"k":"A","t":"加强保肝治疗"},{"k":"B","t":"应用左旋多巴"},{"k":"C","t":"弱酸溶液洗肠"},{"k":"D","t":"复方氨基酸静点"},{"k":"E","t":"纠正酸碱平衡"}],"answer":"C","answerIndex":2,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch17_10","chapterId":"ch17","seq":10,"stem":"门静脉高压症手术，术后最易发生肝性脑病的术式是（2015）","options":[{"k":"A","t":"非选择性门体分流术"},{"k":"B","t":"食管下端胃底切除术"},{"k":"C","t":"限制性门体分流术"},{"k":"D","t":"远端脾-肾静脉分流术"},{"k":"E","t":"贲门周围血管离断术"}],"answer":"A","answerIndex":0,"groupId":null,"year":2015,"hits":[]},{"id":"pr_ch17_11","chapterId":"ch17","seq":11,"stem":"下列检查中，适用于筛查轻微肝性脑病的检查是（2019）","options":[{"k":"A","t":"头颅MRI"},{"k":"B","t":"数字连接试验"},{"k":"C","t":"血氨"},{"k":"D","t":"头颅CT"},{"k":"E","t":"脑电图"}],"answer":"B","answerIndex":1,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch17_12","chapterId":"ch17","seq":12,"stem":"有助于诊断肝性脑病的血液化验指标是（2011）","options":[{"k":"A","t":"球蛋白"},{"k":"B","t":"丙氨酸氨基转移酶"},{"k":"C","t":"白蛋白"},{"k":"D","t":"血小板计数"},{"k":"E","t":"血氨"}],"answer":"E","answerIndex":4,"groupId":null,"year":2011,"hits":[]},{"id":"pr_ch17_13","chapterId":"ch17","seq":13,"stem":"乳果糖治疗肝性脑病的作用机制是(2002)","options":[{"k":"A","t":"促进肝细胞再生"},{"k":"B","t":"抑制肠道细菌增殖"},{"k":"C","t":"吸附肠内毒素"},{"k":"D","t":"减少肠内氨的形成和吸收"},{"k":"E","t":"供给糖，以提供热量"}],"answer":"D","answerIndex":3,"groupId":null,"year":2002,"hits":[]},{"id":"pr_ch17_14","chapterId":"ch17","seq":14,"stem":"肝性脑病口服乳果糖的主要作用是(2005)","options":[{"k":"A","t":"减少肠道内氨的形成和吸收"},{"k":"B","t":"纠正氨基酸不平衡"},{"k":"C","t":"降低门静脉压力"},{"k":"D","t":"纠正电解质紊乱"},{"k":"E","t":"纠正酸碱平衡紊乱"}],"answer":"A","answerIndex":0,"groupId":null,"year":2005,"hits":[]},{"id":"pr_ch17_15","chapterId":"ch17","seq":15,"stem":"肝性脑病时使用甲硝唑的原因为(2021)","options":[{"k":"A","t":"抑制细菌减少氨形成"},{"k":"B","t":"维持氨基酸平衡"},{"k":"C","t":"减少氨的吸收"},{"k":"D","t":"促进氨代谢"},{"k":"E","t":"减少假性神经递质产生"}],"answer":"A","answerIndex":0,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch17_16","chapterId":"ch17","seq":16,"stem":"预后最差的肝性脑病患者是(2021)","options":[{"k":"A","t":"肝硬化伴腹腔积液者"},{"k":"B","t":"暴发性肝衰竭所致者"},{"k":"C","t":"诱因明确，且易消除者"},{"k":"D","t":"肝硬化伴黄疸者"},{"k":"E","t":"肝硬化伴自发性腹膜炎者"}],"answer":"B","answerIndex":1,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch17_17","chapterId":"ch17","seq":17,"stem":"肝性脑病前驱期的主要表现是(2001)","options":[{"k":"A","t":"性格改变"},{"k":"B","t":"计算能力减退"},{"k":"C","t":"定向力减退"},{"k":"D","t":"巴宾斯基(Babinski)征阳性"},{"k":"E","t":"生理反射亢进"}],"answer":"A","answerIndex":0,"groupId":null,"year":2001,"hits":[]},{"id":"pr_ch17_18","chapterId":"ch17","seq":18,"stem":"肝性脑病的治疗正确的是(2022)","options":[{"k":"A","t":"口服乳果糖"},{"k":"B","t":"大剂量呋塞米利尿"},{"k":"C","t":"摄入蛋白质"},{"k":"D","t":"肥皂水灌肠"},{"k":"E","t":"苯巴比妥镇静"}],"answer":"A","answerIndex":0,"groupId":null,"year":2022,"hits":[]},{"id":"pr_ch17_19","chapterId":"ch17","seq":19,"stem":"有关肝性脑病,正确的治疗是(2003)","options":[{"k":"A","t":"病人狂躁不安时使用水合氯醛灌肠"},{"k":"B","t":"肥皂水灌肠清除肠腔积血"},{"k":"C","t":"静脉使用甲硝唑抑制肠道细菌生长"},{"k":"D","t":"低蛋白饮食"},{"k":"E","t":"口服乳果糖"}],"answer":"E","answerIndex":4,"groupId":null,"year":2003,"hits":[]},{"id":"pr_ch17_20","chapterId":"ch17","seq":20,"stem":"肝性脑病的诱因不包括(2006)","options":[{"k":"A","t":"消化道出血"},{"k":"B","t":"高钾性酸中毒"},{"k":"C","t":"便秘"},{"k":"D","t":"低血糖"},{"k":"E","t":"缺氧"}],"answer":"B","answerIndex":1,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch17_21","chapterId":"ch17","seq":21,"stem":"不会诱发肝性脑病的是(2020)","options":[{"k":"A","t":"上消化道出血"},{"k":"B","t":"感染"},{"k":"C","t":"口服氨基糖苷类抗生素"},{"k":"D","t":"高蛋白饮食"},{"k":"E","t":"使用地西泮类药物"}],"answer":"C","answerIndex":2,"groupId":null,"year":2020,"hits":[]},{"id":"pr_ch18_01","chapterId":"ch18","seq":1,"stem":"肾性急性肾衰竭最常见的原因是（2020)","options":[{"k":"A","t":"急性肾炎"},{"k":"B","t":"急性间质性肾炎"},{"k":"C","t":"急进型肾炎"},{"k":"D","t":"肾动脉栓塞"},{"k":"E","t":"急性肾小管损伤"}],"answer":"E","answerIndex":4,"groupId":null,"year":2020,"hits":[]},{"id":"pr_ch18_02","chapterId":"ch18","seq":2,"stem":"急性肾衰竭少尿期最常见的酸碱失衡是（2008)","options":[{"k":"A","t":"代谢性酸中毒"},{"k":"B","t":"呼吸性酸中毒"},{"k":"C","t":"代谢性碱中毒"},{"k":"D","t":"呼吸性碱中毒"},{"k":"E","t":"呼吸性酸中毒合并代谢性碱中毒"}],"answer":"A","answerIndex":0,"groupId":null,"year":2008,"hits":[]},{"id":"pr_ch18_03","chapterId":"ch18","seq":3,"stem":"慢性肾衰竭时少见的是（2021)","options":[{"k":"A","t":"高渗尿"},{"k":"B","t":"低渗尿"},{"k":"C","t":"多尿"},{"k":"D","t":"少尿"},{"k":"E","t":"夜尿"}],"answer":"A","answerIndex":0,"groupId":null,"year":2021,"hits":[{"id":"P2026B_38","label":"2026B·Q38","paper":"P2026B","qno":38,"points":1}]},{"id":"pr_ch18_04","chapterId":"ch18","seq":4,"stem":"我国慢性肾衰竭的最常见病因是（2021)","options":[{"k":"A","t":"急性肾炎"},{"k":"B","t":"慢性肾小球肾炎"},{"k":"C","t":"糖尿病肾病"},{"k":"D","t":"慢性肾盂肾炎"},{"k":"E","t":"高血压"}],"answer":"B","answerIndex":1,"groupId":null,"year":2021,"hits":[]},{"id":"pr_ch18_05","chapterId":"ch18","seq":5,"stem":"慢性肾衰竭患者常出现的电解质紊乱是（2016)","options":[{"k":"A","t":"高磷血症，低钙血症"},{"k":"B","t":"低磷血症，低钙血症"},{"k":"C","t":"低磷血症，高钙血症"},{"k":"D","t":"低磷血症，高钾血症"},{"k":"E","t":"低钾血症，高钙血症"}],"answer":"A","answerIndex":0,"groupId":null,"year":2016,"hits":[]},{"id":"pr_ch18_06","chapterId":"ch18","seq":6,"stem":"慢性肾衰竭的情况下，造成的钙磷代谢异常情况是（2023)","options":[{"k":"A","t":"血磷正常，血钙升高"},{"k":"B","t":"血磷降低，血升高"},{"k":"C","t":"血磷降低，血钙降低"},{"k":"D","t":"血磷升高，血钙降低"},{"k":"E","t":"血磷升高，血钙升高"}],"answer":"D","answerIndex":3,"groupId":null,"year":2023,"hits":[]},{"id":"pr_ch18_07","chapterId":"ch18","seq":7,"stem":"慢性肾衰竭患者，饮食控制欠佳。突发抽搐，意识丧失，心跳骤停。死亡原因最可能是（2012)","options":[{"k":"A","t":"代谢性酸中毒"},{"k":"B","t":"高血压"},{"k":"C","t":"心功能不全"},{"k":"D","t":"高钾血症"},{"k":"E","t":"尿毒症脑病"}],"answer":"D","answerIndex":3,"groupId":null,"year":2012,"hits":[]},{"id":"pr_ch18_08","chapterId":"ch18","seq":8,"stem":"尿毒症病人高血压最主要的原因是（2002)","options":[{"k":"A","t":"肾素增多"},{"k":"B","t":"促红素减少"},{"k":"C","t":"水钠潴留"},{"k":"D","t":"血管加压素增多"},{"k":"E","t":"交感神经兴奋"}],"answer":"C","answerIndex":2,"groupId":null,"year":2002,"hits":[]},{"id":"pr_ch18_09","chapterId":"ch18","seq":9,"stem":"尿毒症患者发生纤维性骨炎的主要原因是(2003)","options":[{"k":"A","t":"尿钙排泄增多"},{"k":"B","t":"继发性甲状旁腺功能亢进"},{"k":"C","t":"尿磷排泄减少"},{"k":"D","t":"营养不良和低蛋白血症"},{"k":"E","t":"活性维生素合成障碍"}],"answer":"B","answerIndex":1,"groupId":null,"year":2003,"hits":[]},{"id":"pr_ch18_10","chapterId":"ch18","seq":10,"stem":"尿毒症患者伴高钾血症最有效降血钾疗法是（2006)","options":[{"k":"A","t":"口服碳酸钙"},{"k":"B","t":"必需氨基酸疗法"},{"k":"C","t":"补充1,25-(OH)2D3"},{"k":"D","t":"促红细胞生成素"},{"k":"E","t":"血液透析治疗"}],"answer":"E","answerIndex":4,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch18_11","chapterId":"ch18","seq":11,"stem":"急性肾功能衰竭少尿期的主要死因是（2009)","options":[{"k":"A","t":"低血钾"},{"k":"B","t":"高血钾"},{"k":"C","t":"DIC"},{"k":"D","t":"代谢性酸中毒"},{"k":"E","t":"氮质血症"}],"answer":"B","answerIndex":1,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch18_12","chapterId":"ch18","seq":12,"stem":"急性肾功能衰竭少尿期的表现正确的是（2009)","options":[{"k":"A","t":"低钾"},{"k":"B","t":"高氯"},{"k":"C","t":"高钠"},{"k":"D","t":"低钙"},{"k":"E","t":"低镁"}],"answer":"D","answerIndex":3,"groupId":null,"year":2009,"hits":[]},{"id":"pr_ch18_13","chapterId":"ch18","seq":13,"stem":"急性肾功能衰竭少尿期最常见的血镁、磷、钙代谢异常是（2005)","options":[{"k":"A","t":"高镁、高磷、低钙"},{"k":"B","t":"低镁、高磷、低钙"},{"k":"C","t":"高镁、低磷、高钙"},{"k":"D","t":"低镁、高磷、高钙"},{"k":"E","t":"高镁、高磷、高钙"}],"answer":"A","answerIndex":0,"groupId":null,"year":2005,"hits":[]},{"id":"pr_ch18_14","chapterId":"ch18","seq":14,"stem":"急性肾功能衰竭少尿期或无尿期出现水中毒的常见原因是（2004)","options":[{"k":"A","t":"钠中毒"},{"k":"B","t":"酸中毒"},{"k":"C","t":"未严格限制入水量"},{"k":"D","t":"体内内生水过多"},{"k":"E","t":"抗利尿激素增加"}],"answer":"C","answerIndex":2,"groupId":null,"year":2004,"hits":[]},{"id":"pr_ch18_15","chapterId":"ch18","seq":15,"stem":"急性肾功能衰竭少尿期结束的标志是指24小时尿量至少增加至（2007)","options":[{"k":"A","t":"250ml"},{"k":"B","t":"300ml"},{"k":"C","t":"350ml"},{"k":"D","t":"400ml"},{"k":"E","t":"500ml"}],"answer":"D","answerIndex":3,"groupId":null,"year":2007,"hits":[]},{"id":"pr_ch18_16","chapterId":"ch18","seq":16,"stem":"在急性肾功能衰竭病人少尿期或无尿期，需紧急处理的电解质失调是（2005)","options":[{"k":"A","t":"低氧血症"},{"k":"B","t":"低钠血症"},{"k":"C","t":"低钙血症"},{"k":"D","t":"高镁血症"},{"k":"E","t":"高钾血症"}],"answer":"E","answerIndex":4,"groupId":null,"year":2005,"hits":[]},{"id":"pr_ch18_17","chapterId":"ch18","seq":17,"stem":"急性肾功能衰竭伴高钾血症患者，心率40次／分。应首先采取的治疗措施是（2007)","options":[{"k":"A","t":"静脉点滴5％碳酸氢钠"},{"k":"B","t":"静脉点滴10％葡萄糖＋胰岛素"},{"k":"C","t":"口服降钾树脂"},{"k":"D","t":"静脉注射10％葡萄糖酸钙"},{"k":"E","t":"血液透析"}],"answer":"E","answerIndex":4,"groupId":null,"year":2007,"hits":[]},{"id":"pr_ch18_18","chapterId":"ch18","seq":18,"stem":"60岁的男性急性肾功能衰竭病人，血钾5.6mmol/L。下列治疗措施有原则性错误的是（2002)","options":[{"k":"A","t":"10％氯化钾20ml静脉滴注"},{"k":"B","t":"口服钠型树脂15g,一日三次"},{"k":"C","t":"山梨醇5g，每2小时口服一次"},{"k":"D","t":"5％碳酸氢钠溶液100ml，缓慢静脉滴注"},{"k":"E","t":"25％葡萄糖溶液加胰岛素（3~5g:1u)200ml，缓慢静脉滴注"}],"answer":"A","answerIndex":0,"groupId":null,"year":2002,"hits":[]},{"id":"pr_ch18_19","chapterId":"ch18","seq":19,"stem":"早期慢性肾功能不全最主要的治疗目的是(2004)","options":[{"k":"A","t":"减少蛋白尿"},{"k":"B","t":"减轻水肿"},{"k":"C","t":"降低血压"},{"k":"D","t":"改善营养状况"},{"k":"E","t":"延缓肾功能减退"}],"answer":"E","answerIndex":4,"groupId":null,"year":2004,"hits":[]},{"id":"pr_ch18_20","chapterId":"ch18","seq":20,"stem":"典型慢性肾功能不全时的水电解质系乱是(2001)","options":[{"k":"A","t":"代谢性酸中毒、低血钙、高血磷、高血钾"},{"k":"B","t":"代谢性酸中毒、低血钙、低血磷、高血钾"},{"k":"C","t":"代谢性酸中毒、低血钙、低血磷、高血钠"},{"k":"D","t":"代谢性酸中毒、低血钙、低血磷、低血钠"},{"k":"E","t":"代谢性碱中毒、低血钙、高血磷、高血钾"}],"answer":"A","answerIndex":0,"groupId":null,"year":2001,"hits":[]},{"id":"pr_ch18_21","chapterId":"ch18","seq":21,"stem":"急性肾功能不全少尿期出现高钾血症的主要原因是(2019)","options":[{"k":"A","t":"钾摄入过多"},{"k":"B","t":"肾排钾减少"},{"k":"C","t":"输入过多库存血"},{"k":"D","t":"分解代谢增强，钾从细胞内溢出"},{"k":"E","t":"代谢性酸中毒，钾从细胞内溢出"}],"answer":"B","answerIndex":1,"groupId":null,"year":2019,"hits":[]},{"id":"pr_ch18_22","chapterId":"ch18","seq":22,"stem":"慢性肾功能不全出现肾性贫血最合适的治疗药物是(2006)","options":[{"k":"A","t":"口服碳酸钙"},{"k":"B","t":"必需无基酸疗法"},{"k":"C","t":"补充1,25-(OH)2D3"},{"k":"D","t":"促红细胞生成素"},{"k":"E","t":"血液透析治疗"}],"answer":"D","answerIndex":3,"groupId":null,"year":2006,"hits":[]},{"id":"pr_ch18_23","chapterId":"ch18","seq":23,"stem":"慢性肾功能不全，血钾高于6.5mmol/L时，最佳的治疗措施是(2000)","options":[{"k":"A","t":"限制钾盐的摄入"},{"k":"B","t":"口服降钾树脂"},{"k":"C","t":"静推10%葡萄糖酸钙"},{"k":"D","t":"静注碳酸氢钠"},{"k":"E","t":"血液透析或腹膜透析"}],"answer":"E","answerIndex":4,"groupId":null,"year":2000,"hits":[]},{"id":"pr_ch18_24","chapterId":"ch18","seq":24,"stem":"慢性肾功能不全继发性甲状旁腺功能亢进最主要的原因是(2002)","options":[{"k":"A","t":"血肌酐增高"},{"k":"B","t":"血钾升高"},{"k":"C","t":"血磷升高"},{"k":"D","t":"维生素D减少"},{"k":"E","t":"酸中毒"}],"answer":"C","answerIndex":2,"groupId":null,"year":2002,"hits":[]}]};
+</script>
+<script>
+/* === 执业医师真题专区（v2 · 2026-12-26：补齐 方案 C 完整控件） ===
+   - 数据：window.RHINE_PATHO_PRACT_DATA（13 章 234 题）
+   - 存储：localStorage["rhine_patho_pract_v1"]（与 rhine_patho_progress_v1 独立）
+   - 对齐《病理生理学》客观题定稿：列表/逐题、背题三档（完整/极速/遮罩）、做题判分（即点即判/确认后判）、
+     Space 遮罩、状态 ▾ 低调下拉 + 排序、⌨ 改键（复用主程序弹窗）、右侧 5 列题号速览卡、左下角快捷控栏
+*/
+(function () {
+  "use strict";
+
+  var PD = window.RHINE_PATHO_PRACT_DATA;
+  if (!PD || !Array.isArray(PD.questions) || !PD.questions.length) return;
+
+  var STORE_KEY = "rhine_patho_pract_v1";
+  var PAGE_SIZE = 50;
+  var CHAPTERS = PD.chapters || [];
+  var QUESTIONS = PD.questions || [];
+  var GROUPS = PD.groups || {};
+  var STATUS_LABELS = { all: "全部", unmastered: "未斩题", starred: "⭐ 重点强化", wrong: "✕ 错题本", mastered: "✓ 已斩题" };
+  var STATUS_ORDER = ["all", "unmastered", "starred", "wrong", "mastered"];
+
+  var chapterMap = {};
+  var qMap = {};
+  var i;
+  for (i = 0; i < CHAPTERS.length; i++) chapterMap[CHAPTERS[i].id] = CHAPTERS[i];
+  for (i = 0; i < QUESTIONS.length; i++) qMap[QUESTIONS[i].id] = QUESTIONS[i];
+
+  var st = {
+    chapter: "all",
+    status: "all",
+    statusMenu: false,      // 主控坞「状态 ▾」菜单
+    dockStatusMenu: false,  // 左下角控栏「状态 ▾」菜单
+    mode: "study",          // study | practice
+    density: "full",        // full | speed | mask（背题三档）
+    confirmBeforeGrade: false,
+    showYearHl: true,
+    displayMode: "list",    // list | single
+    sheetOpen: false,       // 题号速览 内联展开
+    order: "ordered",       // ordered | random
+    shuffledIds: null,
+    page: 1,
+    expandChapterAll: false,
+    singleIndex: 0,
+    answers: {},
+    drafts: {},
+    revealed: {},
+    speedExpanded: {},
+    starred: {},
+    mastered: {}
+  };
+
+  function esc(s) {
+    if (s === null || s === undefined) return "";
+    return String(s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function getZone() {
+    if (window.RHINE_PATHO_API && typeof window.RHINE_PATHO_API.getZone === "function") return window.RHINE_PATHO_API.getZone();
+    return "";
+  }
+  function getKeyMap() {
+    if (window.RHINE_PATHO_API && typeof window.RHINE_PATHO_API.getKeyMap === "function") {
+      var km = window.RHINE_PATHO_API.getKeyMap();
+      if (km && typeof km.prev === "string" && typeof km.next === "string") return km;
+    }
+    return { prev: "ArrowLeft", next: "ArrowRight" };
+  }
+  function apiToast(msg) {
+    if (window.RHINE_PATHO_API && typeof window.RHINE_PATHO_API.showToast === "function") window.RHINE_PATHO_API.showToast(msg);
+  }
+  function getDockMode() {
+    if (window.RHINE_PATHO_API && typeof window.RHINE_PATHO_API.getDockDisplayMode === "function") {
+      return window.RHINE_PATHO_API.getDockDisplayMode();
+    }
+    return "auto_fade";
+  }
+  function formatKeyLabel(k) {
+    if (!k) return "未设";
+    if (k === "ArrowLeft") return "←";
+    if (k === "ArrowRight") return "→";
+    if (k === "ArrowUp") return "↑";
+    if (k === "ArrowDown") return "↓";
+    if (k === " ") return "Space";
+    if (k === "PageUp") return "PgUp";
+    if (k === "PageDown") return "PgDn";
+    if (k === "Backspace") return "Bksp";
+    if (k === "Enter") return "Enter";
+    return String(k).length === 1 ? String(k).toUpperCase() : String(k);
+  }
+  function normKey(e) {
+    var k = e.key;
+    if (!k) return "";
+    if (k === "Shift" || k === "Control" || k === "Alt" || k === "Meta" || k === "CapsLock" || k === "Tab" || k === "Dead" || k === "Process") return "";
+    if (k === "Spacebar") return " ";
+    if (k.length === 1) return k.toLowerCase();
+    return k;
+  }
+  function keymapOpen() {
+    var b = document.getElementById("keymapBackdrop");
+    return Boolean(b && !b.hidden);
+  }
+  function isNavBound(k) {
+    var km = getKeyMap();
+    var kk = String(k || "").toLowerCase();
+    return kk === String(km.prev).toLowerCase() || kk === String(km.next).toLowerCase();
+  }
+
+  /* ---------------- 持久化 ---------------- */
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== "object") return;
+      if (d.starred && typeof d.starred === "object") st.starred = d.starred;
+      if (d.mastered && typeof d.mastered === "object") st.mastered = d.mastered;
+      if (d.answers && typeof d.answers === "object") st.answers = d.answers;
+      if (d.prefs && typeof d.prefs === "object") {
+        var p = d.prefs;
+        if (p.mode === "study" || p.mode === "practice") st.mode = p.mode;
+        if (p.density === "full" || p.density === "speed" || p.density === "mask") st.density = p.density;
+        if (typeof p.confirmBeforeGrade === "boolean") st.confirmBeforeGrade = p.confirmBeforeGrade;
+        if (typeof p.showYearHl === "boolean") st.showYearHl = p.showYearHl;
+        if (p.displayMode === "list" || p.displayMode === "single") st.displayMode = p.displayMode;
+        if (p.order === "ordered" || p.order === "random") st.order = p.order;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        version: 2,
+        updatedAt: new Date().toISOString(),
+        starred: st.starred,
+        mastered: st.mastered,
+        answers: st.answers,
+        prefs: {
+          mode: st.mode,
+          density: st.density,
+          confirmBeforeGrade: st.confirmBeforeGrade,
+          showYearHl: st.showYearHl,
+          displayMode: st.displayMode,
+          order: st.order
+        }
+      }));
+    } catch (e) {}
+  }
+
+  /* ---------------- 列表 / 筛选 ---------------- */
+  function buildShuffled() {
+    var ids = QUESTIONS.map(function (q) { return q.id; });
+    for (var k = ids.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = ids[k]; ids[k] = ids[j]; ids[j] = t;
+    }
+    st.shuffledIds = ids;
+    return ids;
+  }
+  function getOrderedPool() {
+    if (st.order !== "random") return QUESTIONS;
+    var ids = st.shuffledIds;
+    if (!ids || ids.length !== QUESTIONS.length) ids = buildShuffled();
+    var arr = [];
+    for (var k = 0; k < ids.length; k++) {
+      var q = qMap[ids[k]];
+      if (q) arr.push(q);
+    }
+    return arr;
+  }
+  function getScopePool() {
+    var pool = getOrderedPool();
+    if (st.chapter === "all") return pool.slice();
+    var out = [];
+    for (var k = 0; k < pool.length; k++) {
+      if (pool[k].chapterId === st.chapter) out.push(pool[k]);
+    }
+    return out;
+  }
+  function matchesStatus(q) {
+    var ans = st.answers[q.id];
+    if (st.status === "wrong") return Boolean(ans && !ans.isCorrect);
+    if (st.status === "starred") return Boolean(st.starred[q.id]);
+    if (st.status === "mastered") return Boolean(st.mastered[q.id]);
+    if (st.status === "unmastered") return !st.mastered[q.id];
+    return true;
+  }
+  function getFiltered() {
+    var scope = getScopePool();
+    if (st.status === "all") return scope;
+    var out = [];
+    for (var k = 0; k < scope.length; k++) {
+      if (matchesStatus(scope[k])) out.push(scope[k]);
+    }
+    return out;
+  }
+  function getCounts() {
+    var scope = getScopePool();
+    var c = { all: scope.length, unmastered: 0, starred: 0, wrong: 0, mastered: 0 };
+    for (var k = 0; k < scope.length; k++) {
+      var q = scope[k];
+      if (st.mastered[q.id]) c.mastered += 1; else c.unmastered += 1;
+      if (st.starred[q.id]) c.starred += 1;
+      var a = st.answers[q.id];
+      if (a && !a.isCorrect) c.wrong += 1;
+    }
+    return c;
+  }
+  function buildUnits(list) {
+    var units = [];
+    var k = 0;
+    while (k < list.length) {
+      var q = list[k];
+      if (q.groupId && GROUPS[q.groupId]) {
+        var items = [];
+        while (k < list.length && list[k].groupId === q.groupId) {
+          items.push({ q: list[k], idx: k });
+          k += 1;
+        }
+        units.push({ type: "group", gid: q.groupId, items: items, indices: items.map(function (x) { return x.idx; }) });
+      } else {
+        units.push({ type: "single", q: q, indices: [k] });
+        k += 1;
+      }
+    }
+    return units;
+  }
+  function findUnitPos(units, idx) {
+    for (var k = 0; k < units.length; k++) {
+      if (units[k].indices.indexOf(idx) !== -1) return k;
+    }
+    return -1;
+  }
+
+  /* ---------------- 题干年份出处高亮 ---------------- */
+  var YEAR_RE = /([（(]\s*(?:19|20)\d{2}(?:\s*(?:ESU|E|U|S)\d?)?(?:\s*[-–—]+\s*\d+)?\s*[)）])|((?:19|20)\d{2}\s*(?:ESU|E|U|S)\d?(?:\s*[-–—]+\s*\d+)?)/g;
+  function stemHtml(q) {
+    var t = esc(q.stem);
+    if (!st.showYearHl) return t;
+    return t.replace(YEAR_RE, function (m) { return '<span class="pr-year-hl">' + m + "</span>"; });
+  }
+  function answerLabel(q) {
+    var o = q.options[q.answerIndex];
+    return o ? (o.k + ". " + o.t) : String(q.answer || "");
+  }
+
+  /* ---------------- 侧栏（章节导航） ---------------- */
+  function renderSidebar() {
+    var nav = document.getElementById("chapterNav");
+    if (!nav) return;
+    var lbl = document.getElementById("sidebarHeadingLabel");
+    var tot = document.getElementById("sidebarChapterTotal");
+    if (lbl) lbl.textContent = "章节目录";
+    if (tot) tot.textContent = CHAPTERS.length + " 章";
+
+    var grandTotal = 0, grandMastered = 0, chDone = {};
+    for (var k = 0; k < QUESTIONS.length; k++) {
+      var q = QUESTIONS[k];
+      grandTotal += 1;
+      if (st.mastered[q.id]) {
+        grandMastered += 1;
+        chDone[q.chapterId] = (chDone[q.chapterId] || 0) + 1;
+      }
+    }
+    var pctAll = grandTotal ? Math.round((grandMastered / grandTotal) * 100) : 0;
+    var html = [];
+    html.push(
+      '<button type="button" class="patho-chapter-btn is-all-btn' + (st.chapter === "all" ? " is-active" : "") +
+      '" data-pr-chapter="all">' +
+      '<span class="patho-chapter-row">' +
+      '<span class="patho-ch-code mono">ALL</span>' +
+      '<span class="patho-ch-title">全部章节（执医真题）</span>' +
+      '<span class="patho-ch-count mono">' + grandMastered + "/" + grandTotal + "</span>" +
+      "</span>" +
+      '<span class="patho-ch-prog-track"><span class="patho-ch-prog-fill" style="width:' + pctAll + '%"></span></span>' +
+      "</button>"
+    );
+    for (var c = 0; c < CHAPTERS.length; c++) {
+      var ch = CHAPTERS[c];
+      var done = chDone[ch.id] || 0;
+      var pct = ch.count ? Math.round((done / ch.count) * 100) : 0;
+      html.push(
+        '<button type="button" class="patho-chapter-btn' + (st.chapter === ch.id ? " is-active" : "") +
+        '" data-pr-chapter="' + esc(ch.id) + '" title="' + esc(ch.label + " · " + ch.count + " 题") + '">' +
+        '<span class="patho-chapter-row">' +
+        '<span class="patho-ch-code mono">' + esc(ch.code) + "</span>" +
+        '<span class="patho-ch-title">' + esc(ch.title) + "</span>" +
+        '<span class="patho-ch-count mono">' + (done > 0 ? done + "/" + ch.count : String(ch.count)) + "</span>" +
+        "</span>" +
+        '<span class="patho-ch-prog-track"><span class="patho-ch-prog-fill" style="width:' + pct + '%"></span></span>' +
+        "</button>"
+      );
+    }
+    nav.innerHTML = html.join("");
+  }
+  function closeMobileSidebar() {
+    var sb = document.getElementById("rhineSidebar");
+    if (sb) sb.classList.remove("is-open");
+    var bd = document.getElementById("sidebarBackdrop");
+    if (bd) bd.hidden = true;
+    var btn = document.getElementById("mobileNavBtn");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  /* ---------------- 题卡构建 ---------------- */
+  function yearBadgeHtml(q) {
+    return '<span class="pr-year-badge mono">' + (q.year ? esc(q.year) : "执医") + "</span>";
+  }
+  function chapterTagHtml(ch) {
+    if (!ch) return "";
+    return '<span class="quiz-chapter-tag"><span class="chapter-num-hl">第' + ch.num + "章</span> " + esc(ch.title) + "</span>";
+  }
+  function hitsHtml(q) {
+    if (!q.hits || !q.hits.length) return "";
+    return q.hits.map(function (h) {
+      return '<button type="button" class="re-hit-inline" data-jump-realexam="' + esc(h.id) + '" title="跳转到该年真题卡片">真题 ' + esc(h.label) + " ↗</button>";
+    }).join("");
+  }
+  function headRightHtml(q, ans) {
+    var parts = [];
+    if (st.mode === "practice" && ans) {
+      parts.push(
+        '<span class="quiz-status-pill ' + (ans.isCorrect ? "is-correct" : "is-wrong") + '">' +
+        (ans.isCorrect ? "✓ 回答正确" : "✕ 回答错误") + "</span>"
+      );
+      parts.push(
+        '<button type="button" class="quiz-undo-btn" data-pr-undo="' + esc(q.id) + '" title="撤销本题作答记录">误触撤销</button>'
+      );
+    }
+    var starred = Boolean(st.starred[q.id]);
+    var mastered = Boolean(st.mastered[q.id]);
+    parts.push(
+      '<div class="card-mastery-actions">' +
+      '<button type="button" class="mastery-btn is-star' + (starred ? " is-active" : "") +
+      '" data-pr-star="' + esc(q.id) + '" aria-pressed="' + (starred ? "true" : "false") + '" title="标记重点强化">' +
+      (starred ? "★ 已强化" : "☆ 强化") + "</button>" +
+      '<button type="button" class="mastery-btn is-slash' + (mastered ? " is-active" : "") +
+      '" data-pr-master="' + esc(q.id) + '" aria-pressed="' + (mastered ? "true" : "false") + '" title="标记已斩题">' +
+      (mastered ? "✓ 已斩" : "✓ 斩题") + "</button>" +
+      "</div>"
+    );
+    return parts.join("");
+  }
+
+  function studyFullOptsHtml(q) {
+    var opts = q.options || [];
+    var html = '<div class="quiz-options">';
+    for (var oi = 0; oi < opts.length; oi++) {
+      var isAns = oi === q.answerIndex;
+      html +=
+        '<button type="button" class="quiz-option-btn ' + (isAns ? "is-study-correct" : "is-study-dimmed") + '" disabled>' +
+        '<span class="quiz-opt-key mono">' + esc(opts[oi].k) + "</span>" +
+        '<span class="quiz-opt-text">' + esc(opts[oi].t) + "</span>" +
+        (isAns ? '<span class="study-correct-pill">正解</span>' : "") +
+        "</button>";
+    }
+    html += "</div>";
+    return html;
+  }
+  function studyMaskOptsHtml(q) {
+    var revealed = Boolean(st.revealed[q.id]);
+    var opts = q.options || [];
+    var html = '<div class="quiz-options">';
+    for (var oi = 0; oi < opts.length; oi++) {
+      var isAns = oi === q.answerIndex;
+      var cls = "quiz-option-btn";
+      var attr = "";
+      if (revealed) {
+        cls += isAns ? " is-study-correct" : " is-study-dimmed";
+        attr = " disabled";
+      } else {
+        attr = ' data-pr-mask-reveal="' + esc(q.id) + '"';
+      }
+      html +=
+        '<button type="button" class="' + cls + '"' + attr + ">" +
+        '<span class="quiz-opt-key mono">' + esc(opts[oi].k) + "</span>" +
+        '<span class="quiz-opt-text">' + esc(opts[oi].t) + "</span>" +
+        (revealed && isAns ? '<span class="study-correct-pill">正解</span>' : "") +
+        "</button>";
+    }
+    html += "</div>";
+    if (revealed) {
+      html +=
+        '<div class="mask-answer-line">' +
+        "<span>正解：" + esc(answerLabel(q)) + "</span>" +
+        '<button type="button" class="mask-hide-again-btn" data-pr-mask-hide="' + esc(q.id) + '">重新遮罩</button>' +
+        "</div>";
+    } else {
+      html += '<div class="pr-mask-hint">已遮罩 · 点击任意选项或按 Space 揭晓</div>';
+    }
+    return html;
+  }
+  function studySpeedHtml(q) {
+    var expanded = Boolean(st.speedExpanded[q.id]);
+    return (
+      '<div class="speed-answer-row">' +
+      '<div class="speed-answer-main">' +
+      '<span class="study-correct-pill">正解</span>' +
+      '<span class="mono" style="color:var(--rhine-teal);font-weight:800;">' + esc(q.options[q.answerIndex].k) + "</span>" +
+      "<span>" + esc(q.options[q.answerIndex].t) + "</span>" +
+      "</div>" +
+      '<button type="button" class="speed-expand-btn" data-pr-expand="' + esc(q.id) + '">' +
+      (expanded ? "收起干扰项" : "查看全部选项") + "</button>" +
+      "</div>" +
+      (expanded ? '<div class="quiz-options speed-extra-options">' + studyFullOptsHtml(q).replace(/^<div class="quiz-options">|<\/div>$/g, "") + "</div>" : "")
+    );
+  }
+  function practiceOptsHtml(q) {
+    var ans = st.answers[q.id] || null;
+    var draft = st.drafts[q.id];
+    var hasDraft = typeof draft === "number";
+    var opts = q.options || [];
+    var html = '<div class="quiz-options">';
+    for (var oi = 0; oi < opts.length; oi++) {
+      var isAns = oi === q.answerIndex;
+      var cls = "quiz-option-btn";
+      var mark = "";
+      var attr = "";
+      if (ans) {
+        attr = " disabled";
+        if (isAns) {
+          if (ans.selected === oi) { cls += " is-correct"; mark = "✓ 正确"; }
+          else { cls += " is-correct-missed"; mark = "✓ 正解"; }
+        } else if (ans.selected === oi) {
+          cls += " is-wrong";
+          mark = "✕ 误选";
+        }
+      } else if (hasDraft && draft === oi) {
+        cls += " is-draft-selected";
+        mark = "已选";
+        attr = ' data-pr-opt="' + esc(q.id) + ":" + oi + '"';
+      } else {
+        attr = ' data-pr-opt="' + esc(q.id) + ":" + oi + '"';
+      }
+      html +=
+        '<button type="button" class="' + cls + '"' + attr + ">" +
+        '<span class="quiz-opt-key mono">' + esc(opts[oi].k) + "</span>" +
+        '<span class="quiz-opt-text">' + esc(opts[oi].t) + "</span>" +
+        (mark ? '<span class="quiz-opt-mark">' + esc(mark) + "</span>" : "") +
+        "</button>";
+    }
+    html += "</div>";
+
+    if (ans) {
+      html +=
+        '<div class="patho-tip-box">' +
+        '<div class="patho-tip-head"><span>参考答案</span></div>' +
+        '<div class="patho-tip-body">正确答案：<strong>' + esc(answerLabel(q)) + "</strong></div>" +
+        "</div>";
+    } else if (hasDraft && st.confirmBeforeGrade) {
+      html +=
+        '<div class="practice-confirm-bar">' +
+        '<span style="font-size:12.5px;color:var(--ink-muted);">已暂选：<strong class="mono" style="color:var(--rhine-blue);">' +
+        esc((opts[draft] && opts[draft].k) || "") + "</strong></span>" +
+        '<button type="button" class="practice-confirm-btn" data-pr-confirm="' + esc(q.id) + '">确认提交本题</button>' +
+        "</div>";
+    }
+    return html;
+  }
+  function questionBodyHtml(q) {
+    if (st.mode === "practice") return practiceOptsHtml(q);
+    if (st.density === "speed") return studySpeedHtml(q);
+    if (st.density === "mask") return studyMaskOptsHtml(q);
+    return studyFullOptsHtml(q);
+  }
+
+  function buildSingleCard(q, seq) {
+    var ch = chapterMap[q.chapterId];
+    var ans = st.mode === "practice" ? (st.answers[q.id] || null) : null;
+    var classes = "quiz-card pr-card";
+    if (st.mastered[q.id]) classes += " is-mastered-card";
+    if (st.starred[q.id]) classes += " is-starred-card";
+    return (
+      '<article class="' + classes + '" id="prcard-' + esc(q.id) + '" data-pr-qid="' + esc(q.id) + '">' +
+      '<div class="quiz-card-head">' +
+      '<div class="quiz-card-meta">' +
+      '<span class="quiz-seq-num mono">#' + seq + "</span>" +
+      yearBadgeHtml(q) +
+      chapterTagHtml(ch) +
+      hitsHtml(q) +
+      "</div>" +
+      '<div class="quiz-card-head-right">' + headRightHtml(q, ans) + "</div>" +
+      "</div>" +
+      '<div class="quiz-stem">' + stemHtml(q) + "</div>" +
+      questionBodyHtml(q) +
+      "</article>"
+    );
+  }
+  function buildGroupCard(gid, items) {
+    var g = GROUPS[gid];
+    if (!g) {
+      return items.map(function (it) { return buildSingleCard(it.q, it.seq); }).join("");
+    }
+    var first = items[0], last = items[items.length - 1];
+    var ch = chapterMap[g.chapterId];
+    var seqLabel = items.length > 1 ? ("#" + first.seq + "–" + last.seq) : ("#" + first.seq);
+    var html =
+      '<article class="quiz-card pr-group-card" id="prcard-' + esc(gid) + '" data-pr-group="' + esc(gid) + '">' +
+      '<div class="quiz-card-head">' +
+      '<div class="quiz-card-meta">' +
+      '<span class="quiz-seq-num mono">' + seqLabel + "</span>" +
+      yearBadgeHtml(first.q) +
+      chapterTagHtml(ch) +
+      "</div>" +
+      '<div class="quiz-card-head-right"><span class="cluster-table-badge">共用题干 · ' + g.subCount + " 小题</span></div>" +
+      "</div>" +
+      '<div class="pr-group-stem">' + stemHtml({ stem: g.stem }) + "</div>";
+    for (var k = 0; k < items.length; k++) {
+      var q = items[k].q;
+      var seq = items[k].seq;
+      var ans = st.mode === "practice" ? (st.answers[q.id] || null) : null;
+      html +=
+        '<div class="pr-gsub" data-pr-qid="' + esc(q.id) + '">' +
+        '<div class="pr-gsub-head">' +
+        '<span class="pr-gsub-no mono">（' + (q.subNo || (k + 1)) + "）</span>" +
+        '<span class="quiz-seq-num mono">#' + seq + "</span>" +
+        hitsHtml(q) +
+        '<div class="quiz-card-head-right">' + headRightHtml(q, ans) + "</div>" +
+        "</div>" +
+        '<div class="pr-gsub-stem">' + stemHtml(q) + "</div>" +
+        questionBodyHtml(q) +
+        "</div>";
+    }
+    html += "</article>";
+    return html;
+  }
+
+  /* ---------------- 分页栏（列表） ---------------- */
+  function buildPagination(pos, total, pages, start, end, expandAll) {
+    var canExpandChapter = st.chapter !== "all" && total > PAGE_SIZE;
+    if (total <= PAGE_SIZE && !expandAll) return "";
+    var pagesHtml = "";
+    if (!expandAll && pages > 1) {
+      var nums = [1];
+      var left = Math.max(2, st.page - 1);
+      var right = Math.min(pages - 1, st.page + 1);
+      if (left > 2) nums.push("...");
+      for (var p = left; p <= right; p++) nums.push(p);
+      if (right < pages - 1) nums.push("...");
+      if (pages > 1) nums.push(pages);
+      pagesHtml += '<button type="button" class="page-btn" data-pr-page-go="' + (st.page - 1) + '"' + (st.page <= 1 ? " disabled" : "") + ">上一页</button>";
+      for (var n = 0; n < nums.length; n++) {
+        if (nums[n] === "...") pagesHtml += '<span class="page-ellipsis">…</span>';
+        else pagesHtml += '<button type="button" class="page-btn mono' + (nums[n] === st.page ? " is-active" : "") + '" data-pr-page-go="' + nums[n] + '">' + nums[n] + "</button>";
+      }
+      pagesHtml += '<button type="button" class="page-btn" data-pr-page-go="' + (st.page + 1) + '"' + (st.page >= pages ? " disabled" : "") + ">下一页</button>";
+    }
+    var expandBtn = canExpandChapter
+      ? '<button type="button" class="page-btn' + (expandAll ? " is-active" : "") + '" data-pr-expand-chapter="1">' +
+        (expandAll ? "恢复每页 50 题" : "展开本章全部 (" + total + ")") + "</button>"
+      : "";
+    var info = expandAll
+      ? "已展开本章全部 " + total + " 题"
+      : "第 " + st.page + " / " + pages + " 页 · 本页第 " + (start + 1) + "–" + end + " 题（共 " + total + " 题）";
+    return (
+      '<div class="patho-pagination ' + pos + '">' +
+      '<span class="page-info mono">' + info + "</span>" +
+      '<div class="page-controls">' + pagesHtml + expandBtn + "</div>" +
+      "</div>"
+    );
+  }
+
+  /* ---------------- 题号速览卡（右侧轨 / 内联） ---------------- */
+  function buildSheetInner(list, chunkStart, chunkEnd, chunkNo, totalChunks, activeIndices) {
+    var isPractice = st.mode === "practice";
+    var legend = isPractice
+      ? '<span><i class="sheet-dot is-ok"></i>答对</span><span><i class="sheet-dot is-err"></i>答错</span><span><i class="sheet-dot is-rev"></i>强化</span><span><i class="sheet-dot"></i>未答</span>'
+      : '<span><i class="sheet-dot is-ok"></i>已斩</span><span><i class="sheet-dot is-rev"></i>强化</span><span><i class="sheet-dot is-err"></i>错题</span><span><i class="sheet-dot"></i>未斩</span>';
+    var chunkBar = "";
+    if (list.length > PAGE_SIZE) {
+      chunkBar =
+        '<div class="sheet-chunk-bar mono">' +
+        '<button type="button" class="sheet-chunk-btn" data-pr-sheet-chunk="' + (chunkNo - 1) + '"' + (chunkNo <= 1 ? " disabled" : "") + ">‹ 上段</button>" +
+        "<span>" + (chunkStart + 1) + "–" + chunkEnd + " / " + list.length + "</span>" +
+        '<button type="button" class="sheet-chunk-btn" data-pr-sheet-chunk="' + (chunkNo + 1) + '"' + (chunkNo >= totalChunks ? " disabled" : "") + ">下段 ›</button>" +
+        "</div>";
+    }
+    var btns = [];
+    for (var k = chunkStart; k < chunkEnd; k++) {
+      var q = list[k];
+      var cls = "sheet-num-btn mono";
+      if (isPractice) {
+        var ans = st.answers[q.id];
+        if (ans) cls += ans.isCorrect ? " is-correct" : " is-wrong";
+        else if (st.starred[q.id]) cls += " is-starred";
+      } else {
+        if (st.mastered[q.id]) cls += " is-mastered";
+        else if (st.answers[q.id] && !st.answers[q.id].isCorrect) cls += " is-wrong";
+        else if (st.starred[q.id]) cls += " is-starred";
+      }
+      if (activeIndices && activeIndices.indexOf(k) !== -1) cls += " is-current";
+      btns.push('<button type="button" class="' + cls + '" data-pr-sheet-jump="' + k + '" title="跳至第 ' + (k + 1) + ' 题">' + (k + 1) + "</button>");
+    }
+    return (
+      '<div class="quiz-sheet-head">' +
+      '<span class="quiz-sheet-title">执医真题速览卡</span>' +
+      '<span class="mono" style="font-size:11px;color:var(--ink-muted);">' + list.length + " 题</span>" +
+      "</div>" +
+      '<div class="quiz-sheet-legend">' + legend + "</div>" +
+      chunkBar +
+      '<div class="quiz-sheet-grid">' + btns.join("") + "</div>"
+    );
+  }
+  function computeSheetModel(list) {
+    var model = { start: 0, end: Math.min(list.length, PAGE_SIZE), chunkNo: 1, totalChunks: Math.max(1, Math.ceil(list.length / PAGE_SIZE)), active: [] };
+    if (st.displayMode === "single") {
+      var units = buildUnits(list);
+      var pos = findUnitPos(units, st.singleIndex);
+      if (pos < 0) pos = 0;
+      if (units[pos]) model.active = units[pos].indices.slice();
+      model.chunkNo = Math.min(model.totalChunks, Math.floor(st.singleIndex / PAGE_SIZE) + 1);
+      model.start = (model.chunkNo - 1) * PAGE_SIZE;
+      model.end = Math.min(list.length, model.start + PAGE_SIZE);
+    } else if (st.expandChapterAll) {
+      model.start = 0; model.end = list.length; model.chunkNo = 1; model.totalChunks = 1;
+    } else {
+      var pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (st.page > pages) st.page = pages;
+      model.chunkNo = st.page;
+      model.start = (st.page - 1) * PAGE_SIZE;
+      model.end = Math.min(list.length, model.start + PAGE_SIZE);
+    }
+    return model;
+  }
+  function renderSheet() {
+    var aside = document.getElementById("questionSheetAside");
+    if (!aside) return;
+    var list = getFiltered();
+    var model = computeSheetModel(list);
+    var inner = list.length
+      ? buildSheetInner(list, model.start, model.end, model.chunkNo, model.totalChunks, model.active)
+      : '<div class="quiz-sheet-head"><span class="quiz-sheet-title">执医真题速览卡</span></div><div style="font-size:12px;color:var(--ink-muted);">当前筛选无题目</div>';
+    aside.innerHTML = '<div class="right-sheet-card">' + inner + "</div>";
+  }
+
+  /* ---------------- 低调右置：状态 ▾ 与排序 ---------------- */
+  function statusMenuHtml(counts) {
+    var html = '<div class="c2-status-menu" role="menu">';
+    for (var k = 0; k < STATUS_ORDER.length; k++) {
+      var code = STATUS_ORDER[k];
+      html +=
+        '<button type="button" class="c2-status-opt' + (st.status === code ? " is-active" : "") +
+        '" data-pr-status="' + code + '">' +
+        "<span>" + esc(STATUS_LABELS[code]) + "</span>" +
+        '<span class="cnt mono">' + counts[code] + "</span>" +
+        "</button>";
+    }
+    html += "</div>";
+    return html;
+  }
+  function buildQuietRight(counts) {
+    return (
+      '<div class="c2-quiet-right">' +
+      '<div class="c2-status-wrap">' +
+      '<button type="button" class="c2-quiet-drop' + (st.status !== "all" ? " is-filtered" : "") +
+      '" data-pr-toggle-status="1" aria-expanded="' + (st.statusMenu ? "true" : "false") + '">' +
+      "状态：<strong>" + esc(STATUS_LABELS[st.status] || "全部") + "</strong> ▾" +
+      "</button>" +
+      (st.statusMenu ? statusMenuHtml(counts) : "") +
+      "</div>" +
+      '<button type="button" class="c2-quiet-drop' + (st.order === "random" ? " is-filtered" : "") +
+      '" data-pr-toggle-order="1" title="切换按教材顺序与随机乱序">' +
+      "⇅ <strong>" + (st.order === "random" ? "乱序（再洗）" : "教材顺序") + "</strong>" +
+      "</button>" +
+      "</div>"
+    );
+  }
+
+  /* ---------------- 左下角快捷控栏（#sidebarDockSlot） ---------------- */
+  function renderDock(counts) {
+    var slot = document.getElementById("sidebarDockSlot");
+    if (!slot) return;
+    if (getZone() !== "pract") return;
+    var km = getKeyMap();
+    var isStudy = st.mode === "study";
+    var densHtml = isStudy
+      ? '<div class="r-dens-row">' +
+        '<button type="button" class="r-dens-tab' + (st.density === "full" ? " is-active" : "") + '" data-pr-density="full">完整背题</button>' +
+        '<button type="button" class="r-dens-tab' + (st.density === "speed" ? " is-active" : "") + '" data-pr-density="speed">极速背诵</button>' +
+        '<button type="button" class="r-dens-tab' + (st.density === "mask" ? " is-active" : "") + '" data-pr-density="mask">遮罩自测</button>' +
+        "</div>"
+      : '<div class="r-dens-row is-two-col">' +
+        '<button type="button" class="r-dens-tab' + (!st.confirmBeforeGrade ? " is-active" : "") + '" data-pr-grade="instant">即点即判</button>' +
+        '<button type="button" class="r-dens-tab' + (st.confirmBeforeGrade ? " is-active" : "") + '" data-pr-grade="confirm">确认后判</button>' +
+        "</div>";
+    var swHtml = isStudy
+      ? '<div class="r-sw-list"><button type="button" class="r-sw-row' + (st.showYearHl ? " is-on" : "") + '" data-pr-toggle-hl="1"><span>题干年份高亮</span><span class="c2-track"></span></button></div>'
+      : "";
+    slot.innerHTML =
+      '<div class="r2a-card' + (!isStudy ? " is-practice-dock" : "") + '">' +
+      '<div class="r-sec-head"><span>QUICK // 快捷切换</span><button type="button" class="c2-micro-btn" data-pr-scroll-top="1" style="height:20px;padding:0 7px;font-size:10.5px;">↑ 回顶</button></div>' +
+      '<div class="r-capsule">' +
+      '<button type="button" class="r-cap-btn is-study' + (isStudy ? " is-active" : "") + '" data-pr-mode="study">背题模式</button>' +
+      '<button type="button" class="r-cap-btn is-practice' + (!isStudy ? " is-active" : "") + '" data-pr-mode="practice">做题模式</button>' +
+      "</div>" +
+      densHtml + swHtml +
+      '<div class="r-lay-row">' +
+      '<button type="button" class="r-lay-btn' + (st.displayMode === "list" ? " is-active" : "") + '" data-pr-display="list">☰ 列表</button>' +
+      '<button type="button" class="r-lay-btn' + (st.displayMode === "single" ? " is-active" : "") + '" data-pr-display="single">▢ 逐题</button>' +
+      "</div>" +
+      '<div class="r-foot-row">' +
+      '<div class="c2-status-wrap">' +
+      '<button type="button" class="c2-quiet-drop' + (st.status !== "all" ? " is-filtered" : "") +
+      '" data-pr-toggle-dock-status="1" aria-expanded="' + (st.dockStatusMenu ? "true" : "false") + '" style="height:25px;padding:0 8px;">状态：<strong>' +
+      esc(STATUS_LABELS[st.status] || "全部") + "</strong> ▾</button>" +
+      (st.dockStatusMenu ? statusMenuHtml(counts) : "") +
+      "</div>" +
+      '<button type="button" class="c2-key-btn" data-open-keymap="1" style="height:25px;padding:0 7px;">⌨ <span class="c2-kcap mono">' +
+      esc(formatKeyLabel(km.prev)) + '</span><span class="c2-kcap mono">' + esc(formatKeyLabel(km.next)) + "</span></button>" +
+      "</div>" +
+      "</div>";
+    var visible = (getDockMode() === "always" || (window.scrollY || 0) > 140) && window.innerWidth > 780;
+    slot.classList.toggle("is-visible", Boolean(visible));
+    slot.setAttribute("aria-hidden", visible ? "false" : "true");
+  }
+
+  /* ---------------- 主视图 ---------------- */
+  function render() {
+    var view = document.getElementById("view-pract");
+    if (!view) return;
+
+    var list = getFiltered();
+    var total = list.length;
+    var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (!st.expandChapterAll && st.page > pages) st.page = pages;
+    if (st.page < 1) st.page = 1;
+    if (st.singleIndex < 0) st.singleIndex = 0;
+    if (st.singleIndex >= total) st.singleIndex = Math.max(0, total - 1);
+
+    var isStudy = st.mode === "study";
+    var counts = getCounts();
+    var km = getKeyMap();
+
+    var masteredN = 0, starredN = 0, answeredN = 0, correctN = 0;
+    for (var k = 0; k < list.length; k++) {
+      var sq = list[k];
+      if (st.mastered[sq.id]) masteredN += 1;
+      if (st.starred[sq.id]) starredN += 1;
+      var pa = st.answers[sq.id];
+      if (pa) { answeredN += 1; if (pa.isCorrect) correctN += 1; }
+    }
+    var pct = total ? Math.round(((isStudy ? masteredN : answeredN) / total) * 100) : 0;
+    var acc = answeredN ? Math.round((correctN / answeredN) * 100) + "%" : "—";
+    var ch = st.chapter === "all" ? null : chapterMap[st.chapter];
+    var title = ch ? ch.label : "执业医师真题 · 全部 " + CHAPTERS.length + " 章";
+    var meta = isStudy
+      ? total + " 题 · 已斩 " + masteredN + " (" + pct + "%) · 强化 " + starredN
+      : total + " 题 · 已答 " + answeredN + " · 正确率 " + acc + " · 错题 " + (answeredN - correctN);
+
+    var html = '<div class="pr-view">';
+
+    /* 一级：纯白莱茵主控坞 */
+    html +=
+      '<div class="c2-dock pr-dock' + (!isStudy ? " is-practice-dock" : "") + '">' +
+      '<div class="c2-dock-left">' +
+      '<div class="c2-title-blk">' +
+      "<h1>" + esc(title) + "</h1>" +
+      '<span class="c2-meta mono">' + esc(meta) + "</span>" +
+      "</div>" +
+      '<div class="c2-capsule" role="group" aria-label="背题与做题模式切换">' +
+      '<button type="button" class="c2-cap-btn is-study' + (isStudy ? " is-active" : "") + '" data-pr-mode="study">' +
+      '<span>背题模式</span><kbd class="c2-cap-kbd mono">M</kbd></button>' +
+      '<button type="button" class="c2-cap-btn is-practice' + (!isStudy ? " is-active" : "") + '" data-pr-mode="practice">' +
+      "<span>做题模式</span></button>" +
+      "</div>" +
+      "</div>" +
+      '<div class="c2-dock-right">' +
+      '<div class="c2-lay-seg" role="group" aria-label="排版方式切换">' +
+      '<button type="button" class="c2-lay-btn' + (st.displayMode === "list" ? " is-active" : "") + '" data-pr-display="list">☰ 列表</button>' +
+      '<button type="button" class="c2-lay-btn' + (st.displayMode === "single" ? " is-active" : "") + '" data-pr-display="single">▢ 逐题</button>' +
+      "</div>" +
+      '<button type="button" class="c2-key-btn" data-open-keymap="1" title="自定义逐题模式的翻页快捷键">' +
+      '⌨ <span class="c2-kcap mono">' + esc(formatKeyLabel(km.prev)) + '</span><span class="c2-kcap mono">' + esc(formatKeyLabel(km.next)) + "</span>" +
+      "</button>" +
+      '<button type="button" class="quiz-sheet-toggle-btn' + (st.sheetOpen ? " is-active" : "") + '" data-pr-toggle-sheet="1">题号速览</button>' +
+      "</div>" +
+      "</div>";
+
+    /* 第二层：无框控制带（背题三档 / 做题判分 + 真实滑动开关 + 状态▾/排序 低调右置） */
+    var ribLeft = "";
+    if (isStudy) {
+      var maskBatch = st.density === "mask"
+        ? '<button type="button" class="c2-micro-btn" data-pr-mask-batch="reveal">本页全显</button>' +
+          '<button type="button" class="c2-micro-btn" data-pr-mask-batch="hide">重新遮罩</button>'
+        : "";
+      ribLeft =
+        '<div class="c2-utabs" role="group" aria-label="背诵视图密度">' +
+        '<button type="button" class="c2-utab' + (st.density === "full" ? " is-active" : "") + '" data-pr-density="full">完整背题</button>' +
+        '<button type="button" class="c2-utab' + (st.density === "speed" ? " is-active" : "") + '" data-pr-density="speed">极速背诵</button>' +
+        '<button type="button" class="c2-utab' + (st.density === "mask" ? " is-active" : "") + '" data-pr-density="mask">遮罩自测</button>' +
+        "</div>" +
+        '<div class="c2-switches">' +
+        '<button type="button" class="c2-sw-btn' + (st.showYearHl ? " is-on" : "") + '" data-pr-toggle-hl="1" aria-pressed="' + (st.showYearHl ? "true" : "false") + '">' +
+        '<span class="c2-track" aria-hidden="true"></span><span>题干年份高亮</span>' +
+        "</button>" +
+        maskBatch +
+        "</div>";
+    } else {
+      ribLeft =
+        '<div class="c2-utabs" role="group" aria-label="判分时机">' +
+        '<button type="button" class="c2-utab' + (!st.confirmBeforeGrade ? " is-active" : "") + '" data-pr-grade="instant">即点即判</button>' +
+        '<button type="button" class="c2-utab' + (st.confirmBeforeGrade ? " is-active" : "") + '" data-pr-grade="confirm">确认后判</button>' +
+        "</div>" +
+        (answeredN > 0
+          ? '<div class="c2-switches"><button type="button" class="c2-micro-btn" data-pr-reset-practice="1">重置当前作答</button></div>'
+          : "");
+    }
+    html +=
+      '<div class="c2-ribbon-1">' +
+      '<div class="c2-rib1-left">' + ribLeft + "</div>" +
+      buildQuietRight(counts) +
+      "</div>";
+
+    /* 内联题号速览（窄屏 / 主动展开时） */
+    if (st.sheetOpen && total > 0) {
+      var sm = computeSheetModel(list);
+      html += '<div class="quiz-sheet-inline">' +
+        buildSheetInner(list, sm.start, sm.end, sm.chunkNo, sm.totalChunks, sm.active) +
+        "</div>";
+    }
+
+    /* 主体：列表 / 逐题 */
+    if (total === 0) {
+      html +=
+        '<div class="pr-empty">' +
+        "<h3>当前筛选下没有题目</h3>" +
+        "<p>换个章节或状态筛选试试。</p>" +
+        '<button type="button" class="ct-clear-btn" data-pr-reset-filter="1">清除筛选</button>' +
+        "</div>";
+    } else if (st.displayMode === "single") {
+      var units = buildUnits(list);
+      var uPos = findUnitPos(units, st.singleIndex);
+      if (uPos < 0) { uPos = 0; st.singleIndex = units[0].indices[0]; }
+      var unit = units[uPos];
+      var singleBody = unit.type === "group"
+        ? buildGroupCard(unit.gid, unit.items.map(function (it) { return { q: it.q, seq: it.idx + 1 }; }))
+        : buildSingleCard(unit.q, unit.indices[0] + 1);
+      var prevKey = formatKeyLabel(km.prev), nextKey = formatKeyLabel(km.next);
+      var hasPrev = uPos > 0, hasNext = uPos < units.length - 1;
+      var rangeLbl = unit.indices.length > 1
+        ? "#" + (unit.indices[0] + 1) + " – #" + (unit.indices[unit.indices.length - 1] + 1) + " (共用题干)"
+        : "#" + (unit.indices[0] + 1);
+      var kExtra = isStudy
+        ? (st.density === "mask" ? "Space 揭晓/重遮 · S 强化 · D 斩题 · M 切做题" : "S 强化 · D 斩题 · M 切做题")
+        : "1–5 / A–E 选答" + (st.confirmBeforeGrade ? " · Enter 提交" : "") + " · M 切背题";
+      var pagerHtml =
+        '<div class="quiz-pager-bar">' +
+        '<button type="button" class="quiz-pager-btn" data-pr-single-nav="prev"' + (!hasPrev ? " disabled" : "") + ">" +
+        "← 上一" + (units[uPos - 1] && units[uPos - 1].type === "group" ? "组" : "题") +
+        '<span class="pager-kcap mono">' + esc(prevKey) + "</span>" +
+        "</button>" +
+        '<div class="quiz-pager-status">' +
+        '<div class="mono"><strong>' + rangeLbl + "</strong> / " + total + "</div>" +
+        '<div class="quiz-kbd-hint">翻页键：<strong class="mono">' + esc(prevKey) + '</strong> / <strong class="mono">' + esc(nextKey) + "</strong> · " + kExtra +
+        '<button type="button" class="pager-rebind-link" data-open-keymap="1">改键</button>' +
+        "</div>" +
+        "</div>" +
+        '<button type="button" class="quiz-pager-btn is-next" data-pr-single-nav="next"' + (!hasNext ? " disabled" : "") + ">" +
+        "下一" + (units[uPos + 1] && units[uPos + 1].type === "group" ? "组" : "题") + " →" +
+        '<span class="pager-kcap mono">' + esc(nextKey) + "</span>" +
+        "</button>" +
+        "</div>";
+      html += '<div class="quiz-list pr-single-list">' + singleBody + "</div>" + pagerHtml;
+    } else {
+      var expandAll = Boolean(st.expandChapterAll) && total > PAGE_SIZE;
+      var start = expandAll ? 0 : (st.page - 1) * PAGE_SIZE;
+      var end = expandAll ? total : Math.min(total, start + PAGE_SIZE);
+      var topPager = buildPagination("is-top", total, pages, start, end, expandAll);
+      var bottomPager = buildPagination("is-bottom", total, pages, start, end, expandAll);
+      var cardsHtml = [];
+      var lastChId = null;
+      var idx = start;
+      while (idx < end) {
+        var q = list[idx];
+        if (st.order !== "random") {
+          if (q.chapterId !== lastChId) {
+            lastChId = q.chapterId;
+            var sch = chapterMap[lastChId];
+            cardsHtml.push(
+              '<div class="pr-chapter-sep">' +
+              '<span class="pr-chapter-sep-code mono">第' + sch.num + "章</span>" +
+              "<span>" + esc(sch.title) + "</span>" +
+              '<span class="pr-chapter-sep-cnt">本章 ' + sch.count + " 题</span>" +
+              "</div>"
+            );
+          }
+        }
+        if (q.groupId && GROUPS[q.groupId]) {
+          var items = [];
+          while (idx < end && list[idx].groupId === q.groupId) {
+            items.push({ q: list[idx], seq: idx + 1 });
+            idx += 1;
+          }
+          cardsHtml.push(buildGroupCard(q.groupId, items));
+        } else {
+          cardsHtml.push(buildSingleCard(q, idx + 1));
+          idx += 1;
+        }
+      }
+      html += topPager + '<div class="quiz-list pr-list">' + cardsHtml.join("") + "</div>" + bottomPager;
+    }
+    html += "</div>";
+    view.innerHTML = html;
+
+    renderSidebar();
+    renderSheet();
+    renderDock(counts);
+  }
+
+  /* ---------------- 状态修改助手 ---------------- */
+  function recordAnswer(qid, oi) {
+    var q = qMap[qid];
+    if (!q || st.answers[qid]) return;
+    st.answers[qid] = { selected: oi, isCorrect: oi === q.answerIndex };
+    delete st.drafts[qid];
+    save();
+    render();
+  }
+  function toggleStar(qid) {
+    if (!qMap[qid]) return;
+    if (st.starred[qid]) delete st.starred[qid]; else st.starred[qid] = true;
+    save();
+    render();
+  }
+  function toggleMaster(qid) {
+    if (!qMap[qid]) return;
+    if (st.mastered[qid]) delete st.mastered[qid]; else st.mastered[qid] = true;
+    save();
+    render();
+  }
+
+  /* ---------------- 事件：点击 ---------------- */
+  function onDocumentClick(e) {
+    if (getZone() !== "pract") return;
+    var target = e.target;
+    if (!target || !target.closest) return;
+    var el;
+
+    /* 菜单外点击关闭：若本次点击命中其它按钮则继续生效，否则函数末尾统一重绘关闭菜单 */
+    var withinQuiet = target.closest(".c2-quiet-right") || target.closest(".c2-status-wrap");
+    var menuWasOpen = st.statusMenu || st.dockStatusMenu;
+    if (menuWasOpen && !withinQuiet) {
+      st.statusMenu = false;
+      st.dockStatusMenu = false;
+    }
+
+    el = target.closest("[data-pr-toggle-status]");
+    if (el) {
+      st.dockStatusMenu = false;
+      st.statusMenu = !st.statusMenu;
+      render();
+      return;
+    }
+    el = target.closest("[data-pr-toggle-dock-status]");
+    if (el) {
+      st.statusMenu = false;
+      st.dockStatusMenu = !st.dockStatusMenu;
+      render();
+      return;
+    }
+    el = target.closest("[data-pr-status]");
+    if (el) {
+      st.status = el.getAttribute("data-pr-status") || "all";
+      st.statusMenu = false;
+      st.dockStatusMenu = false;
+      st.page = 1;
+      st.singleIndex = 0;
+      st.expandChapterAll = false;
+      render();
+      return;
+    }
+    el = target.closest("[data-pr-toggle-order]");
+    if (el) {
+      if (st.order === "ordered") {
+        st.order = "random";
+        st.shuffledIds = null;
+        apiToast("已随机洗牌执业医师真题顺序");
+      } else {
+        st.order = "ordered";
+        st.shuffledIds = null;
+        apiToast("已恢复教材章节顺序");
+      }
+      st.page = 1;
+      st.singleIndex = 0;
+      st.expandChapterAll = false;
+      save();
+      render();
+      return;
+    }
+    el = target.closest("[data-pr-chapter]");
+    if (el) {
+      st.chapter = el.getAttribute("data-pr-chapter") || "all";
+      st.page = 1;
+      st.singleIndex = 0;
+      st.expandChapterAll = false;
+      closeMobileSidebar();
+      render();
+      return;
+    }
+    el = target.closest("[data-pr-mode]");
+    if (el) {
+      var nm = el.getAttribute("data-pr-mode") === "practice" ? "practice" : "study";
+      if (st.mode !== nm) {
+        st.mode = nm;
+        st.statusMenu = false;
+        st.dockStatusMenu = false;
+        save();
+        render();
+      }
+      return;
+    }
+    el = target.closest("[data-pr-density]");
+    if (el) {
+      var nd = el.getAttribute("data-pr-density");
+      if (nd === "full" || nd === "speed" || nd === "mask") {
+        st.density = nd;
+        save();
+        render();
+      }
+      return;
+    }
+    el = target.closest("[data-pr-grade]");
+    if (el) {
+      st.confirmBeforeGrade = el.getAttribute("data-pr-grade") === "confirm";
+      save();
+      render();
+      return;
+    }
+    el = target.closest("[data-pr-toggle-hl]");
+    if (el) {
+      st.showYearHl = !st.showYearHl;
+      save();
+      render();
+      return;
+    }
+    el = target.closest("[data-pr-display]");
+    if (el) {
+      var ndm = el.getAttribute("data-pr-display") === "single" ? "single" : "list";
+      if (st.displayMode !== ndm) {
+        if (ndm === "single") {
+          var l0 = getFiltered();
+          st.singleIndex = st.expandChapterAll ? 0 : Math.min(Math.max(0, l0.length - 1), Math.max(0, (st.page - 1) * PAGE_SIZE));
+        } else if (st.singleIndex > 0) {
+          st.page = Math.floor(st.singleIndex / PAGE_SIZE) + 1;
+          st.expandChapterAll = false;
+        }
+        st.displayMode = ndm;
+        save();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+    el = target.closest("[data-pr-toggle-sheet]");
+    if (el) {
+      st.sheetOpen = !st.sheetOpen;
+      render();
+      return;
+    }
+    el = target.closest("[data-pr-page-go]");
+    if (el) {
+      var pg = parseInt(el.getAttribute("data-pr-page-go"), 10);
+      var pgs = Math.max(1, Math.ceil(getFiltered().length / PAGE_SIZE));
+      if (!isNaN(pg)) {
+        st.page = Math.min(pgs, Math.max(1, pg));
+        st.singleIndex = 0;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+    el = target.closest("[data-pr-expand-chapter]");
+    if (el) {
+      st.expandChapterAll = !st.expandChapterAll;
+      st.page = 1;
+      render();
+      return;
+    }
+    el = target.closest("[data-pr-sheet-chunk]");
+    if (el) {
+      var cn = parseInt(el.getAttribute("data-pr-sheet-chunk"), 10);
+      var listC = getFiltered();
+      var totC = Math.max(1, Math.ceil(listC.length / PAGE_SIZE));
+      if (!isNaN(cn) && cn >= 1 && cn <= totC) {
+        if (st.displayMode === "single") {
+          st.singleIndex = Math.min(Math.max(0, listC.length - 1), (cn - 1) * PAGE_SIZE);
+        } else {
+          st.expandChapterAll = false;
+          st.page = cn;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+    el = target.closest("[data-pr-sheet-jump]");
+    if (el) {
+      var jIdx = parseInt(el.getAttribute("data-pr-sheet-jump"), 10);
+      var listJ = getFiltered();
+      if (!isNaN(jIdx) && jIdx >= 0 && jIdx < listJ.length) {
+        if (st.displayMode === "single") {
+          st.singleIndex = jIdx;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          st.expandChapterAll = false;
+          st.page = Math.floor(jIdx / PAGE_SIZE) + 1;
+          render();
+          var jq = listJ[jIdx];
+          var cardId = jq.groupId && GROUPS[jq.groupId] ? ("prcard-" + jq.groupId) : ("prcard-" + jq.id);
+          window.requestAnimationFrame(function () {
+            var cardEl = document.getElementById(cardId);
+            if (!cardEl) return;
+            var topbarH = 60;
+            var tb = document.getElementById("rhineTopbar");
+            if (tb) topbarH = tb.offsetHeight;
+            var y = cardEl.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - topbarH - 18;
+            window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+            cardEl.classList.remove("flash-highlight");
+            void cardEl.offsetWidth;
+            cardEl.classList.add("flash-highlight");
+            window.setTimeout(function () { cardEl.classList.remove("flash-highlight"); }, 1900);
+          });
+        }
+      }
+      return;
+    }
+    el = target.closest("[data-pr-opt]");
+    if (el) {
+      var spec = el.getAttribute("data-pr-opt") || "";
+      var sep = spec.lastIndexOf(":");
+      if (sep > 0) {
+        var qid = spec.slice(0, sep);
+        var oi = parseInt(spec.slice(sep + 1), 10);
+        var qq = qMap[qid];
+        if (qq && !isNaN(oi) && !st.answers[qid]) {
+          if (st.confirmBeforeGrade) {
+            st.drafts[qid] = oi;
+            render();
+          } else {
+            recordAnswer(qid, oi);
+          }
+        }
+      }
+      return;
+    }
+    el = target.closest("[data-pr-confirm]");
+    if (el) {
+      var cq = el.getAttribute("data-pr-confirm");
+      if (cq && st.drafts[cq] !== undefined && !st.answers[cq]) {
+        recordAnswer(cq, st.drafts[cq]);
+      }
+      return;
+    }
+    el = target.closest("[data-pr-undo]");
+    if (el) {
+      var uq = el.getAttribute("data-pr-undo");
+      if (uq && st.answers[uq]) {
+        delete st.answers[uq];
+        delete st.drafts[uq];
+        save();
+        render();
+      }
+      return;
+    }
+    el = target.closest("[data-pr-mask-reveal]");
+    if (el) {
+      var rq = el.getAttribute("data-pr-mask-reveal");
+      if (rq && !st.revealed[rq]) {
+        st.revealed[rq] = true;
+        var keepY = window.scrollY || 0;
+        render();
+        window.scrollTo({ top: keepY, behavior: "instant" });
+      }
+      return;
+    }
+    el = target.closest("[data-pr-mask-hide]");
+    if (el) {
+      var hq = el.getAttribute("data-pr-mask-hide");
+      if (hq) {
+        delete st.revealed[hq];
+        var keepY2 = window.scrollY || 0;
+        render();
+        window.scrollTo({ top: keepY2, behavior: "instant" });
+      }
+      return;
+    }
+    el = target.closest("[data-pr-mask-batch]");
+    if (el) {
+      var action = el.getAttribute("data-pr-mask-batch") === "reveal" ? "reveal" : "hide";
+      var listB = getFiltered();
+      var idsB = currentVisibleIds(listB);
+      for (var bi = 0; bi < idsB.length; bi++) {
+        if (action === "reveal") st.revealed[idsB[bi]] = true;
+        else delete st.revealed[idsB[bi]];
+      }
+      var keepY3 = window.scrollY || 0;
+      render();
+      window.scrollTo({ top: keepY3, behavior: "instant" });
+      return;
+    }
+    el = target.closest("[data-pr-expand]");
+    if (el) {
+      var eq = el.getAttribute("data-pr-expand");
+      if (eq) {
+        if (st.speedExpanded[eq]) delete st.speedExpanded[eq]; else st.speedExpanded[eq] = true;
+        var keepE = window.scrollY || 0;
+        render();
+        window.scrollTo({ top: keepE, behavior: "instant" });
+      }
+      return;
+    }
+    el = target.closest("[data-pr-reset-practice]");
+    if (el) {
+      st.answers = {};
+      st.drafts = {};
+      save();
+      render();
+      return;
+    }
+    el = target.closest("[data-pr-star]");
+    if (el) { toggleStar(el.getAttribute("data-pr-star")); return; }
+    el = target.closest("[data-pr-master]");
+    if (el) { toggleMaster(el.getAttribute("data-pr-master")); return; }
+    el = target.closest("[data-pr-single-nav]");
+    if (el) {
+      stepSingle(el.getAttribute("data-pr-single-nav") === "next" ? 1 : -1);
+      return;
+    }
+    el = target.closest("[data-pr-scroll-top]");
+    if (el) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    el = target.closest("[data-pr-reset-filter]");
+    if (el) {
+      st.chapter = "all";
+      st.status = "all";
+      st.page = 1;
+      st.singleIndex = 0;
+      st.expandChapterAll = false;
+      render();
+      return;
+    }
+    if (menuWasOpen) render();
+  }
+
+  /* 当前“一页 / 一题单元”对应的题目 id 列表（遮罩批量 / Space 用） */
+  function currentVisibleIds(list) {
+    var out = [];
+    if (st.displayMode === "single") {
+      var units = buildUnits(list);
+      var pos = findUnitPos(units, st.singleIndex);
+      if (pos < 0) pos = 0;
+      if (!units[pos]) return out;
+      for (var k = 0; k < units[pos].indices.length; k++) out.push(list[units[pos].indices[k]].id);
+      return out;
+    }
+    if (st.expandChapterAll) {
+      return list.map(function (q) { return q.id; });
+    }
+    var start = (st.page - 1) * PAGE_SIZE, end = Math.min(list.length, start + PAGE_SIZE);
+    for (var j = start; j < end; j++) out.push(list[j].id);
+    return out;
+  }
+
+  function stepSingle(dir) {
+    var list = getFiltered();
+    if (!list.length) return;
+    var units = buildUnits(list);
+    var pos = findUnitPos(units, st.singleIndex);
+    if (pos < 0) pos = 0;
+    var next = pos + dir;
+    if (next < 0 || next >= units.length) return;
+    st.singleIndex = units[next].indices[0];
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* 逐题模式键盘选答 / 提交的当前小题 */
+  function currentKeyQuestion() {
+    var list = getFiltered();
+    if (!list.length) return null;
+    if (st.displayMode === "single") {
+      var units = buildUnits(list);
+      var pos = findUnitPos(units, st.singleIndex);
+      if (pos < 0) pos = 0;
+      var unit = units[pos];
+      if (!unit) return null;
+      if (unit.type === "group") {
+        for (var k = 0; k < unit.indices.length; k++) {
+          var q = list[unit.indices[k]];
+          if (!st.answers[q.id]) return q;
+        }
+        return list[unit.indices[0]];
+      }
+      return unit.q;
+    }
+    return null;
+  }
+
+  /* ---------------- 事件：键盘 ---------------- */
+  function onDocumentKeydown(e) {
+    if (getZone() !== "pract") return;
+    if (keymapOpen()) return; // 改键弹窗由主程序处理
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    var k = e.key;
+    if (k === "Escape") {
+      if (st.statusMenu || st.dockStatusMenu) {
+        st.statusMenu = false;
+        st.dockStatusMenu = false;
+        render();
+      }
+      return;
+    }
+    if ((st.statusMenu || st.dockStatusMenu) && k !== "Escape") {
+      st.statusMenu = false;
+      st.dockStatusMenu = false;
+      render();
+    }
+
+    /* Space：遮罩自测模式揭晓 / 重遮（阻止页面默认下滑） */
+    if (st.mode === "study" && st.density === "mask" && (k === " " || e.code === "Space")) {
+      if (isNavBound(" ")) return;
+      e.preventDefault();
+      var listSp = getFiltered();
+      if (!listSp.length) return;
+      var keepY = window.scrollY || 0;
+      if (st.displayMode === "list") {
+        var panel = document.getElementById("view-pract");
+        if (!panel) return;
+        var cards = panel.querySelectorAll(".pr-card[data-pr-qid], .pr-gsub[data-pr-qid]");
+        var topLimit = 68;
+        var tb = document.getElementById("rhineTopbar");
+        if (tb) topLimit = tb.offsetHeight + 8;
+        var viewBottom = window.innerHeight || 800;
+        var visible = [];
+        var firstMasked = null;
+        var ci;
+        for (ci = 0; ci < cards.length; ci++) {
+          var rect = cards[ci].getBoundingClientRect();
+          if (rect.bottom > topLimit + 20 && rect.top < viewBottom - 20) {
+            var cid = cards[ci].getAttribute("data-pr-qid");
+            if (cid) {
+              visible.push(cid);
+              if (!st.revealed[cid] && !firstMasked) firstMasked = cid;
+            }
+          }
+        }
+        if (firstMasked) {
+          st.revealed[firstMasked] = true;
+        } else {
+          for (var vi = 0; vi < visible.length; vi++) delete st.revealed[visible[vi]];
+        }
+        render();
+        window.scrollTo({ top: keepY, behavior: "instant" });
+        return;
+      }
+      var idsSp = currentVisibleIds(listSp);
+      var firstHidden = null;
+      for (var si = 0; si < idsSp.length; si++) {
+        if (!st.revealed[idsSp[si]]) { firstHidden = idsSp[si]; break; }
+      }
+      if (firstHidden) st.revealed[firstHidden] = true;
+      else {
+        for (var hi = 0; hi < idsSp.length; hi++) delete st.revealed[idsSp[hi]];
+      }
+      render();
+      return;
+    }
+
+    if (k === "m" || k === "M") {
+      if (isNavBound("m")) return;
+      st.mode = st.mode === "study" ? "practice" : "study";
+      save();
+      render();
+      e.preventDefault();
+      return;
+    }
+
+    if (st.displayMode === "single") {
+      var norm = normKey(e);
+      var km = getKeyMap();
+      var prevN = String(km.prev).length === 1 ? String(km.prev).toLowerCase() : km.prev;
+      var nextN = String(km.next).length === 1 ? String(km.next).toLowerCase() : km.next;
+      if (norm && norm === prevN) { e.preventDefault(); stepSingle(-1); return; }
+      if (norm && norm === nextN) { e.preventDefault(); stepSingle(1); return; }
+
+      var curQ = currentKeyQuestion();
+      if ((k === "s" || k === "S") && !isNavBound("s")) {
+        if (!curQ) return;
+        e.preventDefault();
+        var unitIds = currentVisibleIds(getFiltered());
+        for (var us = 0; us < unitIds.length; us++) {
+          if (st.starred[unitIds[us]]) delete st.starred[unitIds[us]]; else st.starred[unitIds[us]] = true;
+        }
+        save();
+        render();
+        return;
+      }
+      if ((k === "d" || k === "D") && !isNavBound("d")) {
+        if (!curQ) return;
+        e.preventDefault();
+        var unitIds2 = currentVisibleIds(getFiltered());
+        for (var ud = 0; ud < unitIds2.length; ud++) {
+          if (st.mastered[unitIds2[ud]]) delete st.mastered[unitIds2[ud]]; else st.mastered[unitIds2[ud]] = true;
+        }
+        save();
+        render();
+        return;
+      }
+      if (st.mode === "practice" && curQ && !st.answers[curQ.id]) {
+        var oi = -1;
+        if (k >= "1" && k <= "5") oi = parseInt(k, 10) - 1;
+        else if (/^[a-eA-E]$/.test(k) && !isNavBound(k)) oi = k.toLowerCase().charCodeAt(0) - 97;
+        if (oi >= 0 && oi < curQ.options.length) {
+          e.preventDefault();
+          if (st.confirmBeforeGrade) { st.drafts[curQ.id] = oi; render(); }
+          else recordAnswer(curQ.id, oi);
+          return;
+        }
+        if (k === "Enter" && st.drafts[curQ.id] !== undefined) {
+          e.preventDefault();
+          recordAnswer(curQ.id, st.drafts[curQ.id]);
+          return;
+        }
+      }
+      return;
+    }
+
+    /* 列表模式：← / →（按自定义翻页键）翻页 */
+    var normL = normKey(e);
+    var kmL = getKeyMap();
+    var pN = String(kmL.prev).length === 1 ? String(kmL.prev).toLowerCase() : kmL.prev;
+    var nN = String(kmL.next).length === 1 ? String(kmL.next).toLowerCase() : kmL.next;
+    if (normL && (normL === pN || normL === nN)) {
+      var listP = getFiltered();
+      var pagesP = Math.max(1, Math.ceil(listP.length / PAGE_SIZE));
+      if (st.expandChapterAll) return;
+      var np = st.page + (normL === pN ? -1 : 1);
+      if (np >= 1 && np <= pagesP && np !== st.page) {
+        st.page = np;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      e.preventDefault();
+    }
+  }
+
+  /* ---------------- 初始化与导出 ---------------- */
+  function setZoneCount() {
+    var el = document.getElementById("zonePractCount");
+    if (el) el.textContent = String(QUESTIONS.length);
+  }
+
+  load();
+  setZoneCount();
+  document.addEventListener("click", onDocumentClick);
+  document.addEventListener("keydown", onDocumentKeydown);
+
+  window.RHINE_PATHO_PRACT = {
+    render: render,
+    renderSidebar: renderSidebar,
+    getProgress: function () {
+      return { starred: st.starred, mastered: st.mastered, answers: st.answers };
+    },
+    setProgress: function (p) {
+      if (!p || typeof p !== "object") return;
+      var s = {}, m = {}, a = {}, k;
+      if (p.starred && typeof p.starred === "object") {
+        for (k in p.starred) { if (p.starred[k] && qMap[k]) s[k] = true; }
+      }
+      if (p.mastered && typeof p.mastered === "object") {
+        for (k in p.mastered) { if (p.mastered[k] && qMap[k]) m[k] = true; }
+      }
+      if (p.answers && typeof p.answers === "object") {
+        for (k in p.answers) {
+          var v = p.answers[k];
+          if (v && typeof v.selected === "number" && qMap[k]) {
+            a[k] = { selected: v.selected, isCorrect: Boolean(v.isCorrect) };
+          }
+        }
+      }
+      st.starred = s;
+      st.mastered = m;
+      st.answers = a;
+      save();
+      if (getZone() === "pract") render();
     }
   };
 })();
