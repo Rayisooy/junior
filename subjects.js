@@ -13,7 +13,7 @@ window.RHINE_HUB_CONFIG = {
       title: "《病理生理学》",
       file: "./pathophys.html",
       accent: "blue",
-      uploadedAt: "2026-12-24T16:17:02"
+      uploadedAt: "2026-12-26T22:42:54"
     },
     {
       id: "ebm",
