@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>RHINE LAB // 《药理学》历年真题分析 · 题库背诵终端</title>
-  <meta name="description" content="明日方舟·莱茵生命风格《药理学》历年期末真题分析、客观题背诵与主观题默背终端，纯原生离线运行。" />
+  <meta name="description" content="明日方舟·莱茵生命风格《药理学》历年期末真题分析、题库背诵与真题大题默背终端，纯原生离线运行。" />
   <style>
 /* === INLINED: css/rhine-theme.css === */
 /* ==========================================================================
@@ -11343,8 +11343,8 @@ body.zone-outline-active .rhine-main { padding-right: 32px; }
       </a>
     </div>
 
-    <!-- 正上方主客观题分段切换器 -->
-    <div class="topbar-zone-switcher is-five-zone" id="zoneSwitcher" role="tablist" aria-label="真题分析、客观题、主观题、对比表、复习提纲切换">
+    <!-- 正上方五态分段切换器 -->
+    <div class="topbar-zone-switcher is-five-zone" id="zoneSwitcher" role="tablist" aria-label="真题分析、题库、真题大题、对比表、复习提纲切换">
       <button type="button" class="zone-seg-btn is-realexam" id="zoneBtnRealexam" data-zone="realexam" role="tab" aria-selected="false">
         <span class="zone-seg-dot" aria-hidden="true"></span>
         <span class="zone-seg-label">真题分析</span>
@@ -11352,12 +11352,12 @@ body.zone-outline-active .rhine-main { padding-right: 32px; }
       </button>
       <button type="button" class="zone-seg-btn is-active" id="zoneBtnObjective" data-zone="objective" role="tab" aria-selected="true">
         <span class="zone-seg-dot" aria-hidden="true"></span>
-        <span class="zone-seg-label">客观题</span>
+        <span class="zone-seg-label">题库</span>
         <span class="zone-seg-count mono" id="zoneObjCount">--</span>
       </button>
       <button type="button" class="zone-seg-btn is-subjective" id="zoneBtnSubjective" data-zone="subjective" role="tab" aria-selected="false">
         <span class="zone-seg-dot" aria-hidden="true"></span>
-        <span class="zone-seg-label">主观题</span>
+        <span class="zone-seg-label">真题大题</span>
         <span class="zone-seg-count mono" id="zoneSubjCount">--</span>
       </button>
       <button type="button" class="zone-seg-btn is-tables" id="zoneBtnTables" data-zone="tables" role="tab" aria-selected="false" title="共性对比表 · 全章节总览">
@@ -11453,10 +11453,10 @@ body.zone-outline-active .rhine-main { padding-right: 32px; }
       <section class="view-panel" id="view-realexam" data-zone-panel="realexam" aria-label="历年期末真题分析与全卷交互" hidden></section>
 
       <!-- 视图 1：客观题背诵与做题引擎 -->
-      <section class="view-panel is-active" id="view-objective" data-zone-panel="objective" aria-label="客观题背诵与做题终端"></section>
+      <section class="view-panel is-active" id="view-objective" data-zone-panel="objective" aria-label="题库背诵与做题终端"></section>
 
       <!-- 视图 2：主观题背诵与默背终端 -->
-      <section class="view-panel" id="view-subjective" data-zone-panel="subjective" aria-label="主观题背诵与默背终端" hidden></section>
+      <section class="view-panel" id="view-subjective" data-zone-panel="subjective" aria-label="真题大题背诵与默背终端" hidden></section>
 
       <!-- 视图：共性对比表总览（全章节按章分组） -->
       <section class="view-panel" id="view-tables" data-zone-panel="tables" aria-label="共性对比表总览" hidden></section>
@@ -12637,7 +12637,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
       "</div>" +
       '<div class="summary-table-scroll"><table class="summary-table">' + theadHtml + tbodyHtml + "</table></div>" +
       '<div class="ct-bank-jump-row">' +
-      '<button type="button" class="ct-bank-jump-btn" data-ct-bank-jump="' + escapeHtml(table.id) + '" title="点击回到「客观题」题库中这张表对应的位置">' +
+      '<button type="button" class="ct-bank-jump-btn" data-ct-bank-jump="' + escapeHtml(table.id) + '" title="点击回到「题库」中这张表对应的位置">' +
       '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 10 4 15 9 20"></polyline><path d="M20 4v7a4 4 0 0 1-4 4H4"></path></svg>' +
       "<span>回题库对应位置</span>" +
       "</button>" +
@@ -13089,7 +13089,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
       '" data-chapter-select="all">' +
       '<span class="patho-chapter-row">' +
       '<span class="patho-ch-code mono">ALL</span>' +
-      '<span class="patho-ch-title">全部章节（' + (isObj ? "客观" : "主观") + "）</span>" +
+      '<span class="patho-ch-title">全部章节（' + (isObj ? "题库" : "真题大题") + "）</span>" +
       '<span class="patho-ch-count mono">' + masteredAll + "/" + totalAll + "</span>" +
       "</span>" +
       '<span class="patho-ch-prog-track"><span class="patho-ch-prog-fill" style="width:' + allPct + '%"></span></span>' +
@@ -13488,7 +13488,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
 
     return (
       '<div class="quiz-sheet-head">' +
-      '<span class="quiz-sheet-title">' + (state.zone === "objective" ? "客观题速览卡" : "主观题速览卡") + "</span>" +
+      '<span class="quiz-sheet-title">' + (state.zone === "objective" ? "题库速览卡" : "真题大题速览卡") + "</span>" +
       '<span class="mono" style="font-size:11px;color:var(--ink-muted);">' + list.length + " 题</span>" +
       "</div>" +
       '<div class="quiz-sheet-legend">' + legendHtml + "</div>" +
@@ -14381,7 +14381,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
     var accuracyStr = filteredAnswered > 0 ? Math.round((filteredCorrect / filteredAnswered) * 100) + "%" : "—";
 
     var curCh = state.chapterFilter === "all" ? null : chapterMap[state.chapterFilter];
-    var dockTitle = curCh ? curCh.label : "全部 15 章客观题总库";
+    var dockTitle = curCh ? curCh.label : "全部 " + CHAPTERS.length + " 章题库";
     var dockMeta = isStudy
       ? formatNumber(totalItems) + " 题 · 已斩 " + filteredMastered + " (" + progressPct + "%) · 错题 " + filteredWrong
       : formatNumber(totalItems) + " 题 · 已答 " + filteredAnswered + " · 正确率 " + accuracyStr + " · 错题 " + filteredWrong;
@@ -14448,7 +14448,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
     // 二级 Row 2：题型专属突出直点胶囊条（支持任意多选，点「全部」重置）
     var ribbon2Html =
       '<div class="c2-ribbon-2">' +
-      '<div class="c2-subtype-bar" role="group" aria-label="客观题题型多选筛选">' +
+      '<div class="c2-subtype-bar" role="group" aria-label="题库题型多选筛选">' +
       '<span class="c2-sub-lbl mono">题型</span>' +
       buildSubtypePill("all", "全部", counts.bySubtype.all, state.subtypeFilters, true) +
       buildSubtypePill("A1", "A1单选", counts.bySubtype.A1, state.subtypeFilters, true) +
@@ -14490,7 +14490,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
         buildLayoutAndKeyControls() +
         "</div>" +
         '<div class="c2-sticky-row is-sub-row">' +
-        '<div class="c2-subtype-bar" role="group" aria-label="客观题题型多选筛选">' +
+        '<div class="c2-subtype-bar" role="group" aria-label="题库题型多选筛选">' +
         '<span class="c2-sub-lbl mono">题型</span>' +
         buildSubtypePill("all", "全部", counts.bySubtype.all, state.subtypeFilters, true) +
         buildSubtypePill("A1", "A1单选", counts.bySubtype.A1, state.subtypeFilters, true) +
@@ -14570,7 +14570,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
         }
       }
     }
-    renderRightRail(sheetInner, "客观题速览卡", "objective", counts, initRightQ, initRightSeq);
+    renderRightRail(sheetInner, "题库速览卡", "objective", counts, initRightQ, initRightSeq);
     var inlineSheetHtml = state.sheetInlineOpen && totalItems > 0 ? '<div class="quiz-sheet-inline">' + sheetInner + "</div>" : "";
 
     var contentHtml = "";
@@ -14846,7 +14846,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
     var progressPct = totalItems > 0 ? Math.round((filteredMastered / totalItems) * 100) : 0;
 
     var curCh = state.subjChapterFilter === "all" ? null : chapterMap[state.subjChapterFilter];
-    var dockTitle = curCh ? curCh.label + " · 主观题" : "全部 15 章主观题总库";
+    var dockTitle = curCh ? curCh.label + " · 真题大题" : "全部 " + CHAPTERS.length + " 章真题大题";
     var dockMeta = formatNumber(totalItems) + " 题 · 已斩 " + filteredMastered + " (" + progressPct + "%)";
 
     var dockHtml =
@@ -14856,7 +14856,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
       "<h1>" + escapeHtml(dockTitle) + "</h1>" +
       '<span class="c2-meta mono">' + dockMeta + "</span>" +
       "</div>" +
-      '<div class="c2-capsule" role="group" aria-label="主观题背诵与默背模式切换">' +
+      '<div class="c2-capsule" role="group" aria-label="真题大题背诵与默背模式切换">' +
       '<button type="button" class="c2-cap-btn is-study' + (isStudy ? " is-active" : "") + '" data-set-subj-mode="study">' +
       '<span>亮答背诵</span><kbd class="c2-cap-kbd mono">M</kbd>' +
       "</button>" +
@@ -14876,7 +14876,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
     var ribbon1Html =
       '<div class="c2-ribbon-1">' +
       '<div class="c2-rib1-left">' +
-      '<div class="c2-utabs" role="group" aria-label="主观题答案排版">' +
+      '<div class="c2-utabs" role="group" aria-label="真题大题答案排版">' +
       '<button type="button" class="c2-utab' + (state.subjFormat === "points" ? " is-active" : "") + '" data-subj-format="points">条理要点</button>' +
       '<button type="button" class="c2-utab' + (state.subjFormat === "raw" ? " is-active" : "") + '" data-subj-format="raw">原卷段落</button>' +
       "</div>" +
@@ -14892,7 +14892,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
 
     var ribbon2Html =
       '<div class="c2-ribbon-2">' +
-      '<div class="c2-subtype-bar" role="group" aria-label="主观题题型筛选">' +
+      '<div class="c2-subtype-bar" role="group" aria-label="真题大题题型筛选">' +
       '<span class="c2-sub-lbl mono">题型</span>' +
       buildSubtypePill("all", "全部", counts.bySubtype.all, state.subjSubtypeFilter) +
       buildSubtypePill("term", "名词解释", counts.bySubtype.term, state.subjSubtypeFilter) +
@@ -14913,11 +14913,11 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
         '<div class="c2-sticky-shell' + (!isStudy ? " is-practice-dock" : "") + '">' +
         '<div class="c2-sticky-row">' +
         '<div class="c2-rib1-left">' +
-        '<div class="c2-capsule" role="group" aria-label="主观题背诵与默背模式切换">' +
+        '<div class="c2-capsule" role="group" aria-label="真题大题背诵与默背模式切换">' +
         '<button type="button" class="c2-cap-btn is-study' + (isStudy ? " is-active" : "") + '" data-set-subj-mode="study"><span>亮答背诵</span><kbd class="c2-cap-kbd mono">M</kbd></button>' +
         '<button type="button" class="c2-cap-btn is-practice' + (!isStudy ? " is-active" : "") + '" data-set-subj-mode="mask"><span>遮罩默背</span></button>' +
         "</div>" +
-        '<div class="c2-utabs" role="group" aria-label="主观题答案排版">' +
+        '<div class="c2-utabs" role="group" aria-label="真题大题答案排版">' +
         '<button type="button" class="c2-utab' + (state.subjFormat === "points" ? " is-active" : "") + '" data-subj-format="points">条理要点</button>' +
         '<button type="button" class="c2-utab' + (state.subjFormat === "raw" ? " is-active" : "") + '" data-subj-format="raw">原卷段落</button>' +
         "</div>" +
@@ -14929,7 +14929,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
         buildLayoutAndKeyControls(true) +
         "</div>" +
         '<div class="c2-sticky-row is-sub-row">' +
-        '<div class="c2-subtype-bar" role="group" aria-label="主观题题型筛选">' +
+        '<div class="c2-subtype-bar" role="group" aria-label="真题大题题型筛选">' +
         '<span class="c2-sub-lbl mono">题型</span>' +
         buildSubtypePill("all", "全部", counts.bySubtype.all, state.subjSubtypeFilter) +
         buildSubtypePill("term", "名词解释", counts.bySubtype.term, state.subjSubtypeFilter) +
@@ -14969,7 +14969,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
     var sheetInner = totalItems > 0
       ? buildSheetInnerHtml(list, startIdx, endIdx, totalPages, activeChunkPage, activeSheetIndices, false)
       : "";
-    renderRightRail(sheetInner, "主观题速览卡", "subjective", counts);
+    renderRightRail(sheetInner, "真题大题速览卡", "subjective", counts);
     var inlineSheetHtml = state.sheetInlineOpen && totalItems > 0 ? '<div class="quiz-sheet-inline">' + sheetInner + "</div>" : "";
 
     var contentHtml = "";
@@ -15248,7 +15248,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
     var parts = [];
     if (objMatches.length > 0) {
       var oShow = Math.min(objMatches.length, 18);
-      parts.push('<div class="search-group-label mono"><span>客观题匹配</span><span>共 ' + objMatches.length + " 题" + (objMatches.length > oShow ? "（前 " + oShow + "）" : "") + "</span></div>");
+      parts.push('<div class="search-group-label mono"><span>题库匹配</span><span>共 ' + objMatches.length + " 题" + (objMatches.length > oShow ? "（前 " + oShow + "）" : "") + "</span></div>");
       for (var m = 0; m < oShow; m++) {
         var oi = objMatches[m];
         parts.push(
@@ -15264,7 +15264,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
     }
     if (subjMatches.length > 0) {
       var sShow = Math.min(subjMatches.length, 14);
-      parts.push('<div class="search-group-label mono"><span>主观题匹配</span><span>共 ' + subjMatches.length + " 题" + (subjMatches.length > sShow ? "（前 " + sShow + "）" : "") + "</span></div>");
+      parts.push('<div class="search-group-label mono"><span>真题大题匹配</span><span>共 ' + subjMatches.length + " 题" + (subjMatches.length > sShow ? "（前 " + sShow + "）" : "") + "</span></div>");
       for (var k = 0; k < sShow; k++) {
         var si = subjMatches[k];
         parts.push(
@@ -16402,7 +16402,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
           if (state.order === "clustered") {
             state.order = "random";
             state.shuffledIds = shuffleQuestionIds(OBJECTIVES);
-            showGlobalToast("已随机洗牌客观题顺序");
+            showGlobalToast("已随机洗牌题库顺序");
           } else {
             state.order = "clustered";
             showGlobalToast("已恢复按考点聚合排布");
@@ -16413,7 +16413,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
           if (state.subjOrder === "ordered") {
             state.subjOrder = "random";
             state.subjShuffledIds = shuffleQuestionIds(SUBJECTIVES);
-            showGlobalToast("已随机洗牌主观题顺序");
+            showGlobalToast("已随机洗牌真题大题顺序");
           } else {
             state.subjOrder = "ordered";
             showGlobalToast("已恢复原卷顺序");
@@ -17368,7 +17368,7 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
     var dups = dupPillsHtml(q);
     if (dups) parts.push(dups);
     if (q.bankId) parts.push('<button type="button" class="re-rel-pill is-bank" data-re-bank="' + esc(q.bankId) + '|objective">题库同源题 ↗</button>');
-    if (q.bankSubjId) parts.push('<button type="button" class="re-rel-pill is-bank" data-re-bank="' + esc(q.bankSubjId) + '|subjective">' + "主观题专区同题 ↗" + "</button>");
+    if (q.bankSubjId) parts.push('<button type="button" class="re-rel-pill is-bank" data-re-bank="' + esc(q.bankSubjId) + '|subjective">' + "真题大题专区同题 ↗" + "</button>");
     if (!parts.length) return "";
     return '<div class="re-related"><span>联动</span>' + parts.join("") + "</div>";
   }
@@ -17493,12 +17493,12 @@ window.RHINE_PHARM_OUTLINE = {"meta":{"title":"《药理学》复习提纲","exa
       '<span class="re-q-ch-tag">' + esc(chLabel(q.chapterId)) + "</span>" +
       '<span class="re-q-topic">' + esc(q.topic) + "</span>" +
       '<span class="re-q-pts mono">' + q.points + "分</span>" +
-      '<div class="re-q-links"><button type="button" class="re-mini-btn" data-re-quiz-chapter="' + esc(q.chapterId) + '|subjective">刷本章主观题 →</button></div>' +
+      '<div class="re-q-links"><button type="button" class="re-mini-btn" data-re-quiz-chapter="' + esc(q.chapterId) + '|subjective">刷本章真题大题 →</button></div>' +
       "</div>" +
       '<div class="re-q-stem">' + paras + "</div>" +
       errataHtml(q) +
       '<div class="re-subj-toggle-row"><button type="button" class="re-mini-btn is-orange" data-re-reveal="' + esc(q.id) + '">' + (revealed ? "收起参考答案" : "展开参考答案") + "</button>" +
-      '<span class="re-chart-sub">主观题不设自动判分，建议先自行作答再核对要点</span></div>' +
+      '<span class="re-chart-sub">真题大题不设自动判分，建议先自行作答再核对要点</span></div>' +
       (revealed ? blocks.join("") : "") +
       relatedHtml(q) +
       "</article>";
