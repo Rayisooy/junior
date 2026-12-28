@@ -9,6 +9,13 @@ window.RHINE_HUB_CONFIG = {
   brandName: "Rayisooy的复习站",
   subjects: [
     {
+      id: "pharm",
+      title: "《药理学》",
+      file: "./pharm.html",
+      accent: "teal",
+      uploadedAt: "2026-12-28T23:04:12"
+    },
+    {
       id: "pathophys",
       title: "《病理生理学》",
       file: "./pathophys.html",
