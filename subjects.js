@@ -27,7 +27,7 @@ window.RHINE_HUB_CONFIG = {
       title: "《循证医学》",
       file: "./ebm.html",
       accent: "teal",
-      uploadedAt: "2026-12-23T21:06:25"
+      uploadedAt: "2026-12-29T23:00:00"
     },
     {
       id: "medpsych",
